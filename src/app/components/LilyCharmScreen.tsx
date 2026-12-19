@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence as AP } from "motion/react";
 import type { ScreenProps } from "./screens";
-import charmImg from "../../imports/Frame188/f7ddb6bad6ef5ceaed263f4ecc44a1ba5976783f.png";
+import charmImg from "../../imports/Frame188-2/b981e84a14ee43f299a41cfe5c249e805c2bf346.png";
 
 type CharmStep = "idle" | "scanning" | "found" | "connecting" | "connected";
 

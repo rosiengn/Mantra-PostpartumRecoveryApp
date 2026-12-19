@@ -393,25 +393,12 @@ export function HomeScreen({
 
           {/* ============================== SECTION 5 — quick access cards */}
           <div className="mt-4 flex items-stretch gap-2">
-            <QuickCard
-              icon={<Wind size={24} color="#3f5932" />}
-              label="Need a moment?"
-              onClick={() => setOverlay("calm")}
-            />
             <QuickCard icon={<Calendar size={24} color="#3f5932" />} label="Next appointment" />
             <QuickCard
-              avatar="https://images.unsplash.com/photo-1480455624313-e29b44bbfde1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxtYW4lMjBwb3J0cmFpdCUyMHByb2ZpbGV8ZW58MXx8fHwxNzgxNjM5NTcwfDA&ixlib=rb-4.1.0&q=80&w=1080"
-              label="Abu is here"
+              avatar={avatarImg}
+              label="Maya is here"
               onClick={() => setOverlay("sos")}
             />
-          </div>
-
-          {/* ============================== SECTION 6 — your circle */}
-          <SectionTitle>Your circle</SectionTitle>
-          <div className="flex gap-2">
-            <CircleCard name="Abu" status="Checked in 2h ago" avatarSrc="https://images.unsplash.com/photo-1480455624313-e29b44bbfde1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxtYW4lMjBwb3J0cmFpdCUyMHByb2ZpbGV8ZW58MXx8fHwxNzgxNjM5NTcwfDA&ixlib=rb-4.1.0&q=80&w=1080" />
-            <CircleCard name="Mom" status="Hasn't seen your update" avatarSrc="https://images.unsplash.com/photo-1629540266304-fff9c67b7660?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtaWRkbGUlMjBhZ2VkJTIwd29tYW4lMjBwb3J0cmFpdHxlbnwxfHx8fDE3ODE2Mzk3MDN8MA&ixlib=rb-4.1.0&q=80&w=1080" />
-            <AddCircleCard />
           </div>
 
           {/* ============================== SECTION 6 — gentle reminder */}

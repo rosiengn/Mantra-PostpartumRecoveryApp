@@ -33,9 +33,9 @@ function FlowerPetalChart({
   mindScores: number[];
   bodyScores: number[];
 }) {
-  const maxR = 230;
-  const emojiR = maxR + 116;
-  const labelPad = 100; // space for emoji + label text beyond emojiR
+  const maxR = 320;
+  const emojiR = maxR + 72;  // labels sit tighter against petal tips
+  const labelPad = 64;        // space for icon + text beyond emojiR
   const W = (emojiR + labelPad) * 2;
   const H = W;
   const cx = W / 2;
@@ -57,7 +57,7 @@ function FlowerPetalChart({
   // given reach `r`: move base to centre, scale to reach, rotate onto the axis.
   // The canonical petal points up, so its local X is the width — `PETAL_WIDTH`
   // fattens the petal cross-axis without changing its length.
-  const PETAL_WIDTH = 1.5;
+  const PETAL_WIDTH = 1.6;
   const petalTransform = (angleDeg: number, r: number) => {
     const s = r / PETAL_LEN;
     return `translate(${cx} ${cy}) rotate(${angleDeg + 90}) scale(${s * PETAL_WIDTH} ${s}) translate(${-PB_X} ${-PB_Y})`;
@@ -174,7 +174,7 @@ function FlowerPetalChart({
         const ex = cx + emojiR * Math.cos(rad);
         const ey = cy + emojiR * Math.sin(rad);
         const isDouble = label === "Physical Recovery";
-        const iconSize = 60;
+        const iconSize = 48;
         return (
           <g key={i}>
             {/* crayon icon centred on its point */}
@@ -188,20 +188,20 @@ function FlowerPetalChart({
                 <CrayonIcon name={icon} size={iconSize} />
               </div>
             </foreignObject>
-            {/* label directly below the emoji, horizontally centred */}
+            {/* label directly below the icon, horizontally centred */}
             <text
               x={ex}
-              y={ey + 52}
+              y={ey + 40}
               textAnchor="middle"
               dominantBaseline="hanging"
-              fontSize="30"
+              fontSize="26"
               fill="#333"
               fontFamily="Inter, sans-serif"
             >
               {isDouble ? (
                 <>
                   <tspan x={ex} dy="0">Physical</tspan>
-                  <tspan x={ex} dy="36">Recovery</tspan>
+                  <tspan x={ex} dy="30">Recovery</tspan>
                 </>
               ) : label}
             </text>

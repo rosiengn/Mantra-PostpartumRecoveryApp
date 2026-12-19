@@ -1,5 +1,5 @@
 import image_IMG_3789 from '@/imports/IMG_3789.jpg'
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Wind, Calendar, Plus, Droplet, ChevronRight, Pill } from "lucide-react";
 
@@ -14,6 +14,7 @@ import { SupportScreen } from "./SupportScreen";
 import { CrayonIcon, type CrayonIconName } from "./CrayonIcon";
 import { LilyTransition } from "./LilyTransition";
 import { RolePreview } from "./RolePreview";
+import { CheckInBouquet } from "./CheckInBouquet";
 import { ObservationFlow } from "./ObservationFlow";
 import { type Role, roleMeta, HOME_COPY, ROLE_SUGGESTIONS } from "../lib/roles";
 import lily from "../../imports/Onboarding/a75e7ad85e260ce38edd0371702ba9f23c6931d0.png";
@@ -28,6 +29,31 @@ import { type CheckInData, buildGlobalState } from "../lib/emotionalState";
 const NAV_H = 76;
 const BG = "#E0EDC7";
 const CARD_GRAD = "linear-gradient(106deg, #fff8e2 0%, #fdeced 100%)";
+
+/* ---- check-in bouquet: unique days with a check-in in the current week ---- */
+const WEEK_MAX = 7;
+const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+function startOfWeek(d: Date) {
+  const x = new Date(d);
+  x.setHours(0, 0, 0, 0);
+  const mondayOffset = (x.getDay() + 6) % 7; // week starts Monday
+  x.setDate(x.getDate() - mondayOffset);
+  return x;
+}
+const weekId = (d: Date) => isoDay(startOfWeek(d));
+/** most-recent `count` days within the current week (never before the week start) */
+function seedWeekDays(count: number) {
+  const today = new Date();
+  const ws = startOfWeek(today);
+  const out: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const dd = new Date(today);
+    dd.setDate(today.getDate() - i);
+    if (dd < ws) break;
+    out.push(isoDay(dd));
+  }
+  return out.reverse();
+}
 
 /* warm sentence by postpartum week range (Section 1) */
 function weekSentence(w: number) {
@@ -177,6 +203,32 @@ export function HomeScreen({
     [name, data.birthDate, weeks, data.body, data.mind, checkIn],
   );
 
+  // check-in bouquet — one flower per unique day checked in during the current
+  // week (max 7), deduped so same-day resubmits never add a flower. Resets on a
+  // new week. This is a warm record of check-ins only, not a recovery score.
+  const [bouquet, setBouquet] = useState<{ week: string; days: string[] }>(() =>
+    checkIn
+      ? {
+          week: weekId(new Date()),
+          days: seedWeekDays(Math.min(Math.max(gs.insightState.consistencyDays, 1), WEEK_MAX)),
+        }
+      : { week: weekId(new Date()), days: [] },
+  );
+
+  // when a check-in completes, gently add today's flower (once per day)
+  useEffect(() => {
+    if (!checkIn) return;
+    const wk = weekId(new Date());
+    const today = isoDay(new Date());
+    setBouquet((prev) => {
+      if (prev.week !== wk) return { week: wk, days: [today] }; // new week → new bouquet
+      if (prev.days.includes(today)) return prev; // same day → no duplicate flower
+      return { week: wk, days: [...prev.days, today].slice(-WEEK_MAX) };
+    });
+  }, [checkIn]);
+
+  const bouquetCount = Math.min(bouquet.days.length, WEEK_MAX);
+
   // greeting warm line: state-driven once a check-in exists, else week-range copy
   const warmLine = checkIn ? gs.reflection : weekSentence(weeks);
   // role-aware warm line for the sub-heading (non-mother roles use the mother's first name)
@@ -185,16 +237,6 @@ export function HomeScreen({
     role === "partner"
       ? `${motherName} is in an early and tender stage of recovery.`
       : rc.warm;
-
-  const checkInsCount = gs.insightState.consistencyDays;
-  const trendIcon: CrayonIconName =
-    gs.insightState.trend === "rising" ? "sun" : gs.insightState.trend === "dipping" ? "rain" : "cloudy";
-  const trendSentence =
-    gs.insightState.trend === "rising"
-      ? "Your mood has felt a little lighter"
-      : gs.insightState.trend === "dipping"
-      ? "Some tender days are showing up"
-      : "Your mood has felt steadier recently";
 
   // suggestions: mother uses emotional-state-driven gs.suggestions; other roles use role-specific static set
   const homeSuggestions = isMother ? gs.suggestions : ROLE_SUGGESTIONS[role];
@@ -281,46 +323,26 @@ export function HomeScreen({
             />
           </div>
 
-          {/* ============================== SECTION 2 — weekly pulse card */}
+          {/* ============================== SECTION 2 — check-in bouquet */}
           <div
-            className="mt-8 rounded-[20px] px-[16px] py-[20px]"
+            className="mt-8 rounded-[20px] px-[16px] pt-[20px] pb-[16px]"
             style={{ backgroundImage: CARD_GRAD, boxShadow: "0px 2px 14px 0px rgba(71,22,22,0.14), 0px 1px 3px rgba(71,22,22,0.08)" }}
           >
-            <p
-              className="text-[15px] leading-[20px] text-black mb-3"
-              style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
+            <h2
+              className="text-[18px] leading-[22px] text-[#2a3e1c]"
+              style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
             >
-              {rc.recoveryTitle}
-            </p>
-            <div className="flex gap-2">
-              {/* reflections chip */}
-              <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3 gap-1.5" style={{ background: "#cee5c5" }}>
-                <ImageWithFallback
-                  src={TODAY_LILY[gs.mood].img}
-                  alt="Your lily"
-                  className="w-8 h-8 object-contain"
-                />
-                <span className="text-[20px] leading-none text-[#2a4a1e]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
-                  {checkInsCount}
-                </span>
-                <span className="text-[12px] text-center text-[#3f5932] px-1" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
-                  reflections this week
-                </span>
-              </div>
-              {/* mood trend chip */}
-              <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3 gap-1.5" style={{ background: "#ffb8d6" }}>
-                <CrayonIcon name={trendIcon} size={22} color="#7a3055" />
-                <span className="text-[12px] leading-snug text-center text-[#7a3055] px-2" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
-                  {trendSentence}
-                </span>
-              </div>
-            </div>
+              Your week in bloom
+            </h2>
             <p
-              className="mt-3 text-center text-[13px] text-[#5c6747]"
+              className="mt-1 text-[14px] leading-[20px] text-[#5c6747]"
               style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
             >
-              A pattern is beginning to emerge
+              Each check-in adds a flower.
             </p>
+            <div className="mt-2">
+              <CheckInBouquet count={bouquetCount} />
+            </div>
           </div>
 
           {/* ============================== SECTION 3 — daily nudge */}

@@ -16,7 +16,10 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { GlobalState } from "../lib/emotionalState";
+import { type UserData, computeAppointment } from "./screens";
 import { type Role, DOCTOR_ACCESS, ROLE_SUGGESTIONS, roleMeta } from "../lib/roles";
+
+type ApptInfo = ReturnType<typeof computeAppointment>;
 
 // ─── shared colours (matches InsightsScreen / Mantra system) ─────────────────
 const SAGE = "#778538";
@@ -27,15 +30,6 @@ const CREAM = "#fffaf2";
 const GREEN_TEXT = "#3f5932";
 const CARD_SHADOW = "0 2px 12px rgba(119,133,56,0.12)";
 
-// ─── appointment + data (seeded from the wireframe, kept realistic) ──────────
-const APPOINTMENT = {
-  doctor: "Dr. Patel",
-  clinic: "St. Mary's Women's Clinic",
-  time: "10:30 am",
-  month: "JUN",
-  day: "12",
-  daysAway: 5,
-};
 
 const CHECKIN_HIGHLIGHTS = [
   { text: "Anxiety present — 4th time this week", source: "from emotion check-in" },
@@ -127,13 +121,91 @@ function PrimaryButton({
   );
 }
 
+// ─── appointment card (overview + partner/parent views) ───────────────────────
+function AppointmentCard({ appt }: { appt: ApptInfo }) {
+  if (!appt) {
+    return (
+      <div
+        className="rounded-[18px] p-4"
+        style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,168,202,0.28)" }}
+      >
+        <div className="flex items-center gap-3">
+          <div
+            className="shrink-0 w-[64px] h-[64px] rounded-[16px] flex items-center justify-center"
+            style={{ background: "linear-gradient(160deg, #c9c9c9 0%, #a0a0a0 100%)" }}
+          >
+            <Calendar size={28} color="rgba(255,255,255,0.8)" />
+          </div>
+          <div className="flex-1">
+            <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>
+              No appointment scheduled
+            </p>
+            <p className="text-[13px] mt-1" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>
+              Add one to prepare your brief
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div
+      className="rounded-[18px] p-4"
+      style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,168,202,0.28)" }}
+    >
+      <div className="flex items-center gap-3">
+        <div
+          className="shrink-0 w-[64px] h-[64px] rounded-[16px] flex flex-col items-center justify-center"
+          style={{ background: "linear-gradient(160deg, #8aba5a 0%, #4f7a28 100%)" }}
+        >
+          <span className="text-[13px] tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "rgba(255,255,255,0.85)" }}>
+            {appt.month}
+          </span>
+          <span className="text-[24px] leading-none mt-0.5" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#fff" }}>
+            {appt.day}
+          </span>
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>
+            {appt.doctor}
+          </p>
+          <div className="flex items-center gap-1.5 mt-0.5">
+            <p className="text-[14px] truncate" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>
+              {appt.clinic}
+            </p>
+            <span className="w-1 h-1 rounded-full shrink-0" style={{ background: "#c9c9c9" }} />
+            <p className="text-[14px] shrink-0" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>
+              {appt.time}
+            </p>
+          </div>
+          <span
+            className="inline-flex items-center mt-2 rounded-full px-2.5 py-1 text-[13px]"
+            style={{ background: "rgba(255,168,202,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}
+          >
+            {appt.daysAway} {appt.daysAway === 1 ? "day" : "days"} away
+          </span>
+        </div>
+      </div>
+      <button
+        className="mt-3 w-full h-[40px] rounded-[40px] flex items-center justify-center gap-2 text-[13px] active:scale-[0.98] transition-transform"
+        style={{ border: `1.5px solid ${BLUSH}`, color: "#b25b7f", background: "transparent", fontFamily: "'Quicksand:SemiBold',sans-serif" }}
+      >
+        <MessageCircle size={15} />
+        Message {appt.doctor}
+      </button>
+    </div>
+  );
+}
+
 // ═══════════════════════════════════════════════════════════════ OVERVIEW ════
 function OverviewScreen({
   onNavigate,
   name,
+  appt,
 }: {
   onNavigate: (s: DoctorSubScreen) => void;
   name: string;
+  appt: ApptInfo;
 }) {
   const navCards: { id: DoctorSubScreen; icon: React.ReactNode; title: string; sub: string }[] = [
     {
@@ -152,7 +224,7 @@ function OverviewScreen({
       id: "brief",
       icon: <FileText size={20} color="#fff" />,
       title: "Preview & share brief",
-      sub: "PDF summary for Dr. Patel",
+      sub: `PDF summary for ${appt?.doctor ?? "your doctor"}`,
     },
   ];
 
@@ -169,52 +241,7 @@ function OverviewScreen({
       </div>
 
       {/* next appointment card */}
-      <div
-        className="rounded-[18px] p-4"
-        style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,168,202,0.28)" }}
-      >
-        <div className="flex items-center gap-3">
-          {/* date chip */}
-          <div
-            className="shrink-0 w-[64px] h-[64px] rounded-[16px] flex flex-col items-center justify-center"
-            style={{ background: "linear-gradient(160deg, #8aba5a 0%, #4f7a28 100%)" }}
-          >
-            <span className="text-[13px] tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "rgba(255,255,255,0.85)" }}>
-              {APPOINTMENT.month}
-            </span>
-            <span className="text-[24px] leading-none mt-0.5" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#fff" }}>
-              {APPOINTMENT.day}
-            </span>
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>
-              {APPOINTMENT.doctor}
-            </p>
-            <div className="flex items-center gap-1.5 mt-0.5">
-              <p className="text-[14px] truncate" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>
-                {APPOINTMENT.clinic}
-              </p>
-              <span className="w-1 h-1 rounded-full shrink-0" style={{ background: "#c9c9c9" }} />
-              <p className="text-[14px] shrink-0" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>
-                {APPOINTMENT.time}
-              </p>
-            </div>
-            <span
-              className="inline-flex items-center mt-2 rounded-full px-2.5 py-1 text-[13px]"
-              style={{ background: "rgba(255,168,202,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}
-            >
-              {APPOINTMENT.daysAway} days away
-            </span>
-          </div>
-        </div>
-        <button
-          className="mt-3 w-full h-[40px] rounded-[40px] flex items-center justify-center gap-2 text-[13px] active:scale-[0.98] transition-transform"
-          style={{ border: `1.5px solid ${BLUSH}`, color: "#b25b7f", background: "transparent", fontFamily: "'Quicksand:SemiBold',sans-serif" }}
-        >
-          <MessageCircle size={15} />
-          Message {APPOINTMENT.doctor}
-        </button>
-      </div>
+      <AppointmentCard appt={appt} />
 
       {/* navigation cards */}
       <div className="space-y-2.5">
@@ -516,17 +543,22 @@ function BriefScreen({
   name,
   daysPostpartum,
   selectedQuestions,
+  birthType,
+  appt,
 }: {
   name: string;
   daysPostpartum: number;
   selectedQuestions: QuestionItem[];
+  birthType?: string;
+  appt: ApptInfo;
 }) {
   const [shared, setShared] = useState<null | "pdf" | "send">(null);
+  const deliveryLabel = birthType || "Vaginal birth";
 
   const sections = [
     {
       label: "Profile",
-      body: `Vaginal birth, first-time mother, ${daysPostpartum} days postpartum. Completed 6 daily check-ins.`,
+      body: `${deliveryLabel}, first-time mother, ${daysPostpartum} days postpartum. Completed 6 daily check-ins.`,
     },
     {
       label: "Key patterns",
@@ -548,7 +580,7 @@ function BriefScreen({
             Mantra Patient Brief
           </p>
           <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-            {[name, `Day ${daysPostpartum} postpartum`, `For ${APPOINTMENT.doctor}`, "Jun 12"].map((meta, i, arr) => (
+            {[name, `Day ${daysPostpartum} postpartum`, `For ${appt?.doctor ?? "your doctor"}`, appt?.formatted ?? "No appointment"].map((meta, i, arr) => (
               <div key={meta} className="flex items-center gap-1.5">
                 <span className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "rgba(255,255,255,0.85)" }}>
                   {meta}
@@ -620,7 +652,7 @@ function BriefScreen({
           Download PDF
         </button>
         <PrimaryButton onClick={() => setShared("send")} icon={<Share2 size={16} />}>
-          Share with {APPOINTMENT.doctor}
+          Share with {appt?.doctor ?? "your doctor"}
         </PrimaryButton>
       </div>
 
@@ -638,7 +670,7 @@ function BriefScreen({
             <p className="text-[14px]" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: GREEN_TEXT }}>
               {shared === "pdf"
                 ? "Your brief is ready to download."
-                : `Sent to ${APPOINTMENT.doctor}. They'll see it before your visit.`}
+                : `Sent to ${appt?.doctor ?? "your doctor"}. They'll see it before your visit.`}
             </p>
           </motion.div>
         )}
@@ -650,22 +682,28 @@ function BriefScreen({
 // ─── types + main ─────────────────────────────────────────────────────────────
 type DoctorSubScreen = "overview" | "patterns" | "questions" | "brief";
 
-const SUB_TITLE: Record<Exclude<DoctorSubScreen, "overview">, { title: string; subtitle: string }> = {
-  patterns: { title: "Patterns", subtitle: "Based on your last 18 days of check-ins" },
-  questions: { title: "Questions", subtitle: "Tick what you want to raise. Add your own below." },
-  brief: { title: "Brief", subtitle: "Review before sharing with Dr. Patel" },
-};
+function makeSUBTITLE(doctorName: string) {
+  return {
+    patterns: { title: "Patterns", subtitle: "Based on your last 18 days of check-ins" },
+    questions: { title: "Questions", subtitle: "Tick what you want to raise. Add your own below." },
+    brief: { title: "Brief", subtitle: `Review before sharing with ${doctorName}` },
+  };
+}
 
-export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: Role }) {
+export function DoctorScreen({ gs, role = "mother", data }: { gs: GlobalState; role?: Role; data?: UserData }) {
   const [screen, setScreen] = useState<DoctorSubScreen>("overview");
   const [questions, setQuestions] = useState<QuestionItem[]>(INITIAL_QUESTIONS);
 
   const access = DOCTOR_ACCESS[role];
   const rm = roleMeta(role);
-  const name = (gs.user.name || "Maya").trim();
+  const name = (data?.name || gs.user.name || "Maya").trim();
+  const birthType = data?.birthType || "";
+  const appt = computeAppointment(data?.appointmentDate);
+  const SUB_TITLE = makeSUBTITLE(appt?.doctor ?? "your doctor");
   // days postpartum from birth date, falling back to the wireframe's 18
   const daysPostpartum = (() => {
-    const d = new Date(gs.user.birthDate);
+    const bd = data?.birthDate || gs.user.birthDate;
+    const d = new Date(bd);
     if (isNaN(d.getTime())) return 18;
     const diff = Math.floor((Date.now() - d.getTime()) / 86_400_000);
     return diff > 0 ? diff : 18;
@@ -741,11 +779,17 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
           {/* appointment card */}
           <div className="rounded-[18px] p-4" style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,168,202,0.28)" }}>
             <p className="text-[13px] mb-1" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "#b25b7f" }}>Upcoming appointment</p>
-            <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>{APPOINTMENT.doctor}</p>
-            <p className="text-[14px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>{APPOINTMENT.clinic} · {APPOINTMENT.time}</p>
-            <span className="inline-flex items-center mt-2 rounded-full px-2.5 py-1 text-[13px]" style={{ background: "rgba(255,168,202,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
-              {APPOINTMENT.daysAway} days away
-            </span>
+            {appt ? (
+              <>
+                <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>{appt.doctor}</p>
+                <p className="text-[14px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>{appt.clinic} · {appt.time}</p>
+                <span className="inline-flex items-center mt-2 rounded-full px-2.5 py-1 text-[13px]" style={{ background: "rgba(255,168,202,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
+                  {appt.daysAway} {appt.daysAway === 1 ? "day" : "days"} away
+                </span>
+              </>
+            ) : (
+              <p className="text-[15px] mt-1" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#5b5b5b" }}>No appointment scheduled</p>
+            )}
           </div>
           {/* summary metrics */}
           <div className="rounded-[16px] p-4 space-y-3" style={{ background: CREAM, boxShadow: CARD_SHADOW }}>
@@ -786,21 +830,7 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
             Stay informed so you can support her at the right moments.
           </p>
           {/* appointment card */}
-          <div className="rounded-[18px] p-4" style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,168,202,0.28)" }}>
-            <div className="flex items-center gap-3">
-              <div className="shrink-0 w-[64px] h-[64px] rounded-[16px] flex flex-col items-center justify-center" style={{ background: "linear-gradient(160deg, #8aba5a 0%, #4f7a28 100%)" }}>
-                <span className="text-[13px] tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "rgba(255,255,255,0.85)" }}>{APPOINTMENT.month}</span>
-                <span className="text-[24px] leading-none mt-0.5" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#fff" }}>{APPOINTMENT.day}</span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>{APPOINTMENT.doctor}</p>
-                <p className="text-[14px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>{APPOINTMENT.clinic} · {APPOINTMENT.time}</p>
-                <span className="inline-flex items-center mt-2 rounded-full px-2.5 py-1 text-[13px]" style={{ background: "rgba(255,168,202,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
-                  {APPOINTMENT.daysAway} days away
-                </span>
-              </div>
-            </div>
-          </div>
+          <AppointmentCard appt={appt} />
           {/* her patterns summary */}
           <div className="rounded-[16px] p-4 space-y-3" style={{ background: CREAM, boxShadow: CARD_SHADOW }}>
             <p className="text-[13px] uppercase tracking-[0.6px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: SAGE_LIGHT }}>Her recent signals</p>
@@ -848,7 +878,7 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
             exit={{ x: -30, opacity: 0 }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
           >
-            <OverviewScreen onNavigate={setScreen} name={name} />
+            <OverviewScreen onNavigate={setScreen} name={name} appt={appt} />
           </motion.div>
         ) : (
           <motion.div
@@ -873,7 +903,7 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
               />
             )}
             {screen === "brief" && (
-              <BriefScreen name={name} daysPostpartum={daysPostpartum} selectedQuestions={selectedQuestions} />
+              <BriefScreen name={name} daysPostpartum={daysPostpartum} selectedQuestions={selectedQuestions} birthType={birthType} appt={appt} />
             )}
           </motion.div>
         )}

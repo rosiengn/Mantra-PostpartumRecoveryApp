@@ -25,6 +25,12 @@ const defaultBirthDate = () => {
   return d.toISOString().slice(0, 10);
 };
 
+const defaultAppointmentDate = () => {
+  const d = new Date();
+  d.setDate(d.getDate() + 14);
+  return d.toISOString().slice(0, 10);
+};
+
 const FLOW: Array<(p: ScreenProps) => JSX.Element> = [
   SplashScreen,       // 0 — no progress bar
   RoleSelectScreen,   // 1 — no progress bar (intro role choice)
@@ -93,6 +99,8 @@ export default function App() {
     mind: [],
     context: [],
     role: "mother",
+    appointmentDate: defaultAppointmentDate(),
+    circleMembers: [],
   });
   // latest daily check-in — feeds the unified emotional-state system
   const [checkIn, setCheckIn] = useState<CheckInData | null>(null);

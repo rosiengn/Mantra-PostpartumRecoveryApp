@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Droplet, Check, X, Heart, Activity, Leaf } from "lucide-react";
+import { Check, Heart, Activity, Leaf, AlertCircle, PhoneCall, ShieldAlert } from "lucide-react";
 
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import bodyMap from "../../imports/DailyCheckin1-1/eee64d3a637e7b53bfb2b433f0377c4de2efae1b.png";
@@ -215,6 +215,10 @@ export function CheckInFlow({
   // computed reading, frozen when the user reaches the reflection screen
   const [result, setResult] = useState<{ data: CheckInData; mood: Mood } | null>(null);
 
+  // urgent-care escalation — triggered when "Severe headache" is selected at step 2
+  const [showUrgent, setShowUrgent] = useState(false);
+  const [urgentAction, setUrgentAction] = useState<null | "provider" | "urgent">(null);
+
   const toggle = (set: Set<string>, setSet: (s: Set<string>) => void, v: string) => {
     const next = new Set(set);
     next.has(v) ? next.delete(v) : next.add(v);
@@ -246,10 +250,15 @@ export function CheckInFlow({
   };
 
   const next = () => {
+    // Urgent-care escalation: intercept before advancing past the concerns step
+    if (step === 2 && concerns.has("Severe headache")) {
+      setShowUrgent(true);
+      return;
+    }
     if (step < INPUTS - 1) {
       setStep((s) => s + 1);
     } else {
-      // leaving the journal step → freeze the reading and show the reflection
+      // leaving the last step → freeze the reading and show the reflection
       setResult(compute());
       setStep(REFLECTION);
     }
@@ -267,6 +276,173 @@ export function CheckInFlow({
     const r = result ?? compute();
     onComplete(r.data, [...emotions], dest);
   };
+
+  /* ============================================================ URGENT SAFETY SCREEN */
+  if (showUrgent) {
+    const returnToCheckin = () => {
+      setShowUrgent(false);
+      setUrgentAction(null);
+    };
+
+    return (
+      <motion.div
+        className="absolute inset-0 z-[60] flex flex-col"
+        initial={{ opacity: 0, y: 32 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 32 }}
+        transition={{ type: "spring", stiffness: 280, damping: 30 }}
+      >
+        {/* same background as the check-in flow */}
+        <svg className="absolute inset-0 size-full" style={{ zIndex: -1 }} fill="none" preserveAspectRatio="none" viewBox="0 0 402 874">
+          <g clipPath="url(#urg-bg-clip)">
+            <rect fill="#E0EDC7" height="874" width="402" />
+            <g filter="url(#urg-bg-blur)">
+              <ellipse cx="201" cy="441.5" fill="url(#urg-bg-grad)" rx="201" ry="441.5" />
+            </g>
+          </g>
+          <defs>
+            <filter colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse" height="1083" id="urg-bg-blur" width="602" x="-100" y="-100">
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
+              <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape" />
+              <feGaussianBlur result="urg-blur" stdDeviation="50" />
+            </filter>
+            <radialGradient cx="0" cy="0" gradientTransform="translate(201 441.5) rotate(90) scale(441.5 201)" gradientUnits="userSpaceOnUse" id="urg-bg-grad" r="1">
+              <stop stopColor="#FFA0B9" />
+              <stop offset="0.60" stopColor="#FEE0E8" stopOpacity="0.8" />
+              <stop offset="1" stopColor="#FEE0E8" stopOpacity="0" />
+            </radialGradient>
+            <clipPath id="urg-bg-clip"><rect fill="white" height="874" width="402" /></clipPath>
+          </defs>
+        </svg>
+
+        {/* scrollable content */}
+        <div className="flex-1 overflow-y-auto px-6 pb-4 pt-[72px]">
+          {/* icon */}
+          <motion.div
+            className="mx-auto mb-6 flex h-[80px] w-[80px] items-center justify-center rounded-full"
+            style={{ background: "rgba(255,168,202,0.18)", border: "1.5px solid rgba(255,168,202,0.55)" }}
+            initial={{ scale: 0.7, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 320, damping: 22, delay: 0.05 }}
+          >
+            <ShieldAlert size={38} strokeWidth={1.4} color="#c0507e" />
+          </motion.div>
+
+          {/* headline */}
+          <motion.h2
+            className="text-center text-[22px] leading-[28px]"
+            style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#1f1f1f" }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut", delay: 0.12 }}
+          >
+            This may need medical attention.
+          </motion.h2>
+
+          {/* body */}
+          <motion.p
+            className="mt-3 text-center text-[14px] leading-[22px]"
+            style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#5b5b5b" }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut", delay: 0.2 }}
+          >
+            A severe postpartum headache should be checked by a healthcare professional. Mantra cannot determine the cause.
+          </motion.p>
+
+          {/* confirmation states — shown after an action is tapped */}
+          <AnimatePresence mode="wait">
+            {urgentAction && (
+              <motion.div
+                key={urgentAction}
+                className="mt-6 rounded-[20px] p-5"
+                style={{ background: "rgba(255,255,255,0.60)", border: "1px solid rgba(255,255,255,0.72)", backdropFilter: "blur(12px)" }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.32, ease: "easeOut" }}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ background: "rgba(255,168,202,0.28)" }}>
+                    {urgentAction === "provider" ? (
+                      <PhoneCall size={16} color="#c0507e" strokeWidth={1.8} />
+                    ) : (
+                      <AlertCircle size={16} color="#c0507e" strokeWidth={1.8} />
+                    )}
+                  </div>
+                  <div className="flex-1">
+                    {urgentAction === "provider" ? (
+                      <>
+                        <p className="text-[14px] leading-snug" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#1f1f1f" }}>
+                          Contact your midwife, OB, or maternity unit.
+                        </p>
+                        <p className="mt-1.5 text-[13px] leading-[1.6]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b7a4a" }}>
+                          If you can't reach your provider, call your maternity unit directly or seek advice from a nurse line in your area.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-[14px] leading-snug" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#1f1f1f" }}>
+                          If this feels like an emergency, seek immediate care.
+                        </p>
+                        <p className="mt-1.5 text-[13px] leading-[1.6]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b7a4a" }}>
+                          Call your local emergency number or go to the nearest emergency department. Don't wait if symptoms feel severe or are worsening.
+                        </p>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* action buttons */}
+        <motion.div
+          className="flex flex-col gap-3 px-6 pb-[44px] pt-2"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut", delay: 0.28 }}
+        >
+          {!urgentAction ? (
+            <>
+              <button
+                onClick={() => setUrgentAction("provider")}
+                className="flex h-[50px] w-full items-center justify-center gap-2 rounded-[40px] text-[15px] active:scale-[0.98]"
+                style={{ background: PINK, color: GREEN, fontFamily: "'Quicksand:Bold', sans-serif", boxShadow: "0px 6px 18px -6px rgba(255,143,178,0.65)" }}
+              >
+                <PhoneCall size={17} strokeWidth={1.9} />
+                Contact my care provider
+              </button>
+              <button
+                onClick={() => setUrgentAction("urgent")}
+                className="flex h-[50px] w-full items-center justify-center gap-2 rounded-[40px] border-[1.5px] text-[15px] active:scale-[0.98]"
+                style={{ borderColor: "#c0507e", color: "#c0507e", background: "rgba(255,255,255,0.55)", fontFamily: "'Quicksand:Bold', sans-serif" }}
+              >
+                <AlertCircle size={17} strokeWidth={1.9} />
+                Get urgent help
+              </button>
+              <button
+                onClick={returnToCheckin}
+                className="h-[44px] w-full text-[14px] active:opacity-70"
+                style={{ color: "#778538", fontFamily: "'Quicksand:SemiBold', sans-serif" }}
+              >
+                Return to check-in
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={returnToCheckin}
+              className="h-[50px] w-full rounded-[40px] border-[1.5px] text-[15px] active:scale-[0.98]"
+              style={{ borderColor: "#778538", color: "#778538", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+            >
+              Return to check-in
+            </button>
+          )}
+        </motion.div>
+      </motion.div>
+    );
+  }
 
   /* ============================================================ REFLECTION SCREEN */
   if (step === REFLECTION && result) {

@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, ChevronDown, Check, AlertCircle, ArrowUp, Ar
 import { CrayonIcon, type CrayonIconName } from "./CrayonIcon";
 import type { GlobalState } from "../lib/emotionalState";
 import { type Role, roleMeta, INSIGHTS_COPY, INSIGHTS_TREND_COPY } from "../lib/roles";
+import { daysPostpartum } from "./screens";
 
 // ─── shared colours ─────────────────────────────────────────────────────────
 const SAGE = "#778538";
@@ -765,8 +766,17 @@ function ProgressiveStageAccordion() {
   );
 }
 
-function StageGuideTab({ onNavigate, checklistDone }: { onNavigate: (s: InsightSubScreen) => void; checklistDone: number }) {
-  const [stageIdx, setStageIdx] = useState(2);
+function getInitialStage(birthDate?: string): number {
+  if (!birthDate) return 2;
+  const days = daysPostpartum(birthDate);
+  if (days <= 1) return 0;
+  if (days <= 7) return 1;
+  if (days <= 42) return 2;
+  return 3;
+}
+
+function StageGuideTab({ onNavigate, checklistDone, birthDate }: { onNavigate: (s: InsightSubScreen) => void; checklistDone: number; birthDate?: string }) {
+  const [stageIdx, setStageIdx] = useState(() => getInitialStage(birthDate));
   const info = STAGE_INFO[stageIdx];
   const totalChecklist = 7;
 
@@ -1165,12 +1175,14 @@ export function InsightsScreen({
   gs,
   role = "mother",
   onSwitchRole,
+  birthDate,
 }: {
   emotions: string[];
   hasCheckIn: boolean;
   gs: GlobalState;
   role?: Role;
   onSwitchRole?: () => void;
+  birthDate?: string;
 }) {
   const rm = roleMeta(role);
   const [tab, setTab] = useState<InsightTab>("trends");
@@ -1263,7 +1275,7 @@ export function InsightsScreen({
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.22, ease: "easeInOut" }}
                 >
-                  <StageGuideTab onNavigate={setSubScreen} checklistDone={checklistDone} />
+                  <StageGuideTab onNavigate={setSubScreen} checklistDone={checklistDone} birthDate={birthDate} />
                 </motion.div>
               )}
             </AnimatePresence>

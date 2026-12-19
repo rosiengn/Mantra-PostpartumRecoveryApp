@@ -228,7 +228,7 @@ export function HomeScreen({
         {tab === "insights" && (
           <InsightsScreen emotions={emotions} hasCheckIn={!!checkIn} gs={gs} role={role} onSwitchRole={() => setShowRoles(true)} />
         )}
-        {tab === "doctor" && <DoctorScreen gs={gs} role={role} />}
+        {tab === "doctor" && <DoctorScreen gs={gs} role={role} data={data} />}
         {tab === "community" && <SupportScreen role={role} onSwitchRole={() => setShowRoles(true)} />}
         {tab === "home" && (
         <motion.div

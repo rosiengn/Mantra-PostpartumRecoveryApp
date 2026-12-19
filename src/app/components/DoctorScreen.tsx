@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePersistentState } from "../lib/storage";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ChevronLeft,
@@ -186,13 +187,7 @@ function AppointmentCard({ appt }: { appt: ApptInfo }) {
           </span>
         </div>
       </div>
-      <button
-        className="mt-3 w-full h-[40px] rounded-[40px] flex items-center justify-center gap-2 text-[13px] active:scale-[0.98] transition-transform"
-        style={{ border: `1.5px solid ${BLUSH}`, color: "#b25b7f", background: "transparent", fontFamily: "'Quicksand:SemiBold',sans-serif" }}
-      >
-        <MessageCircle size={15} />
-        Message {appt.doctor}
-      </button>
+      {/* "Message {doctor}" is hidden until in-app messaging with a provider exists */}
     </div>
   );
 }
@@ -202,10 +197,12 @@ function OverviewScreen({
   onNavigate,
   name,
   appt,
+  onGetSupport,
 }: {
   onNavigate: (s: DoctorSubScreen) => void;
   name: string;
   appt: ApptInfo;
+  onGetSupport?: () => void;
 }) {
   const navCards: { id: DoctorSubScreen; icon: React.ReactNode; title: string; sub: string }[] = [
     {
@@ -296,27 +293,7 @@ function OverviewScreen({
         </div>
       </div>
 
-      {/* message your care team */}
-      <button
-        className="w-full rounded-[16px] flex items-center gap-3 p-3.5 text-left active:scale-[0.98] transition-transform"
-        style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,168,202,0.28)" }}
-      >
-        <div
-          className="shrink-0 w-10 h-10 rounded-[12px] flex items-center justify-center"
-          style={{ background: "linear-gradient(150deg, #ffa8ca 0%, #e06699 100%)" }}
-        >
-          <MessageCircle size={18} color="#fff" />
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-[14px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>
-            Message your care team
-          </p>
-          <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#b07d92" }}>
-            Send a non-urgent note before your visit
-          </p>
-        </div>
-        <ChevronRight size={18} style={{ color: "#e08bb0" }} />
-      </button>
+      {/* "Message your care team" is hidden until in-app messaging with a provider exists */}
 
       {/* gentle safety / escalation note */}
       <div
@@ -337,6 +314,7 @@ function OverviewScreen({
           </div>
         </div>
         <button
+          onClick={onGetSupport}
           className="mt-3 w-full h-[40px] rounded-[40px] flex items-center justify-center gap-2 text-[13px] active:scale-[0.98] transition-transform"
           style={{ background: "linear-gradient(150deg, #ffa8ca 0%, #e06699 100%)", color: "#fff", fontFamily: "'Quicksand:SemiBold',sans-serif" }}
         >
@@ -690,9 +668,20 @@ function makeSUBTITLE(doctorName: string) {
   };
 }
 
-export function DoctorScreen({ gs, role = "mother", data }: { gs: GlobalState; role?: Role; data?: UserData }) {
+export function DoctorScreen({
+  gs,
+  role = "mother",
+  data,
+  onGetSupport,
+}: {
+  gs: GlobalState;
+  role?: Role;
+  data?: UserData;
+  /** opens the SOS support screen */
+  onGetSupport?: () => void;
+}) {
   const [screen, setScreen] = useState<DoctorSubScreen>("overview");
-  const [questions, setQuestions] = useState<QuestionItem[]>(INITIAL_QUESTIONS);
+  const [questions, setQuestions] = usePersistentState<QuestionItem[]>("doctorQuestions", INITIAL_QUESTIONS);
 
   const access = DOCTOR_ACCESS[role];
   const rm = roleMeta(role);
@@ -878,7 +867,7 @@ export function DoctorScreen({ gs, role = "mother", data }: { gs: GlobalState; r
             exit={{ x: -30, opacity: 0 }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
           >
-            <OverviewScreen onNavigate={setScreen} name={name} appt={appt} />
+            <OverviewScreen onNavigate={setScreen} name={name} appt={appt} onGetSupport={onGetSupport} />
           </motion.div>
         ) : (
           <motion.div

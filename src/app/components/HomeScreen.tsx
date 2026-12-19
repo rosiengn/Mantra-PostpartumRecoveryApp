@@ -24,7 +24,8 @@ import lilyBud from "../../imports/image-1.png";
 import lilyOpen from "../../imports/image-2.png";
 import lilyDroop from "../../imports/image-3.png";
 import lilyFull from "../../imports/image-4.png";
-import { type UserData, weeksPostpartum, computeAppointment } from "./screens";
+import { type UserData, type CircleMember, weeksPostpartum, computeAppointment } from "./screens";
+import { localDay, usePersistentState } from "../lib/storage";
 import { type CheckInData, buildGlobalState } from "../lib/emotionalState";
 
 const NAV_H = 76;
@@ -33,7 +34,8 @@ const CARD_GRAD = "linear-gradient(106deg, #fff8e2 0%, #fdeced 100%)";
 
 /* ---- check-in bouquet: unique days with a check-in in the current week ---- */
 const WEEK_MAX = 7;
-const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+// local calendar day (not UTC), so an evening check-in counts for today
+const isoDay = (d: Date) => localDay(d);
 function startOfWeek(d: Date) {
   const x = new Date(d);
   x.setHours(0, 0, 0, 0);
@@ -42,12 +44,13 @@ function startOfWeek(d: Date) {
   return x;
 }
 const weekId = (d: Date) => isoDay(startOfWeek(d));
-/** most-recent `count` days within the current week (never before the week start) */
+/** the `count` days before today within the current week (never before the week
+ *  start). Today is left out so the first real check-in today adds a flower. */
 function seedWeekDays(count: number) {
   const today = new Date();
   const ws = startOfWeek(today);
   const out: string[] = [];
-  for (let i = 0; i < count; i++) {
+  for (let i = 1; i <= count; i++) {
     const dd = new Date(today);
     dd.setDate(today.getDate() - i);
     if (dd < ws) break;
@@ -182,9 +185,9 @@ export function HomeScreen({
   // active bottom-nav tab
   const [tab, setTab] = useState<"home" | "insights" | "doctor" | "community">("home");
   // raw emotions recorded in the latest check-in — feeds the Insights radar
-  const [emotions, setEmotions] = useState<string[]>([]);
+  const [emotions, setEmotions] = usePersistentState<string[]>("emotions", []);
   // care-network role: seeded from the onboarding choice, switchable in-app
-  const [role, setRole] = useState<Role>(data.role ?? "mother");
+  const [role, setRole] = usePersistentState<Role>("viewRole", data.role ?? "mother");
   const [showRoles, setShowRoles] = useState(false);
 
   const name = (data.name || "Maya").trim();
@@ -207,27 +210,32 @@ export function HomeScreen({
   // check-in bouquet — one flower per unique day checked in during the current
   // week (max 7), deduped so same-day resubmits never add a flower. Resets on a
   // new week. This is a warm record of check-ins only, not a recovery score.
-  const [bouquet, setBouquet] = useState<{ week: string; days: string[] }>(() => ({
+  const [bouquet, setBouquet] = usePersistentState<{ week: string; days: string[] }>("bouquet", () => ({
     week: weekId(new Date()),
     // prototype: start with 3 flowers so the next check-in makes it 4
     days: seedWeekDays(3),
   }));
 
-  // each completed check-in adds one flower (the mount check-in is already seeded)
+  // each completed check-in adds one flower for its day; a second check-in on
+  // the same day only updates the reading and never adds another flower
   const lastCheckIn = useRef(checkIn);
   useEffect(() => {
     if (!checkIn || checkIn === lastCheckIn.current) return;
     lastCheckIn.current = checkIn;
-    const wk = weekId(new Date());
-    const stamp = `${isoDay(new Date())}#${Date.now()}`;
+    const now = new Date();
+    const wk = weekId(now);
+    const day = isoDay(now);
     setBouquet((prev) => {
-      if (prev.week !== wk) return { week: wk, days: [stamp] }; // new week → new bouquet
+      if (prev.week !== wk) return { week: wk, days: [day] }; // new week → new bouquet
+      if (prev.days.includes(day)) return prev; // already counted today
       if (prev.days.length >= WEEK_MAX) return prev; // cap at seven flowers
-      return { week: wk, days: [...prev.days, stamp] };
+      return { week: wk, days: [...prev.days, day] };
     });
   }, [checkIn]);
 
-  const bouquetCount = Math.min(bouquet.days.length, WEEK_MAX);
+  // a bouquet saved in an earlier week shows as empty until the next check-in
+  const bouquetCount =
+    bouquet.week === weekId(new Date()) ? Math.min(new Set(bouquet.days).size, WEEK_MAX) : 0;
 
   // 7-check-in celebration — fires once when the bouquet hits WEEK_MAX
   const [showCelebration, setShowCelebration] = useState(false);
@@ -256,6 +264,10 @@ export function HomeScreen({
 
   const nudge = NUDGES[new Date().getDay()];
 
+  // the support circle the user built in onboarding (empty → demo people below)
+  const circle: CircleMember[] = data.circleMembers ?? [];
+  const firstContact = circle[0]?.name ?? "Abu";
+
   // context handed to the SOS "write it for me" feature
   const supportContext = {
     name,
@@ -263,7 +275,8 @@ export function HomeScreen({
     mood: checkIn ? gs.mood : "overwhelmed",
     sleep: !checkIn ? "low" : gs.emotionalState.energy < 0.4 ? "low" : gs.emotionalState.energy < 0.7 ? "okay" : "good",
     body: !checkIn ? "tense" : gs.emotionalState.stress > 0.6 ? "tense" : gs.emotionalState.stress > 0.4 ? "a little tense" : "relaxed",
-    recipients: ["Abu", "Mom"],
+    recipients: circle.length > 0 ? circle.map((m) => m.name) : ["Abu", "Mom"],
+    circle,
   };
 
   return (
@@ -288,7 +301,9 @@ export function HomeScreen({
         {tab === "insights" && (
           <InsightsScreen emotions={emotions} hasCheckIn={!!checkIn} gs={gs} role={role} onSwitchRole={() => setShowRoles(true)} />
         )}
-        {tab === "doctor" && <DoctorScreen gs={gs} role={role} data={data} />}
+        {tab === "doctor" && (
+          <DoctorScreen gs={gs} role={role} data={data} onGetSupport={() => setOverlay("sos")} />
+        )}
         {tab === "community" && <SupportScreen role={role} onSwitchRole={() => setShowRoles(true)} />}
         {tab === "home" && (
         <motion.div
@@ -394,14 +409,18 @@ export function HomeScreen({
               className="col-span-2 flex min-h-[44px] items-center gap-3 rounded-[12px] px-4 py-3 text-left active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
               style={{ background: "#f7fbf2", border: "1.5px solid #8ec47a", boxShadow: "0 1px 6px rgba(63,89,50,0.08)" }}
             >
-              <img
-                src="https://images.unsplash.com/photo-1480455624313-e29b44bbfde1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxtYW4lMjBwb3J0cmFpdCUyMHByb2ZpbGV8ZW58MXx8fHwxNzgxNjM5NTcwfDA&ixlib=rb-4.1.0&q=80&w=1080"
-                alt="Abu"
-                className="h-9 w-9 shrink-0 rounded-full object-cover"
-              />
+              {circle.length > 0 ? (
+                <InitialsAvatar name={firstContact} size={36} />
+              ) : (
+                <img
+                  src="https://images.unsplash.com/photo-1480455624313-e29b44bbfde1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxtYW4lMjBwb3J0cmFpdCUyMHByb2ZpbGV8ZW58MXx8fHwxNzgxNjM5NTcwfDA&ixlib=rb-4.1.0&q=80&w=1080"
+                  alt="Abu"
+                  className="h-9 w-9 shrink-0 rounded-full object-cover"
+                />
+              )}
               <div className="flex-1 min-w-0">
                 <p className="text-[14px] text-[#3a5228]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
-                  Abu is here
+                  {firstContact} is here
                 </p>
                 <p className="text-[12px] text-[#5c7248]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
                   Reach out for support
@@ -414,8 +433,21 @@ export function HomeScreen({
           {/* ============================== SECTION 6 — your circle */}
           <SectionTitle>Your circle</SectionTitle>
           <div className="flex gap-2">
-            <CircleCard name="Abu" status="Checked in 2h ago" avatarSrc="https://images.unsplash.com/photo-1480455624313-e29b44bbfde1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxtYW4lMjBwb3J0cmFpdCUyMHByb2ZpbGV8ZW58MXx8fHwxNzgxNjM5NTcwfDA&ixlib=rb-4.1.0&q=80&w=1080" />
-            <CircleCard name="Mom" status="Hasn't seen your update" avatarSrc="https://images.unsplash.com/photo-1629540266304-fff9c67b7660?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtaWRkbGUlMjBhZ2VkJTIwd29tYW4lMjBwb3J0cmFpdHxlbnwxfHx8fDE3ODE2Mzk3MDN8MA&ixlib=rb-4.1.0&q=80&w=1080" />
+            {circle.length > 0 ? (
+              // the people added during onboarding (first two shown)
+              circle.slice(0, 2).map((m) => (
+                <CircleCard
+                  key={m.id}
+                  name={m.name}
+                  status={`${m.relationship}${m.onMantra ? " · on Mantra" : m.invited ? " · invited" : ""}`}
+                />
+              ))
+            ) : (
+              <>
+                <CircleCard name="Abu" status="Checked in 2h ago" avatarSrc="https://images.unsplash.com/photo-1480455624313-e29b44bbfde1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxtYW4lMjBwb3J0cmFpdCUyMHByb2ZpbGV8ZW58MXx8fHwxNzgxNjM5NTcwfDA&ixlib=rb-4.1.0&q=80&w=1080" />
+                <CircleCard name="Mom" status="Hasn't seen your update" avatarSrc="https://images.unsplash.com/photo-1629540266304-fff9c67b7660?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtaWRkbGUlMjBhZ2VkJTIwd29tYW4lMjBwb3J0cmFpdHxlbnwxfHx8fDE3ODE2Mzk3MDN8MA&ixlib=rb-4.1.0&q=80&w=1080" />
+              </>
+            )}
             <AddCircleCard />
           </div>
 
@@ -745,11 +777,42 @@ function QuickCard({
   );
 }
 
-function CircleCard({ name, status, avatarSrc }: { name: string; status: string; avatarSrc: string }) {
+/* initials bubble for circle members, who have no photo */
+function InitialsAvatar({ name, size }: { name: string; size: number }) {
+  const initials =
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase())
+      .join("") || "?";
   return (
-    <div className="flex-1 rounded-[8px] p-2" style={{ background: "#edf5e6", border: "1px solid #b2d49e" }}>
-      <img src={avatarSrc} alt={`${name} profile`} className="h-[32px] w-[32px] rounded-full object-cover" />
-      <p className="mt-2 text-[14px] text-[#1f3318]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
+    <span
+      aria-hidden
+      className="flex shrink-0 items-center justify-center rounded-full"
+      style={{
+        width: size,
+        height: size,
+        background: "#ffd6e4",
+        color: "#3f5932",
+        fontSize: Math.round(size * 0.38),
+        fontFamily: "'Quicksand:Bold', sans-serif",
+      }}
+    >
+      {initials}
+    </span>
+  );
+}
+
+function CircleCard({ name, status, avatarSrc }: { name: string; status: string; avatarSrc?: string }) {
+  return (
+    <div className="flex-1 min-w-0 rounded-[8px] p-2" style={{ background: "#edf5e6", border: "1px solid #b2d49e" }}>
+      {avatarSrc ? (
+        <img src={avatarSrc} alt={`${name} profile`} className="h-[32px] w-[32px] rounded-full object-cover" />
+      ) : (
+        <InitialsAvatar name={name} size={32} />
+      )}
+      <p className="mt-2 truncate text-[14px] text-[#1f3318]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
         {name}
       </p>
       <p className="mt-0.5 text-[14px] leading-[16px] text-[#5b5b5b]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePersistentState } from "../lib/storage";
 import { motion, AnimatePresence } from "motion/react";
 import { Heart, MessageCircle, Bookmark, BadgeCheck } from "lucide-react";
 import { CrayonIcon } from "./CrayonIcon";
@@ -655,7 +656,7 @@ function SavedTab({
 // ─── Main SupportScreen ───────────────────────────────────────────────────────
 export function SupportScreen({ role = "mother", onSwitchRole }: { role?: Role; onSwitchRole?: () => void }) {
   const [tab, setTab] = useState<SupportTab>("foryou");
-  const [posts, setPosts] = useState<Post[]>(INITIAL_POSTS);
+  const [posts, setPosts] = usePersistentState<Post[]>("supportPosts", INITIAL_POSTS);
   const rm = roleMeta(role);
 
   const TABS: { id: SupportTab; label: string }[] = [

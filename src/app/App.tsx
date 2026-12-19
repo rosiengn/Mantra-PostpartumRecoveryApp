@@ -7,6 +7,7 @@ import { PairingFlow } from "./components/PairingFlow";
 import { LilyCharmScreen } from "./components/LilyCharmScreen";
 import { LilyCharmInfoScreen } from "./components/LilyCharmInfoScreen";
 import type { CheckInData } from "./lib/emotionalState";
+import { localDay, usePersistentState } from "./lib/storage";
 import {
   type ScreenProps,
   type UserData,
@@ -22,13 +23,13 @@ import {
 const defaultBirthDate = () => {
   const d = new Date();
   d.setDate(d.getDate() - 18);
-  return d.toISOString().slice(0, 10);
+  return localDay(d);
 };
 
 const defaultAppointmentDate = () => {
   const d = new Date();
   d.setDate(d.getDate() + 14);
-  return d.toISOString().slice(0, 10);
+  return localDay(d);
 };
 
 const FLOW: Array<(p: ScreenProps) => JSX.Element> = [
@@ -88,10 +89,12 @@ function ProgressBar({ step }: { step: number }) {
 }
 
 export default function App() {
-  const [step, setStep] = useState(0); // 0..FLOW.length-1, then HOME
+  // step, mode, user data and the latest check-in are saved on this device so
+  // a reload keeps the session (see lib/storage.ts)
+  const [step, setStep] = usePersistentState("step", 0); // 0..FLOW.length-1, then HOME
   const [dir, setDir] = useState(1);
-  const [mode, setMode] = useState<"onboarding" | "pairing">("onboarding");
-  const [data, setDataState] = useState<UserData>({
+  const [mode, setMode] = usePersistentState<"onboarding" | "pairing">("mode", "onboarding");
+  const [data, setDataState] = usePersistentState<UserData>("user", () => ({
     name: "",
     birthDate: defaultBirthDate(),
     birthType: "",
@@ -101,9 +104,9 @@ export default function App() {
     role: "mother",
     appointmentDate: defaultAppointmentDate(),
     circleMembers: [],
-  });
+  }));
   // latest daily check-in — feeds the unified emotional-state system
-  const [checkIn, setCheckIn] = useState<CheckInData | null>(null);
+  const [checkIn, setCheckIn] = usePersistentState<CheckInData | null>("checkIn", null);
 
   const HOME = FLOW.length;
 

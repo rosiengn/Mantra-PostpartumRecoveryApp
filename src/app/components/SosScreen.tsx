@@ -15,6 +15,7 @@ import {
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { BreathExercise } from "./BreathExercise";
 import { CrayonIcon, type CrayonIconName } from "./CrayonIcon";
+import type { CircleMember } from "./screens";
 import wateringCan from "../../imports/Sos/8d763957ccdcf10406b50be2a10a4f360e99ad0c.png";
 import frameCan from "../../imports/Frame182/8d763957ccdcf10406b50be2a10a4f360e99ad0c.png";
 import frameDrop from "../../imports/Frame182/71d4b9b86dc0286fa947e8491ef212c418796bfa.png";
@@ -28,6 +29,8 @@ export interface SupportContext {
   sleep: string;
   body: string;
   recipients: string[];
+  /** the user's support circle; members with a phone number can be called or texted */
+  circle?: CircleMember[];
 }
 
 const DEFAULT_CONTEXT: SupportContext = {
@@ -40,44 +43,36 @@ const DEFAULT_CONTEXT: SupportContext = {
 };
 
 /**
- * Draft a supportive message. Calls the Claude API (claude-sonnet-4-6) when a
- * key is configured; otherwise falls back to a warm local draft so the flow
- * works in the prototype without credentials. Throws on real API failure so the
- * caller can show the error state.
+ * Draft a supportive message. Asks the app's own server function
+ * (api/draft-message.ts on Vercel), which holds the API key on the server.
+ * When that isn't available (local dev, no key configured, or an error), it
+ * falls back to a warm local draft so the flow still works.
  */
 async function draftMessage(ctx: SupportContext, recipient: string): Promise<string> {
-  const system =
-    "You are a warm, compassionate assistant helping a postpartum mother communicate her emotional needs to someone she trusts. Write a short, honest, non-dramatic message she can send right now. Use the recipient's name to open. Write in first person as the mother. Do not mention diagnosis, clinical terms, or the app. Keep it under 60 words. No quotation marks. No subject line. Sound like a real text message, not a formal letter.";
-  const user = `Write a message to ${recipient}. The mother's name is ${ctx.name}. She is ${ctx.weeks} weeks postpartum. Today her mood check-in flagged: ${ctx.mood}. Her sleep was ${ctx.sleep}. Her body feeling was ${ctx.body}. She opened the support screen, which means she is reaching out for help.`;
-
-  const apiKey = (import.meta as unknown as { env?: Record<string, string> }).env
-    ?.VITE_ANTHROPIC_API_KEY;
-
-  if (apiKey) {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+  try {
+    const res = await fetch("/api/draft-message", {
       method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true",
-      },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        model: "claude-sonnet-4-6",
-        max_tokens: 1000,
-        system,
-        messages: [{ role: "user", content: user }],
+        recipient,
+        name: ctx.name,
+        weeks: ctx.weeks,
+        mood: ctx.mood,
+        sleep: ctx.sleep,
+        body: ctx.body,
       }),
     });
-    if (!res.ok) throw new Error(`API ${res.status}`);
-    const data = await res.json();
-    const text = data?.content?.[0]?.text?.trim();
-    if (!text) throw new Error("empty");
-    return text;
+    if (res.ok) {
+      const data = await res.json();
+      const text = typeof data?.text === "string" ? data.text.trim() : "";
+      if (text) return text;
+    }
+  } catch {
+    // network error: use the local draft below
   }
 
   // local fallback — warm draft based on the same check-in context
-  await new Promise((r) => setTimeout(r, 1200));
+  await new Promise((r) => setTimeout(r, 600));
   const opener = recipient;
   const drafts: Record<string, string> = {
     overwhelmed: `Hey ${opener}, today is feeling really heavy and I'm having a hard time. I don't need you to fix anything — I just didn't want to hold it alone. Could you check in on me a little today? It would mean a lot.`,
@@ -393,12 +388,40 @@ function OptionCard({
   );
 }
 
+/** digits and a leading + only, for tel: and sms: links */
+function dialable(phone?: string) {
+  if (!phone) return "";
+  const p = phone.trim();
+  const digits = p.replace(/[^\d]/g, "");
+  if (digits.length < 3) return "";
+  return (p.startsWith("+") ? "+" : "") + digits;
+}
+
+/**
+ * Support lines with numbers checked on their official sites (Dec 2026):
+ * - National Maternal Mental Health Hotline (HRSA): 1-833-TLC-MAMA, call or text
+ * - 988 Suicide & Crisis Lifeline: call or text 988, 24/7
+ * Both are US services.
+ */
+const SUPPORT_LINES: { title: string; sub: string; tel: string; sms: string }[] = [
+  {
+    title: "Maternal Mental Health Hotline",
+    sub: "Call or text 1-833-852-6262 · free, any time",
+    tel: "+18338526262",
+    sms: "+18338526262",
+  },
+  {
+    title: "988 Suicide & Crisis Lifeline",
+    sub: "Call or text 988 · free, 24/7",
+    tel: "988",
+    sms: "988",
+  },
+];
+
 function TalkPanel({ context }: { context: SupportContext }) {
-  const items: { icon: CrayonIconName; iconColor: string; title: string; sub: string }[] = [
-    { icon: "phone",     iconColor: "#5b9821", title: "Call someone in your circle", sub: "Abu · Mom" },
-    { icon: "message",   iconColor: "#4ea0c8", title: "Message a midwife", sub: "Usually replies in minutes" },
-    { icon: "handshake", iconColor: "#d56a93", title: "Peer support line", sub: "Talk to someone who's been there" },
-  ];
+  // people from the user's circle who have a phone number to call
+  const callable = (context.circle ?? []).filter((m) => dialable(m.phone));
+
   return (
     <div className="flex flex-col gap-3">
       <p
@@ -407,29 +430,38 @@ function TalkPanel({ context }: { context: SupportContext }) {
       >
         You don&rsquo;t have to explain everything. Just reach out.
       </p>
-      {items.map((it) => (
-        <button
-          key={it.title}
-          className="flex items-center gap-3 rounded-[14px] bg-[#fdfbf7] p-3 text-left shadow-[0_2px_10px_rgba(63,89,50,0.08)] active:scale-[0.99]"
-        >
-          <CrayonIcon name={it.icon} size={24} color={it.iconColor} />
-          <span className="flex-1">
-            <span
-              className="block text-[16px] text-black"
-              style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
-            >
-              {it.title}
-            </span>
-            <span
-              className="block text-[13px] text-[#5b5b5b]"
-              style={{ fontFamily: "'Inter:Regular', sans-serif" }}
-            >
-              {it.sub}
-            </span>
-          </span>
-          <ChevronRight size={20} color="#3f5932" />
-        </button>
+
+      {/* call someone in your circle — only people with a phone number */}
+      {callable.map((m) => (
+        <SupportRow
+          key={m.id}
+          icon="phone"
+          iconColor="#5b9821"
+          title={`Call ${m.name}`}
+          sub={`${m.relationship} · in your circle`}
+          tel={dialable(m.phone)}
+          sms={dialable(m.phone)}
+        />
       ))}
+
+      {/* real support lines */}
+      {SUPPORT_LINES.map((l) => (
+        <SupportRow
+          key={l.title}
+          icon="handshake"
+          iconColor="#d56a93"
+          title={l.title}
+          sub={l.sub}
+          tel={l.tel}
+          sms={l.sms}
+        />
+      ))}
+      <p
+        className="-mt-1 text-[12px] text-[#5b5b5b]"
+        style={{ fontFamily: "'Inter:Regular', sans-serif" }}
+      >
+        These lines are for the US. If you or your baby are in danger, call 911.
+      </p>
 
       {/* AI-drafted message */}
       <p
@@ -443,19 +475,89 @@ function TalkPanel({ context }: { context: SupportContext }) {
   );
 }
 
-type WriteState = "idle" | "loading" | "ready" | "sent" | "error";
+/** a support option: tapping the row calls; the small Text button opens messages */
+function SupportRow({
+  icon,
+  iconColor,
+  title,
+  sub,
+  tel,
+  sms,
+}: {
+  icon: CrayonIconName;
+  iconColor: string;
+  title: string;
+  sub: string;
+  tel: string;
+  sms?: string;
+}) {
+  return (
+    <div className="flex items-center gap-2 rounded-[14px] bg-[#fdfbf7] p-3 shadow-[0_2px_10px_rgba(63,89,50,0.08)]">
+      <a
+        href={`tel:${tel}`}
+        className="flex min-w-0 flex-1 items-center gap-3 text-left active:scale-[0.99]"
+        aria-label={`Call ${title}`}
+      >
+        <CrayonIcon name={icon} size={24} color={iconColor} />
+        <span className="min-w-0 flex-1">
+          <span
+            className="block text-[16px] text-black"
+            style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
+          >
+            {title}
+          </span>
+          <span
+            className="block text-[13px] text-[#5b5b5b]"
+            style={{ fontFamily: "'Inter:Regular', sans-serif" }}
+          >
+            {sub}
+          </span>
+        </span>
+        <Phone size={18} color="#3f5932" aria-hidden />
+      </a>
+      {sms && (
+        <a
+          href={`sms:${sms}`}
+          className="flex h-[32px] shrink-0 items-center gap-1 rounded-full bg-[#eef4e4] px-3 text-[13px] text-[#3f5932] active:scale-95"
+          style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
+          aria-label={`Text ${title}`}
+        >
+          <MessageCircle size={14} aria-hidden /> Text
+        </a>
+      )}
+    </div>
+  );
+}
+
+// "handoff" = the draft was passed to the phone's messages app, share sheet or
+// clipboard. Mantra cannot send it or know whether it was sent, so it never
+// claims it was.
+type WriteState = "idle" | "loading" | "ready" | "handoff" | "error";
+type Handoff = "sms" | "share" | "copy";
 
 function WriteForMe({ context }: { context: SupportContext }) {
   const [open, setOpen] = useState(false);
   const [recipient, setRecipient] = useState<string | null>(null);
   const [state, setState] = useState<WriteState>("idle");
   const [draft, setDraft] = useState("");
+  const [handoff, setHandoff] = useState<Handoff>("sms");
 
   const reset = () => {
     setRecipient(null);
     setState("idle");
     setDraft("");
   };
+
+  // phone number for the chosen recipient, if they are in the circle with one
+  const recipientPhone = dialable(
+    (context.circle ?? []).find((m) => m.name === recipient)?.phone,
+  );
+  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+  const sendMode: Handoff = recipientPhone ? "sms" : canShare ? "share" : "copy";
+  // iOS and Android both accept "sms:<number>?&body=<text>"
+  const smsHref = recipientPhone
+    ? `sms:${recipientPhone}?&body=${encodeURIComponent(draft)}`
+    : "";
   const toggle = () => {
     if (open) {
       setOpen(false);
@@ -477,13 +579,36 @@ function WriteForMe({ context }: { context: SupportContext }) {
     }
   };
 
-  const send = () => {
-    setState("sent");
-    setTimeout(() => {
-      setOpen(false);
-      setTimeout(reset, 250);
-    }, 2000);
+  // hand the draft to the device; nothing is sent from Mantra itself
+  const shareOrCopy = async () => {
+    if (sendMode === "share") {
+      try {
+        await navigator.share({ text: draft });
+        setHandoff("share");
+        setState("handoff");
+      } catch (err) {
+        // the user closed the share sheet: stay on the draft
+        if ((err as DOMException)?.name !== "AbortError") {
+          await copyDraft();
+        }
+      }
+      return;
+    }
+    await copyDraft();
   };
+
+  const copyDraft = async () => {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setHandoff("copy");
+      setState("handoff");
+    } catch {
+      setState("error");
+    }
+  };
+
+  const sendLabel =
+    sendMode === "sms" ? "Open in Messages" : sendMode === "share" ? "Share message" : "Copy message";
 
   return (
     <div className="rounded-[14px] bg-[#fdfbf7] p-3 shadow-[0_2px_10px_rgba(63,89,50,0.08)]">
@@ -516,12 +641,26 @@ function WriteForMe({ context }: { context: SupportContext }) {
             className="overflow-hidden"
           >
             <div className="mt-4 border-t border-[#ece6dd] pt-4">
-              {state === "sent" ? (
-                <div className="flex items-center justify-center gap-2 py-2">
-                  <Check size={18} color="#3f5932" strokeWidth={3} />
-                  <span className="text-[14px] text-[#3f5932]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
-                    Sent to {recipient}
-                  </span>
+              {state === "handoff" ? (
+                <div className="py-2 text-center">
+                  <div className="flex items-center justify-center gap-2">
+                    <Check size={18} color="#3f5932" strokeWidth={3} />
+                    <span className="text-[14px] text-[#3f5932]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
+                      {handoff === "copy" ? "Message copied" : "Your message is ready to send"}
+                    </span>
+                  </div>
+                  <p className="mx-auto mt-1 max-w-[280px] text-[13px] text-[#5b5b5b]" style={{ fontFamily: "'Inter:Regular', sans-serif" }}>
+                    {handoff === "copy"
+                      ? `Paste it into a message to ${recipient}. Mantra doesn't send it for you.`
+                      : `Send it to ${recipient} from your messages app. Mantra doesn't send it for you.`}
+                  </p>
+                  <button
+                    onClick={() => setState("ready")}
+                    className="mt-2 text-[14px] text-[#3f5932] underline"
+                    style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
+                  >
+                    Back to the message
+                  </button>
                 </div>
               ) : (
                 <>
@@ -582,14 +721,14 @@ function WriteForMe({ context }: { context: SupportContext }) {
                   {state === "error" && (
                     <div className="mt-4 text-center">
                       <p className="text-[14px] text-[#5b5b5b]" style={{ fontFamily: "'Inter:Regular', sans-serif" }}>
-                        Something went wrong. Try again.
+                        {draft ? "Couldn't copy the message. Select the text and copy it." : "Something went wrong. Try again."}
                       </p>
                       <button
-                        onClick={generate}
+                        onClick={draft ? () => setState("ready") : generate}
                         className="mt-1 text-[14px] text-[#3f5932] underline"
                         style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
                       >
-                        Try again
+                        {draft ? "Back to the message" : "Try again"}
                       </button>
                     </div>
                   )}
@@ -602,13 +741,28 @@ function WriteForMe({ context }: { context: SupportContext }) {
                         className="min-h-[100px] w-full rounded-[10px] border border-[#e3ddd2] bg-white p-3 text-[14px] text-[#333] outline-none"
                         style={{ fontFamily: "'Inter:Regular', sans-serif" }}
                       />
-                      <button
-                        onClick={send}
-                        className="mt-4 h-[52px] w-full rounded-[14px] text-[16px] text-[#3f5932] active:scale-[0.98]"
-                        style={{ background: "#ffa8ca", fontFamily: "'Quicksand:Bold', sans-serif" }}
-                      >
-                        Send to {recipient}
-                      </button>
+                      {sendMode === "sms" ? (
+                        <a
+                          href={smsHref}
+                          onClick={() => {
+                            setHandoff("sms");
+                            // let the link open the messages app first
+                            setTimeout(() => setState("handoff"), 300);
+                          }}
+                          className="mt-4 flex h-[52px] w-full items-center justify-center rounded-[14px] text-[16px] text-[#3f5932] active:scale-[0.98]"
+                          style={{ background: "#ffa8ca", fontFamily: "'Quicksand:Bold', sans-serif" }}
+                        >
+                          {sendLabel}
+                        </a>
+                      ) : (
+                        <button
+                          onClick={shareOrCopy}
+                          className="mt-4 h-[52px] w-full rounded-[14px] text-[16px] text-[#3f5932] active:scale-[0.98]"
+                          style={{ background: "#ffa8ca", fontFamily: "'Quicksand:Bold', sans-serif" }}
+                        >
+                          {sendLabel}
+                        </button>
+                      )}
                       <button
                         onClick={generate}
                         className="mt-2 h-[44px] w-full text-[14px] text-[#5b5b5b]"

@@ -10,6 +10,7 @@ import lilyDroop from "../../imports/image-3.png";
 import lilyFull from "../../imports/image-4.png";
 import weatherPaths from "../../imports/DailyCheckin1-6/svg-0q6kl5a29r";
 import { EmotionSpiderChart } from "./EmotionSpiderChart";
+import { CrayonIcon } from "./CrayonIcon";
 import type { CheckInData } from "../lib/emotionalState";
 
 /* ---- design tokens matched to the onboarding + home screens ---- */
@@ -729,11 +730,11 @@ export function CheckInFlow({
                     </p>
                     <div className="mt-3 flex flex-col gap-2">
                       {[
-                        { emoji: "🤍", label: "Yes, I felt cared for" },
-                        { emoji: "🌤️", label: "Mostly" },
-                        { emoji: "🌥️", label: "A little" },
-                        { emoji: "🌧️", label: "Not today" },
-                      ].map(({ emoji, label }) => {
+                        { icon: "heart"  as const, label: "Yes, I felt cared for" },
+                        { icon: "sun"    as const, label: "Mostly" },
+                        { icon: "cloudy" as const, label: "A little" },
+                        { icon: "rain"   as const, label: "Not today" },
+                      ].map(({ icon, label }) => {
                         const on = supported === label;
                         return (
                           <button
@@ -748,7 +749,9 @@ export function CheckInFlow({
                                 : "inset 0 1px 0 rgba(255,255,255,0.60)",
                             }}
                           >
-                            <span className="text-[22px] leading-none">{emoji}</span>
+                            <span className="flex h-[36px] w-[36px] flex-none items-center justify-center">
+                              <CrayonIcon name={icon} size={28} color={on ? "#c0507e" : undefined} />
+                            </span>
                             <span
                               className="flex-1 text-[14px]"
                               style={{
@@ -789,11 +792,11 @@ export function CheckInFlow({
                     </p>
                     <div className="mt-3 flex flex-col gap-2">
                       {[
-                        { emoji: "🌸", label: "Very confident" },
-                        { emoji: "🌼", label: "Mostly confident" },
-                        { emoji: "🍃", label: "Unsure" },
-                        { emoji: "🌱", label: "I struggled today" },
-                      ].map(({ emoji, label }) => {
+                        { icon: "flower"   as const, label: "Very confident" },
+                        { icon: "lotus"    as const, label: "Mostly confident" },
+                        { icon: "leaf"     as const, label: "Unsure" },
+                        { icon: "recovery" as const, label: "I struggled today" },
+                      ].map(({ icon, label }) => {
                         const on = confidence === label;
                         return (
                           <button
@@ -808,7 +811,9 @@ export function CheckInFlow({
                                 : "inset 0 1px 0 rgba(255,255,255,0.60)",
                             }}
                           >
-                            <span className="text-[22px] leading-none">{emoji}</span>
+                            <span className="flex h-[36px] w-[36px] flex-none items-center justify-center">
+                              <CrayonIcon name={icon} size={28} color={on ? "#3f5932" : undefined} />
+                            </span>
                             <span
                               className="flex-1 text-[14px]"
                               style={{

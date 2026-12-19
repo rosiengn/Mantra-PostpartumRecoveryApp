@@ -37,7 +37,7 @@ const FLOW: Array<(p: ScreenProps) => JSX.Element> = [
   ReadyScreen2,       // 9 — no progress bar
 ];
 
-const TOTAL_STEPS = 6; // segments in the progress bar
+const TOTAL_STEPS = 4; // segments in the progress bar
 const BAR_OFFSET = 2;  // first FLOW index that shows the bar (NameDateScreen)
 
 /**

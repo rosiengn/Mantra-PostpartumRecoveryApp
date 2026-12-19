@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 import vaseImg from "../../imports/Frame191/8dc4b03f7c12fa86386cbb1dd1e1d8db9552ff0c.png";
@@ -124,12 +124,72 @@ export function CheckInBouquet({ count }: { count: number }) {
         />
       </div>
 
+      {/* lotus row — exact count of unique days checked in this week */}
+      <LotusRow count={n} />
+
       <p
-        className="mt-1 text-center text-[14px] leading-[20px] text-[#3f5932]"
+        className="mt-1.5 text-center text-[14px] leading-[20px] text-[#3f5932]"
         style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
       >
         {caption}
       </p>
+    </div>
+  );
+}
+
+/* single lotus bud — soft, outline-free, in Mantra's crayon-pastel style */
+function Lotus({ color, size = 16 }: { color: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <g fill={color}>
+        <path d="M12 4C14.3 9 14.3 15 12 21C9.7 15 9.7 9 12 4Z" />
+        <path d="M12 21C8 17.4 5.6 12.8 5 7.8C9.6 9.3 11.5 14 12 21Z" />
+        <path d="M12 21C16 17.4 18.4 12.8 19 7.8C14.4 9.3 12.5 14 12 21Z" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * Seven lotus buds = the seven days of the current week. Filled left→right for
+ * each unique day checked in. A gentle record of showing up — not a score.
+ */
+function LotusRow({ count }: { count: number }) {
+  const reduce = useReducedMotion();
+  const n = Math.max(0, Math.min(MAX_FLOWERS, count));
+
+  const FILLED = "#ff6fa5"; // rich pink — completed
+  const EMPTY = "#ffc1d6"; // pale pink — incomplete (rendered at low opacity)
+
+  // track which bud just became filled so only that one blooms in
+  const prev = useRef(n);
+  const [bloomIdx, setBloomIdx] = useState(-1);
+  useEffect(() => {
+    if (n > prev.current) setBloomIdx(n - 1);
+    prev.current = n;
+  }, [n]);
+
+  return (
+    <div
+      className="mt-3 flex items-center justify-center gap-2"
+      role="img"
+      aria-label={`${n} of ${MAX_FLOWERS} days checked in this week.`}
+    >
+      {Array.from({ length: MAX_FLOWERS }).map((_, i) => {
+        const filled = i < n;
+        const isNew = filled && i === bloomIdx;
+        return (
+          <motion.div
+            key={i}
+            initial={false}
+            animate={isNew && !reduce ? { scale: [0.4, 1.15, 1], opacity: [0, 1, 1] } : { scale: 1 }}
+            transition={isNew && !reduce ? { duration: 0.32, ease: "easeOut" } : { duration: 0 }}
+            style={{ opacity: filled ? 1 : 0.28 }}
+          >
+            <Lotus color={filled ? FILLED : EMPTY} />
+          </motion.div>
+        );
+      })}
     </div>
   );
 }

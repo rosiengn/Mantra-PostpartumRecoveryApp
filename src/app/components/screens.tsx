@@ -25,6 +25,8 @@ export interface UserData {
   context: string[];
   /** who the user is signing up as — chosen in onboarding, switchable later */
   role: Role;
+  /** for non-mother roles: the mother they've paired with */
+  connectedTo?: { name: string; handle: string };
 }
 
 export interface ScreenProps {

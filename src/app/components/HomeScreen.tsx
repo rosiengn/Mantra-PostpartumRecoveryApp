@@ -409,7 +409,7 @@ export function HomeScreen({
 
           {/* ============================== SECTION 6 — gentle reminder */}
           <div
-            className="rounded-[16px] p-4 shadow-[0px_1px_6.3px_0px_rgba(71,22,22,0.15)]"
+            className="rounded-[16px] p-4 shadow-[0px_1px_6.3 my-[16px]px_0px_rgba(71,22,22,0.15)] mx-[0px] my-[16px]"
             style={{ backgroundImage: "linear-gradient(104.95deg, rgb(245,233,255) 0%, rgb(248,241,240) 100%)" }}
           >
             <p className="text-[16px] text-black" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", letterSpacing: "0.16px" }}>

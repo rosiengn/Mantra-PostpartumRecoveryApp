@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 
 import { PhoneFrame } from "./components/PhoneFrame";
 import { HomeScreen } from "./components/HomeScreen";
+import { PairingFlow } from "./components/PairingFlow";
 import type { CheckInData } from "./lib/emotionalState";
 import {
   type ScreenProps,
@@ -83,6 +84,7 @@ function ProgressBar({ step }: { step: number }) {
 export default function App() {
   const [step, setStep] = useState(0); // 0..FLOW.length-1, then HOME
   const [dir, setDir] = useState(1);
+  const [mode, setMode] = useState<"onboarding" | "pairing">("onboarding");
   const [data, setDataState] = useState<UserData>({
     name: "",
     birthDate: defaultBirthDate(),
@@ -101,16 +103,31 @@ export default function App() {
     setDataState((d) => ({ ...d, ...patch }));
 
   const next = () => {
+    // After RoleSelectScreen (step 1): branch to pairing flow for non-mother roles
+    if (step === 1 && data.role !== "mother") {
+      setDir(1);
+      setMode("pairing");
+      return;
+    }
     setDir(1);
     setStep((s) => Math.min(s + 1, HOME));
   };
+
   const prev = () => {
     setDir(-1);
     setStep((s) => Math.max(s - 1, 0));
   };
+
   const goHome = () => {
     setDir(1);
     setStep(HOME);
+  };
+
+  // Return from pairing flow back to role select
+  const returnToRoleSelect = () => {
+    setDir(-1);
+    setMode("onboarding");
+    setStep(1);
   };
 
   const props: ScreenProps = useMemo(
@@ -123,24 +140,46 @@ export default function App() {
   return (
     <div className="size-full">
       <PhoneFrame>
-        {/* Stable progress bar — sits above animated screens, never remounts */}
-        <ProgressBar step={step} />
+        {/* Progress bar only shows during mother onboarding flow */}
+        {mode === "onboarding" && <ProgressBar step={step} />}
+
         <AnimatePresence mode="popLayout" custom={dir}>
-          <motion.div
-            key={step}
-            className="absolute inset-0"
-            custom={dir}
-            initial={{ x: dir * 60, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: dir * -60, opacity: 0 }}
-            transition={{ duration: 0.32, ease: "easeInOut" }}
-          >
-            {Current ? (
-              <Current {...props} />
-            ) : (
-              <HomeScreen data={data} checkIn={checkIn} onCheckIn={setCheckIn} />
-            )}
-          </motion.div>
+          {mode === "pairing" ? (
+            /* ── Non-mother pairing flow ─────────────────────────────── */
+            <motion.div
+              key="pairing"
+              className="absolute inset-0"
+              custom={dir}
+              initial={{ x: dir * 60, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: dir * -60, opacity: 0 }}
+              transition={{ duration: 0.32, ease: "easeInOut" }}
+            >
+              <PairingFlow
+                data={data}
+                setData={setData}
+                goHome={goHome}
+                onBack={returnToRoleSelect}
+              />
+            </motion.div>
+          ) : (
+            /* ── Mother onboarding + home ────────────────────────────── */
+            <motion.div
+              key={step}
+              className="absolute inset-0"
+              custom={dir}
+              initial={{ x: dir * 60, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: dir * -60, opacity: 0 }}
+              transition={{ duration: 0.32, ease: "easeInOut" }}
+            >
+              {Current ? (
+                <Current {...props} />
+              ) : (
+                <HomeScreen data={data} checkIn={checkIn} onCheckIn={setCheckIn} />
+              )}
+            </motion.div>
+          )}
         </AnimatePresence>
       </PhoneFrame>
     </div>

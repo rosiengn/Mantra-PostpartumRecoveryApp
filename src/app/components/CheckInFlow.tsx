@@ -27,11 +27,11 @@ const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
 /* step 1 — "if today was weather…" (single select, ordered worst → best) */
 const WEATHER = [
-  { v: "Stormy", desc: "Heavy, overwhelming, hard to see through", score: 0.05 },
-  { v: "Cloudy", desc: "Low, flat, a bit grey inside", score: 0.3 },
-  { v: "Mixed", desc: "Up and down. Moments of both", score: 0.5 },
-  { v: "Partly sunny", desc: "Okay, with some brighter patches", score: 0.72 },
-  { v: "Clear", desc: "Light, calm, feeling like myself", score: 0.95 },
+  { v: "Stormy",       desc: "Heavy, overwhelming, hard to see through", score: 0.05, icon: "rain"   as const },
+  { v: "Cloudy",       desc: "Low, flat, a bit grey inside",             score: 0.3,  icon: "cloudy" as const },
+  { v: "Mixed",        desc: "Up and down. Moments of both",             score: 0.5,  icon: "fog"    as const },
+  { v: "Partly sunny", desc: "Okay, with some brighter patches",         score: 0.72, icon: "sun"    as const },
+  { v: "Clear",        desc: "Light, calm, feeling like myself",         score: 0.95, icon: "sun"    as const },
 ] as const;
 const WEATHER_SCORE: Record<string, number> = Object.fromEntries(WEATHER.map((w) => [w.v, w.score]));
 
@@ -528,8 +528,8 @@ export function CheckInFlow({
                             : "0 2px 8px rgba(63,89,50,0.06), inset 0 1px 0 rgba(255,255,255,0.70)",
                         }}
                       >
-                        <span className="size-[40px] flex-none">
-                          <WeatherIcon kind={w.v} />
+                        <span className="flex h-[40px] w-[40px] flex-none items-center justify-center">
+                          <CrayonIcon name={w.icon} size={32} color={on ? "#c0507e" : undefined} />
                         </span>
                         <span className="flex-1">
                           <span className="block text-[14px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>

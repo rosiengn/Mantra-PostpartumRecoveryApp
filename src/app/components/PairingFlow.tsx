@@ -16,11 +16,11 @@ interface MockMother {
 }
 
 const MOCK_MOTHERS: MockMother[] = [
-  { id: "m1", name: "Ana García",       handle: "@anaflowers",    bio: "6 weeks postpartum · first time mama",    initials: "AG", avatarColor: "#ffa8ca" },
-  { id: "m2", name: "Isabella Torres",  handle: "@isabellaheals", bio: "Week 3 of the fourth trimester",           initials: "IT", avatarColor: "#8aa6d8" },
-  { id: "m3", name: "Lucía Mendez",     handle: "@luciagrows",    bio: "Healing quietly, day by day",              initials: "LM", avatarColor: "#7cc0a0" },
+  { id: "m1", name: "Ana García",       handle: "@anaflowers",    bio: "6 weeks postpartum · first time mama",    initials: "AG", avatarColor: "#FFC1D6" },
+  { id: "m2", name: "Isabella Torres",  handle: "@isabellaheals", bio: "Week 3 of the fourth trimester",           initials: "IT", avatarColor: "#7FA6D6" },
+  { id: "m3", name: "Lucía Mendez",     handle: "@luciagrows",    bio: "Healing quietly, day by day",              initials: "LM", avatarColor: "#5BA66F" },
   { id: "m4", name: "Emma Johnson",     handle: "@emmabloom",     bio: "Twin mom · 10 weeks postpartum",           initials: "EJ", avatarColor: "#e8b04a" },
-  { id: "m5", name: "Sofia Martinez",   handle: "@sofiamom",      bio: "First time motherhood · still finding rhythm", initials: "SM", avatarColor: "#ffa8ca" },
+  { id: "m5", name: "Sofia Martinez",   handle: "@sofiamom",      bio: "First time motherhood · still finding rhythm", initials: "SM", avatarColor: "#FFC1D6" },
 ];
 
 /* ─── Types ────────────────────────────────────────────────────────────────── */
@@ -39,7 +39,7 @@ export interface PairingFlowProps {
 function PairingBg() {
   return (
     <>
-      <div className="absolute inset-0" style={{ background: "#e2ecc9" }} />
+      <div className="absolute inset-0" style={{ background: "#FFFBF3" }} />
       <svg
         className="absolute inset-0 size-full pointer-events-none"
         fill="none"
@@ -71,7 +71,7 @@ function PairingBg() {
 function Avatar({
   initials,
   size = 44,
-  color = "#ffa8ca",
+  color = "#FFC1D6",
 }: {
   initials: string;
   size?: number;
@@ -90,7 +90,7 @@ function Avatar({
       <span
         style={{
           fontSize: size * 0.36,
-          color: "#3f5932",
+          color: "#355A2A",
           fontFamily: "'Quicksand:Bold', sans-serif",
           lineHeight: 1,
         }}
@@ -116,7 +116,7 @@ function MotherCard({
       style={{
         background: "rgba(255,255,255,0.60)",
         border: "1.5px solid rgba(255,255,255,0.80)",
-        boxShadow: "0 2px 12px rgba(63,89,50,0.06)",
+        boxShadow: "0 2px 12px rgba(53,90,42,0.06)",
       }}
     >
       <Avatar initials={m.initials} size={46} color={m.avatarColor} />
@@ -125,7 +125,7 @@ function MotherCard({
           style={{
             fontFamily: "'Quicksand:Bold', sans-serif",
             fontSize: 15,
-            color: "#1f1f1f",
+            color: "#243A1E",
           }}
         >
           {m.name}
@@ -143,7 +143,7 @@ function MotherCard({
           style={{
             fontFamily: "'Quicksand:Regular', sans-serif",
             fontSize: 12,
-            color: "#4f4f4f",
+            color: "#8A8F86",
             marginTop: 2,
           }}
         >
@@ -154,8 +154,8 @@ function MotherCard({
         onClick={onConnect}
         className="h-[34px] px-4 rounded-full text-[13px] flex-shrink-0 active:scale-95 transition-transform"
         style={{
-          background: "#ffa8ca",
-          color: "#3f5932",
+          background: "#FFC1D6",
+          color: "#355A2A",
           fontFamily: "'Quicksand:Bold', sans-serif",
         }}
       >
@@ -196,18 +196,18 @@ function ConnectScreen({
     <div className="absolute inset-0 flex flex-col px-6 pt-[118px] pb-[48px] overflow-y-auto">
       <p
         className="text-[14px] uppercase tracking-[1px]"
-        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}
+        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#8A8F86" }}
       >
         Welcome to Mantra
       </p>
       <h1
-        className="mt-2 text-[26px] leading-[31px] text-[#1f1f1f]"
+        className="mt-2 text-[26px] leading-[31px] text-[#243A1E]"
         style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
       >
         Connect to someone you care about
       </h1>
       <p
-        className="mt-2 text-[14px] leading-[20px] text-[#4f4f4f]"
+        className="mt-2 text-[14px] leading-[20px] text-[#8A8F86]"
         style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
       >
         {CONNECT_SUB[role.id] ?? "Search for the person you're here to support."}
@@ -218,7 +218,7 @@ function ConnectScreen({
         <div>
           <label
             className="text-[13px] mb-1.5 block"
-            style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#3f5932" }}
+            style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#355A2A" }}
           >
             Username or handle
           </label>
@@ -230,8 +230,8 @@ function ConnectScreen({
             className="w-full h-[52px] rounded-[14px] pl-4 pr-4 text-[15px] outline-none"
             style={{
               background: "rgba(255,255,255,0.72)",
-              border: "1.5px solid rgba(63,89,50,0.25)",
-              color: "#3f5932",
+              border: "1.5px solid rgba(53,90,42,0.25)",
+              color: "#355A2A",
               fontFamily: "'Quicksand:Medium', sans-serif",
             }}
           />
@@ -239,21 +239,21 @@ function ConnectScreen({
 
         {/* Divider */}
         <div className="flex items-center gap-3 py-1">
-          <div className="flex-1 h-px" style={{ background: "rgba(63,89,50,0.15)" }} />
+          <div className="flex-1 h-px" style={{ background: "rgba(53,90,42,0.15)" }} />
           <span
             className="text-[12px]"
             style={{ color: "#688b55", fontFamily: "'Quicksand:Regular', sans-serif" }}
           >
             or
           </span>
-          <div className="flex-1 h-px" style={{ background: "rgba(63,89,50,0.15)" }} />
+          <div className="flex-1 h-px" style={{ background: "rgba(53,90,42,0.15)" }} />
         </div>
 
         {/* Phone */}
         <div>
           <label
             className="text-[13px] mb-1.5 block"
-            style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#3f5932" }}
+            style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#355A2A" }}
           >
             Phone number{" "}
             <span style={{ color: "#688b55", fontWeight: 400 }}>(optional)</span>
@@ -266,8 +266,8 @@ function ConnectScreen({
             className="w-full h-[52px] rounded-[14px] pl-4 pr-4 text-[15px] outline-none"
             style={{
               background: "rgba(255,255,255,0.72)",
-              border: "1.5px solid rgba(63,89,50,0.25)",
-              color: "#3f5932",
+              border: "1.5px solid rgba(53,90,42,0.25)",
+              color: "#355A2A",
               fontFamily: "'Quicksand:Medium', sans-serif",
             }}
           />
@@ -286,8 +286,8 @@ function ConnectScreen({
           onClick={onBack}
           className="h-[52px] flex-1 rounded-[40px] border-[1.5px] text-[16px]"
           style={{
-            borderColor: "#3f5932",
-            color: "#3f5932",
+            borderColor: "#355A2A",
+            color: "#355A2A",
             background: "transparent",
             fontFamily: "'Quicksand:Bold', sans-serif",
           }}
@@ -299,8 +299,8 @@ function ConnectScreen({
           disabled={disabled}
           className="h-[52px] flex-1 rounded-[40px] text-[16px] active:scale-[0.98] transition-transform"
           style={{
-            background: "#ffa8ca",
-            color: "#3f5932",
+            background: "#FFC1D6",
+            color: "#355A2A",
             fontFamily: "'Quicksand:Bold', sans-serif",
             opacity: disabled ? 0.4 : 1,
             cursor: disabled ? "default" : "pointer",
@@ -326,7 +326,7 @@ function SearchingScreen() {
             style={{
               width: 80 + i * 36,
               height: 80 + i * 36,
-              border: "1.5px solid #ffa8ca",
+              border: "1.5px solid #FFC1D6",
             }}
             animate={{ scale: [1, 1.14, 1], opacity: [0.65, 0, 0.65] }}
             transition={{
@@ -339,7 +339,7 @@ function SearchingScreen() {
         ))}
         <div
           className="relative z-10 flex items-center justify-center rounded-full"
-          style={{ width: 72, height: 72, background: "rgba(255,168,202,0.18)" }}
+          style={{ width: 72, height: 72, background: "rgba(255,193,214,0.18)" }}
         >
           <CrayonIcon name="flower" size={34} />
         </div>
@@ -349,7 +349,7 @@ function SearchingScreen() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.25, duration: 0.4 }}
-        className="text-[19px] text-[#3f5932] text-center"
+        className="text-[19px] text-[#355A2A] text-center"
         style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
       >
         Finding connection…
@@ -388,18 +388,18 @@ function ResultsScreen({
     <div className="absolute inset-0 flex flex-col px-6 pt-[98px] pb-[48px] overflow-y-auto">
       <p
         className="text-[14px] uppercase tracking-[1px] mb-2"
-        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}
+        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#8A8F86" }}
       >
         {isSuggestion ? "Suggested connections" : "Search results"}
       </p>
       <h1
-        className="text-[24px] leading-[29px] text-[#1f1f1f] mb-1"
+        className="text-[24px] leading-[29px] text-[#243A1E] mb-1"
         style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
       >
         {isSuggestion ? "Mothers on Mantra" : `Results for "${query}"`}
       </h1>
       <p
-        className="text-[14px] text-[#4f4f4f] mb-6"
+        className="text-[14px] text-[#8A8F86] mb-6"
         style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
       >
         Select the person you'd like to support as {role.label.toLowerCase()}.
@@ -424,7 +424,7 @@ function ResultsScreen({
             className="text-center py-12 px-4"
           >
             <p
-              className="text-[15px] text-[#3f5932] mb-2"
+              className="text-[15px] text-[#355A2A] mb-2"
               style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
             >
               No one found by that name
@@ -444,8 +444,8 @@ function ResultsScreen({
           onClick={onBack}
           className="w-full h-[52px] rounded-[40px] border-[1.5px] text-[16px]"
           style={{
-            borderColor: "#3f5932",
-            color: "#3f5932",
+            borderColor: "#355A2A",
+            color: "#355A2A",
             background: "transparent",
             fontFamily: "'Quicksand:Bold', sans-serif",
           }}
@@ -474,12 +474,12 @@ function ConfirmScreen({
     <div className="absolute inset-0 flex flex-col px-6 pt-[98px] pb-[48px]">
       <p
         className="text-[14px] uppercase tracking-[1px] mb-2"
-        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}
+        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#8A8F86" }}
       >
         Confirm connection
       </p>
       <h1
-        className="text-[24px] leading-[29px] text-[#1f1f1f] mb-6"
+        className="text-[24px] leading-[29px] text-[#243A1E] mb-6"
         style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
       >
         Send connection request to {mother.name}?
@@ -492,8 +492,8 @@ function ConfirmScreen({
         className="rounded-[22px] p-5 mb-4"
         style={{
           background: "rgba(255,255,255,0.62)",
-          border: "1.5px solid rgba(255,168,202,0.45)",
-          boxShadow: "0 4px 20px rgba(63,89,50,0.07)",
+          border: "1.5px solid rgba(255,193,214,0.45)",
+          boxShadow: "0 4px 20px rgba(53,90,42,0.07)",
         }}
       >
         <div className="flex items-center gap-4 mb-4">
@@ -503,7 +503,7 @@ function ConfirmScreen({
               style={{
                 fontFamily: "'Quicksand:Bold', sans-serif",
                 fontSize: 17,
-                color: "#1f1f1f",
+                color: "#243A1E",
               }}
             >
               {mother.name}
@@ -521,7 +521,7 @@ function ConfirmScreen({
               style={{
                 fontFamily: "'Quicksand:Regular', sans-serif",
                 fontSize: 13,
-                color: "#4f4f4f",
+                color: "#8A8F86",
                 marginTop: 2,
               }}
             >
@@ -531,10 +531,10 @@ function ConfirmScreen({
         </div>
         <div
           className="rounded-[14px] px-4 py-3"
-          style={{ background: "rgba(63,89,50,0.06)" }}
+          style={{ background: "rgba(53,90,42,0.06)" }}
         >
           <p
-            className="text-[13px] text-[#3f5932] leading-snug"
+            className="text-[13px] text-[#355A2A] leading-snug"
             style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
           >
             You will be connected as her{" "}
@@ -552,12 +552,12 @@ function ConfirmScreen({
         transition={{ delay: 0.15 }}
         className="rounded-[14px] px-4 py-3 mb-6"
         style={{
-          background: "rgba(255,168,202,0.10)",
-          border: "1px solid rgba(255,168,202,0.30)",
+          background: "rgba(255,193,214,0.10)",
+          border: "1px solid rgba(255,193,214,0.30)",
         }}
       >
         <p
-          className="text-[12px] text-[#4f4f4f] leading-snug"
+          className="text-[12px] text-[#8A8F86] leading-snug"
           style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
         >
           🔒 Privacy: You'll only see what she chooses to share. Your data stays separate.
@@ -569,8 +569,8 @@ function ConfirmScreen({
           onClick={onCancel}
           className="h-[52px] flex-1 rounded-[40px] border-[1.5px] text-[16px]"
           style={{
-            borderColor: "#3f5932",
-            color: "#3f5932",
+            borderColor: "#355A2A",
+            color: "#355A2A",
             background: "transparent",
             fontFamily: "'Quicksand:Bold', sans-serif",
           }}
@@ -581,8 +581,8 @@ function ConfirmScreen({
           onClick={onSend}
           className="h-[52px] flex-1 rounded-[40px] text-[16px] active:scale-[0.98] transition-transform"
           style={{
-            background: "#ffa8ca",
-            color: "#3f5932",
+            background: "#FFC1D6",
+            color: "#355A2A",
             fontFamily: "'Quicksand:Bold', sans-serif",
           }}
         >
@@ -608,7 +608,7 @@ function WaitingScreen({ mother }: { mother: MockMother }) {
           style={{
             width: 130,
             height: 130,
-            border: "1.5px solid rgba(255,168,202,0.6)",
+            border: "1.5px solid rgba(255,193,214,0.6)",
           }}
           animate={{ rotate: 360 }}
           transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
@@ -618,7 +618,7 @@ function WaitingScreen({ mother }: { mother: MockMother }) {
           style={{
             width: 94,
             height: 94,
-            border: "1px dashed rgba(63,89,50,0.25)",
+            border: "1px dashed rgba(53,90,42,0.25)",
           }}
           animate={{ rotate: -360 }}
           transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
@@ -633,13 +633,13 @@ function WaitingScreen({ mother }: { mother: MockMother }) {
         className="text-center"
       >
         <p
-          className="text-[21px] text-[#1f1f1f] mb-2"
+          className="text-[21px] text-[#243A1E] mb-2"
           style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
         >
           Request sent
         </p>
         <p
-          className="text-[15px] text-[#3f5932] mb-1"
+          className="text-[15px] text-[#355A2A] mb-1"
           style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
         >
           Waiting for {mother.name} to accept
@@ -655,18 +655,18 @@ function WaitingScreen({ mother }: { mother: MockMother }) {
       <motion.div
         className="flex items-center gap-2 px-4 py-2 rounded-full mt-2"
         style={{
-          background: "rgba(255,168,202,0.18)",
-          border: "1px solid rgba(255,168,202,0.40)",
+          background: "rgba(255,193,214,0.18)",
+          border: "1px solid rgba(255,193,214,0.40)",
         }}
         animate={{ opacity: [0.5, 1, 0.5] }}
         transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
       >
         <div
           className="w-[8px] h-[8px] rounded-full flex-shrink-0"
-          style={{ background: "#ffa8ca" }}
+          style={{ background: "#FFC1D6" }}
         />
         <span
-          className="text-[13px] text-[#3f5932]"
+          className="text-[13px] text-[#355A2A]"
           style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
         >
           Waiting for acceptance…
@@ -698,8 +698,8 @@ function ConnectedScreen({
         style={{
           width: 96,
           height: 96,
-          background: "rgba(255,168,202,0.18)",
-          border: "2px solid #ffa8ca",
+          background: "rgba(255,193,214,0.18)",
+          border: "2px solid #FFC1D6",
         }}
       >
         <CrayonIcon name="flower" size={48} />
@@ -712,13 +712,13 @@ function ConnectedScreen({
         className="text-center mb-5"
       >
         <p
-          className="text-[23px] text-[#1f1f1f] mb-1"
+          className="text-[23px] text-[#243A1E] mb-1"
           style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
         >
           You are now connected
         </p>
         <p
-          className="text-[16px] text-[#3f5932] mb-3"
+          className="text-[16px] text-[#355A2A] mb-3"
           style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
         >
           to {mother.name}
@@ -734,7 +734,7 @@ function ConnectedScreen({
           <span
             className="text-[13px]"
             style={{
-              color: "#3f5932",
+              color: "#355A2A",
               fontFamily: "'Quicksand:Bold', sans-serif",
             }}
           >
@@ -754,11 +754,11 @@ function ConnectedScreen({
         }}
       >
         <p
-          className="text-[13px] text-[#4f4f4f] text-center leading-snug"
+          className="text-[13px] text-[#8A8F86] text-center leading-snug"
           style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
         >
           As her{" "}
-          <strong style={{ color: "#3f5932", fontFamily: "'Quicksand:Bold', sans-serif" }}>
+          <strong style={{ color: "#355A2A", fontFamily: "'Quicksand:Bold', sans-serif" }}>
             {role.label}
           </strong>
           , you'll see gentle updates and ways to support her — only what she chooses to share.
@@ -772,8 +772,8 @@ function ConnectedScreen({
         onClick={onContinue}
         className="w-full h-[56px] rounded-[40px] text-[17px] active:scale-[0.97] transition-transform"
         style={{
-          background: "#ffa8ca",
-          color: "#3f5932",
+          background: "#FFC1D6",
+          color: "#355A2A",
           fontFamily: "'Quicksand:Bold', sans-serif",
         }}
       >

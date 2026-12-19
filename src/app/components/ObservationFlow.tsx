@@ -3,9 +3,9 @@ import { motion, AnimatePresence } from "motion/react";
 import { type Role, OBSERVATION_QUESTIONS, ROLE_SUGGESTIONS, roleMeta } from "../lib/roles";
 import { CrayonIcon } from "./CrayonIcon";
 
-const BG = "#e2ecc9";
-const PINK = "#ffa8ca";
-const GREEN = "#3f5932";
+const BG = "#FFFBF3";
+const PINK = "#FF9DBE";
+const GREEN = "#4F7A3B";
 
 /**
  * Condensed observation-based flow for non-mother roles.
@@ -58,13 +58,13 @@ export function ObservationFlow({
         transition={{ type: "spring", stiffness: 260, damping: 30 }}
       >
         <div className="flex-1 overflow-y-auto px-6 pt-[64px] pb-6">
-          <p className="text-[14px] uppercase tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}>
+          <p className="text-[14px] uppercase tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#8A8F86" }}>
             You're showing up for {subjectName}
           </p>
-          <h2 className="mt-2 text-[24px] leading-[28px] text-[#1f1f1f]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
+          <h2 className="mt-2 text-[24px] leading-[28px] text-[#243A1E]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
             Here's how you can help today
           </h2>
-          <p className="mt-2 text-[14px] leading-[20px] text-[#4f4f4f]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
+          <p className="mt-2 text-[14px] leading-[20px] text-[#8A8F86]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
             Small actions add up. Choose one that feels right.
           </p>
 
@@ -84,7 +84,7 @@ export function ObservationFlow({
                   {s.label}
                 </span>
                 {s.sub && (
-                  <span className="text-[12px] text-center" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b7a4a" }}>
+                  <span className="text-[12px] text-center" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#8A8F86" }}>
                     {s.sub}
                   </span>
                 )}
@@ -101,7 +101,7 @@ export function ObservationFlow({
               className="mt-5 rounded-[16px] p-4"
               style={{ background: "rgba(255,255,255,0.55)", border: "1px solid rgba(119,133,56,0.2)" }}
             >
-              <p className="text-[13px] uppercase tracking-[0.6px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#6b7a4a" }}>
+              <p className="text-[13px] uppercase tracking-[0.6px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#8A8F86" }}>
                 What you noticed
               </p>
               {Object.entries(answers).map(([, v]) => (
@@ -109,7 +109,7 @@ export function ObservationFlow({
                   · {v}
                 </p>
               ))}
-              <p className="mt-2 text-[13px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b7a4a" }}>
+              <p className="mt-2 text-[13px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#8A8F86" }}>
                 Mantra will gently keep this in mind.
               </p>
             </motion.div>
@@ -152,7 +152,7 @@ export function ObservationFlow({
       {/* progress bar */}
       <div className="px-6 pt-[64px]">
         <div className="flex items-center gap-2 mb-1">
-          <span className="text-[13px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}>
+          <span className="text-[13px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#8A8F86" }}>
             {rm.emoji} {rm.label}
           </span>
         </div>
@@ -178,10 +178,10 @@ export function ObservationFlow({
             exit={{ opacity: 0, x: -16 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
           >
-            <h2 className="text-[22px] leading-[28px] text-[#1f1f1f]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
+            <h2 className="text-[22px] leading-[28px] text-[#243A1E]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
               {q.question.replace("her", subjectName || "her")}
             </h2>
-            <p className="mt-2 text-[14px] text-[#4f4f4f]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
+            <p className="mt-2 text-[14px] text-[#8A8F86]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
               {q.sub}
             </p>
 
@@ -194,7 +194,7 @@ export function ObservationFlow({
                   style={{ background: "rgba(255,255,255,0.45)", borderColor: "rgba(255,255,255,0.6)" }}
                 >
                   <span className="text-[24px] leading-none shrink-0">{o.emoji}</span>
-                  <span className="text-[16px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
+                  <span className="text-[16px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#243A1E" }}>
                     {o.v}
                   </span>
                 </button>
@@ -208,7 +208,7 @@ export function ObservationFlow({
         <button
           onClick={step === 0 ? onDone : () => setStep((s) => s - 1)}
           className="h-[48px] w-full rounded-[40px] border-[1.5px] text-[16px]"
-          style={{ borderColor: "#3f5932", color: "#3f5932", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+          style={{ borderColor: "#355A2A", color: "#355A2A", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
         >
           {step === 0 ? "Cancel" : "Back"}
         </button>

@@ -6,11 +6,11 @@ import type { GlobalState } from "../lib/emotionalState";
 import { type Role, roleMeta, INSIGHTS_COPY, INSIGHTS_TREND_COPY } from "../lib/roles";
 
 // ─── shared colours ─────────────────────────────────────────────────────────
-const SAGE = "#3f5932";
-const SAGE_LIGHT = "#6f7a3c";
-const SAGE_BG = "#f4f6ee";
-const BLUSH = "#ffa8ca";
-const CREAM = "#fffaf2";
+const SAGE = "#355A2A";
+const SAGE_LIGHT = "#4F7A3B";
+const SAGE_BG = "#F3F6EF";
+const BLUSH = "#FFC1D6";
+const CREAM = "#FFFBF3";
 const CARD_SHADOW = "0 2px 12px rgba(119,133,56,0.12)";
 
 // ─── Flower petal chart — dual Mind/Body petals ──────────────────────────────
@@ -105,7 +105,7 @@ function FlowerPetalChart({
           key={f}
           points={ringPoints(f)}
           fill="none"
-          stroke="#3f5932"
+          stroke="#355A2A"
           strokeOpacity={0.5}
           strokeWidth="1.6"
         />
@@ -120,7 +120,7 @@ function FlowerPetalChart({
             <g transform={petalTransform(angle, maxR * score)}>
               <path
                 d={PETAL_D}
-                fill={isMind ? "#ef7ba8" : "#5B9821"}
+                fill={isMind ? "#ef7ba8" : "#5BA66F"}
                 fillOpacity={0.3}
                 stroke="#D9D9D9"
                 strokeWidth={1.6}
@@ -145,7 +145,7 @@ function FlowerPetalChart({
             cx={dx}
             cy={dy}
             r={5.6}
-            fill={isMind ? "#ef7ba8" : "#5B9821"}
+            fill={isMind ? "#ef7ba8" : "#5BA66F"}
             stroke="#CCCCCC"
             strokeWidth="1.6"
             initial={{ scale: 0, opacity: 0 }}
@@ -434,7 +434,7 @@ function TrendsTab({
         <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#111", fontWeight: 700 }}>
           {INSIGHTS_COPY[role].title}
         </p>
-        <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>
+        <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
           {INSIGHTS_COPY[role].sub}
         </p>
       </div>
@@ -446,7 +446,7 @@ function TrendsTab({
         {/* Legend */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
-            <div className="w-2 h-2 rounded-full" style={{ background: "rgba(255,168,202,0.7)" }} />
+            <div className="w-2 h-2 rounded-full" style={{ background: "rgba(255,193,214,0.7)" }} />
             <span className="text-[13px]" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#111" }}>Mind</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -527,13 +527,13 @@ function TrendsTab({
                 ? "She's progressing — your steady presence reassures her"
                 : "A small check-in from you this week could mean a lot"}
         </p>
-        <p className="text-[13px] mt-1.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>
+        <p className="text-[13px] mt-1.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
           {INSIGHTS_TREND_COPY[role].pattern}
         </p>
         <button
           onClick={onGoToStage}
           className="mt-3 w-full flex items-center justify-center gap-1.5 rounded-full px-3 py-2"
-          style={{ background: "rgba(255,168,202,0.2)", border: `1px solid ${BLUSH}` }}
+          style={{ background: "rgba(255,193,214,0.2)", border: `1px solid ${BLUSH}` }}
         >
           <svg width="12" height="12" viewBox="0 0 14.33 14.33" fill="none">
             <path d="M7.167 1.167a6 6 0 100 12 6 6 0 000-12z" stroke={SAGE} strokeWidth="1.1"/>
@@ -748,7 +748,7 @@ function ProgressiveStageAccordion() {
                           <p className="text-[13px] mb-0.5" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: SAGE }}>
                             {b.label}
                           </p>
-                          <p className="text-[14px] leading-[1.6]" style={{ color: "#3f5932", fontFamily: "'Quicksand:Regular',sans-serif" }}>
+                          <p className="text-[14px] leading-[1.6]" style={{ color: "#355A2A", fontFamily: "'Quicksand:Regular',sans-serif" }}>
                             {b.body}
                           </p>
                         </motion.div>
@@ -805,7 +805,7 @@ function StageGuideTab({ onNavigate, checklistDone }: { onNavigate: (s: InsightS
       {/* PPD alert card — styled softly per Mantra, keeping wireframe structure */}
       <div
         className="rounded-[16px] px-4 py-3 flex gap-3 items-center"
-        style={{ background: "#fff5f8", border: "1.5px solid #ffa8ca" }}
+        style={{ background: "#fff5f8", border: "1.5px solid #FFC1D6" }}
       >
         <AlertCircle size={16} className="shrink-0" style={{ color: "#d56a93" }} />
         <p className="text-[14px] leading-[1.5]" style={{ color: "#b25b7f", fontFamily: "'Inter',sans-serif" }}>
@@ -1035,7 +1035,7 @@ const EXERCISES: {
 }[] = [
   {
     icon: "lotus",
-    iconColor: "#3f5932",
+    iconColor: "#355A2A",
     title: "Pelvic floor exercises",
     desc: "3 sets of 10 holds (squeeze, lift, hold 3 seconds, release). Build to longer holds over the weeks.",
     badge: "From week 2",
@@ -1044,7 +1044,7 @@ const EXERCISES: {
   },
   {
     icon: "walk",
-    iconColor: "#5b9821",
+    iconColor: "#5BA66F",
     title: "Short gentle walks",
     desc: "5–10 minutes at first. Fresh air, gentle movement, and a change of scene all support recovery.",
     badge: "From day 2",

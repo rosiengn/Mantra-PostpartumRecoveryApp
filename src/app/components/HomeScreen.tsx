@@ -33,8 +33,8 @@ import { type UserData, weeksPostpartum } from "./screens";
 import { type CheckInData, buildGlobalState } from "../lib/emotionalState";
 
 const NAV_H = 76;
-const BG = "#e2ecc9";
-const CARD_GRAD = "linear-gradient(106deg, #fff8e2 0%, #fdeced 100%)";
+const BG = "#FFFBF3";
+const CARD_GRAD = "linear-gradient(106deg, #FFFBF3 0%, #FFC1D6 100%)";
 
 /* warm sentence by postpartum week range (Section 1) */
 function weekSentence(w: number) {
@@ -76,8 +76,8 @@ function BottomNav({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => vo
       label: "Home",
       icon: (a) => (
         <svg width="16" height="19" viewBox="0 0 17.5 19.5" fill="none">
-          <path d={svgNavPaths.p3487e800} stroke={a ? "#fff" : "#274418"} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d={svgNavPaths.p3f41a070} stroke={a ? "#fff" : "#274418"} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d={svgNavPaths.p3487e800} stroke={a ? "#fff" : "#243A1E"} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d={svgNavPaths.p3f41a070} stroke={a ? "#fff" : "#243A1E"} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       ),
     },
@@ -86,7 +86,7 @@ function BottomNav({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => vo
       label: "Insights",
       icon: (a) => (
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-          <path clipRule="evenodd" d={svgNavPaths.p3d9e980} fill={a ? "#fff" : "#274418"} fillRule="evenodd"/>
+          <path clipRule="evenodd" d={svgNavPaths.p3d9e980} fill={a ? "#fff" : "#243A1E"} fillRule="evenodd"/>
         </svg>
       ),
     },
@@ -95,9 +95,9 @@ function BottomNav({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => vo
       label: "Doctor",
       icon: (a) => (
         <svg width="20" height="18" viewBox="0 0 22 20" fill="none">
-          <path d={svgNavPaths.p1859a100} stroke={a ? "#fff" : "#274418"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d={svgNavPaths.pece4100} stroke={a ? "#fff" : "#274418"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d={svgNavPaths.p3ca1dd80} stroke={a ? "#fff" : "#274418"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d={svgNavPaths.p1859a100} stroke={a ? "#fff" : "#243A1E"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d={svgNavPaths.pece4100} stroke={a ? "#fff" : "#243A1E"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d={svgNavPaths.p3ca1dd80} stroke={a ? "#fff" : "#243A1E"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       ),
     },
@@ -106,7 +106,7 @@ function BottomNav({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => vo
       label: "Support",
       icon: (a) => (
         <svg width="21" height="18" viewBox="0 0 21.4 18.4" fill="none">
-          <path d={svgNavPaths.pbfbdf00} fill={a ? "#fff" : "#274418"} stroke={a ? "#fff" : "#274418"} strokeWidth="0.2"/>
+          <path d={svgNavPaths.pbfbdf00} fill={a ? "#fff" : "#243A1E"} stroke={a ? "#fff" : "#243A1E"} strokeWidth="0.2"/>
         </svg>
       ),
     },
@@ -132,7 +132,7 @@ function BottomNav({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => vo
               className="text-[14px] tracking-[0.5px] leading-[16px]"
               style={{
                 fontFamily: "'Lato:Medium', sans-serif",
-                color: isActive ? "#fff" : "#274418",
+                color: isActive ? "#fff" : "#243A1E",
                 fontWeight: isActive ? 700 : 500,
               }}
             >
@@ -252,12 +252,12 @@ export function HomeScreen({
             <div className="flex-1 pl-[0px] pr-[15px] py-[0px]">
               <p
                 className="text-[14px] uppercase tracking-[0.14px]"
-                style={{ fontFamily: "'Lato:Medium', sans-serif", color: "#6b7a4a" }}
+                style={{ fontFamily: "'Lato:Medium', sans-serif", color: "#8A8F86" }}
               >
                 {rc.eyebrow(name, weeks)}
               </p>
               <h1
-                className="mt-1.5 text-[24px] leading-[28px] text-[#1f1f1f]"
+                className="mt-1.5 text-[24px] leading-[28px] text-[#243A1E]"
                 style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
               >
                 {rc.heading}
@@ -265,7 +265,7 @@ export function HomeScreen({
               <AnimatePresence mode="wait">
                 <motion.p
                   key={isMother ? warmLine : rc.warm}
-                  className="mt-2 text-[14px] leading-[20px] text-[#4f4f4f]"
+                  className="mt-2 text-[14px] leading-[20px] text-[#8A8F86]"
                   style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -279,14 +279,14 @@ export function HomeScreen({
             <img
               src={ROLE_AVATARS[data.role] ?? avatarImg}
               alt="Your profile"
-              className="h-[52px] w-[52px] flex-shrink-0 rounded-full border-[1.5px] border-[#ffa8ca] mx-[10px] my-[30px] object-cover"
+              className="h-[52px] w-[52px] flex-shrink-0 rounded-full border-[1.5px] border-[#FFC1D6] mx-[10px] my-[30px] object-cover"
             />
           </div>
 
           {/* ============================== SECTION 2 — recovery ring card */}
           <div
             className="mt-8 rounded-[20px] px-[16px] py-[28px]"
-            style={{ backgroundImage: CARD_GRAD, boxShadow: "0px 2px 14px 0px rgba(71,22,22,0.14), 0px 1px 3px rgba(71,22,22,0.08)" }}
+            style={{ backgroundImage: CARD_GRAD, boxShadow: "0px 2px 14px 0px rgba(36,58,30,0.14), 0px 1px 3px rgba(36,58,30,0.08)" }}
           >
             <div className="flex items-center gap-3">
               <RecoveryRing percent={wellness} />
@@ -299,16 +299,16 @@ export function HomeScreen({
                 </p>
                 <div className="flex gap-2">
                   <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3.5 gap-1" style={{ background: "#cee5c5" }}>
-                    <span className="text-[20px] leading-none text-[#2d4422]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
+                    <span className="text-[20px] leading-none text-[#243A1E]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
                       {checkInsCount}
                     </span>
-                    <span className="text-[13px] text-[#3f5932]" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
+                    <span className="text-[13px] text-[#355A2A]" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
                       check-ins
                     </span>
                   </div>
-                  <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3.5 gap-1.5" style={{ background: "#ffa8ca" }}>
-                    <CrayonIcon name={trendIcon} size={22} color="#7a3055" />
-                    <span className="text-[13px] leading-none text-[#7a3055]" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
+                  <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3.5 gap-1.5" style={{ background: "#FFC1D6" }}>
+                    <CrayonIcon name={trendIcon} size={22} color="#355A2A" />
+                    <span className="text-[13px] leading-none text-[#355A2A]" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
                       Mood: {trendWord}
                     </span>
                   </div>
@@ -327,7 +327,7 @@ export function HomeScreen({
                 key="todays-lily"
                 onClick={() => (isMother ? setSheet("checkin") : setSheet("observe"))}
                 className="mt-4 flex w-full flex-col items-center gap-2 rounded-[16px] px-4 py-4 backdrop-blur-md"
-                style={{ background: "rgba(255,252,245,0.70)", border: "1.5px solid rgba(255,255,255,0.75)", boxShadow: "0px 2px 12px rgba(71,22,22,0.10)" }}
+                style={{ background: "rgba(255,252,245,0.70)", border: "1.5px solid rgba(255,255,255,0.75)", boxShadow: "0px 2px 12px rgba(36,58,30,0.10)" }}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
@@ -349,7 +349,7 @@ export function HomeScreen({
                         className="pointer-events-none absolute h-[150px] w-[150px] rounded-full"
                         style={{
                           background:
-                            "radial-gradient(closest-side, rgba(255,168,202,0.45), rgba(255,168,202,0) 70%)",
+                            "radial-gradient(closest-side, rgba(255,193,214,0.45), rgba(255,193,214,0) 70%)",
                           filter: "blur(8px)",
                         }}
                       />
@@ -364,7 +364,7 @@ export function HomeScreen({
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={gs.mood}
-                    className="max-w-[300px] text-center text-[14px] leading-[20px] text-[#3f5932]"
+                    className="max-w-[300px] text-center text-[14px] leading-[20px] text-[#355A2A]"
                     style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -379,8 +379,8 @@ export function HomeScreen({
               <motion.button
                 key="checkin-cta"
                 onClick={() => (isMother ? setSheet("checkin") : setSheet("observe"))}
-                className="mt-4 h-[56px] w-full rounded-[14px] text-[16px] text-[#2d4422] active:scale-[0.98]"
-                style={{ background: "#ff92bc", fontFamily: "'Quicksand:Bold', sans-serif", boxShadow: "0px 4px 18px rgba(255,140,175,0.45)" }}
+                className="mt-4 h-[56px] w-full rounded-[14px] text-[16px] text-[#243A1E] active:scale-[0.98]"
+                style={{ background: "#FF9DBE", fontFamily: "'Quicksand:Bold', sans-serif", boxShadow: "0px 4px 18px rgba(255,157,190,0.45)" }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -393,7 +393,7 @@ export function HomeScreen({
 
           {/* ============================== SECTION 5 — quick access cards */}
           <div className="mt-4 flex items-stretch gap-2">
-            <QuickCard icon={<Calendar size={24} color="#3f5932" />} label="Next appointment" />
+            <QuickCard icon={<Calendar size={24} color="#355A2A" />} label="Next appointment" />
             <QuickCard
               avatar={avatarImg}
               label="Maya is here"
@@ -404,7 +404,7 @@ export function HomeScreen({
           {/* ============================== SECTION 6 — gentle reminder */}
           <div
             className="rounded-[16px] p-4 my-[16px]"
-            style={{ backgroundImage: "linear-gradient(104.95deg, #f0e4ff 0%, #fdeced 100%)", boxShadow: "0px 2px 12px rgba(71,22,22,0.11)" }}
+            style={{ backgroundImage: "linear-gradient(104.95deg, #f0e4ff 0%, #fdeced 100%)", boxShadow: "0px 2px 12px rgba(36,58,30,0.11)" }}
           >
             <p className="text-[16px] text-black" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", letterSpacing: "0.16px" }}>
               Gentle reminder
@@ -412,13 +412,13 @@ export function HomeScreen({
 
             <div className="mt-3 flex items-center gap-3 rounded-[8px] border border-[#cba9df] bg-[#fdfbf7] p-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ffeef4]">
-                <Pill size={16} color="#ffa8ca" />
+                <Pill size={16} color="#FFC1D6" />
               </div>
               <div className="flex-1">
-                <p className="text-[14px] text-[#4f4f4f]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", letterSpacing: "0.14px" }}>
+                <p className="text-[14px] text-[#8A8F86]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", letterSpacing: "0.14px" }}>
                   Magnesium
                 </p>
-                <p className="text-[14px] text-[#4f4f4f]" style={{ fontFamily: "'Quicksand:Light', sans-serif", letterSpacing: "0.14px" }}>
+                <p className="text-[14px] text-[#8A8F86]" style={{ fontFamily: "'Quicksand:Light', sans-serif", letterSpacing: "0.14px" }}>
                   1 tablet
                 </p>
               </div>
@@ -450,22 +450,22 @@ export function HomeScreen({
             className="mt-6 flex w-full items-center gap-3 rounded-[16px] p-3 text-left active:scale-[0.99]"
             style={{
               backgroundImage: "linear-gradient(103deg, rgb(250,226,222) 0%, rgb(253,244,237) 100%)",
-              border: "1.5px solid #ff8db0",
+              border: "1.5px solid #FF9DBE",
               boxShadow: "0px 1px 6.3px 0px rgba(87,0,0,0.18)",
             }}
           >
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white">
-              <Droplet size={20} color="#ff5e8f" fill="#ffd6e4" />
+              <Droplet size={20} color="#FF9DBE" fill="#FFC1D6" />
             </div>
             <div className="flex-1">
               <p className="text-[16px] text-black" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
                 {rc.supportTitle}
               </p>
-              <p className="text-[14px] text-[#4f4f4f]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
+              <p className="text-[14px] text-[#8A8F86]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
                 {rc.supportSub}
               </p>
             </div>
-            <ChevronRight size={26} color="#3f5932" />
+            <ChevronRight size={26} color="#355A2A" />
           </button>
 
           {/* ============================== SECTION 6 — what might help today */}
@@ -486,7 +486,7 @@ export function HomeScreen({
                   <motion.button
                     key={`${role}-${h.label}`}
                     className="flex flex-1 flex-col items-center justify-center gap-1 rounded-[8px] px-2 py-3 min-h-[80px]"
-                    style={{ background: "#f4f9ec", border: "1.5px solid #8ec47a", boxShadow: "0 1px 5px rgba(63,89,50,0.07)" }}
+                    style={{ background: "#F3F6EF", border: "1.5px solid #4F7A3B", boxShadow: "0 1px 5px rgba(53,90,42,0.07)" }}
                     aria-label={h.label}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -497,7 +497,7 @@ export function HomeScreen({
                       : <CrayonIcon name="leaf" size={26} />
                     }
                     <span
-                      className="text-center text-[13px] leading-tight text-[#2d4422]"
+                      className="text-center text-[13px] leading-tight text-[#243A1E]"
                       style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
                     >
                       {h.label}
@@ -519,17 +519,17 @@ export function HomeScreen({
           {/* community card (kept) */}
           <div
             className="mt-6 rounded-[16px] p-4"
-            style={{ backgroundImage: "linear-gradient(103deg, #ffe3b0 0%, #fff8f5 100%)", boxShadow: "0px 2px 14px rgba(71,22,22,0.13)", border: "1px solid rgba(255,180,100,0.30)" }}
+            style={{ backgroundImage: "linear-gradient(103deg, #ffe3b0 0%, #fff8f5 100%)", boxShadow: "0px 2px 14px rgba(36,58,30,0.13)", border: "1px solid rgba(255,180,100,0.30)" }}
           >
             <p className="text-[16px] text-black" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
               You&rsquo;re not alone in this
             </p>
-            <p className="mt-1 text-[14px] italic text-[#5b5b5b]" style={{ fontFamily: "'Lato:Italic', sans-serif" }}>
+            <p className="mt-1 text-[14px] italic text-[#8A8F86]" style={{ fontFamily: "'Lato:Italic', sans-serif" }}>
               &ldquo;I felt exactly like this at week 3...&rdquo;
             </p>
             <button
-              className="mt-3 w-full rounded-[40px] py-2.5 text-[16px] text-[#2d4422] active:scale-[0.98]"
-              style={{ background: "#ff92bc", boxShadow: "0 3px 12px rgba(255,140,175,0.38)", fontFamily: "'Quicksand:Bold', sans-serif" }}
+              className="mt-3 w-full rounded-[40px] py-2.5 text-[16px] text-[#243A1E] active:scale-[0.98]"
+              style={{ background: "#FF9DBE", boxShadow: "0 3px 12px rgba(255,157,190,0.38)", fontFamily: "'Quicksand:Bold', sans-serif" }}
             >
               Read similar stories
             </button>
@@ -657,7 +657,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mb-2 mt-6 text-[17px]"
-      style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#2d4422", letterSpacing: "0.1px" }}
+      style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#243A1E", letterSpacing: "0.1px" }}
     >{children}</p>
   );
 }
@@ -673,10 +673,10 @@ function RoleChip({ role, onOpen }: { role: Role; onOpen: () => void }) {
       aria-label={`Viewing as ${m.label}. Tap to switch role.`}
     >
       <span className="text-[14px] leading-none">{m.emoji}</span>
-      <span className="text-[13px] leading-none" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#3f5932" }}>
+      <span className="text-[13px] leading-none" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#355A2A" }}>
         Viewing as: {m.label}
       </span>
-      <span className="text-[12px] leading-none" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#6b7a4a" }}>
+      <span className="text-[12px] leading-none" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#8A8F86" }}>
         · Switch
       </span>
     </button>
@@ -700,7 +700,7 @@ function RecoveryRing({ percent }: { percent: number }) {
           cy="44"
           r={r}
           fill="none"
-          stroke="#3f5932"
+          stroke="#355A2A"
           strokeWidth="8"
           strokeLinecap="round"
           strokeDasharray={c}
@@ -714,7 +714,7 @@ function RecoveryRing({ percent }: { percent: number }) {
         <span className="leading-none text-black text-[16px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
           {percent}%
         </span>
-        <span className="mt-0.5 text-[#5b5b5b] text-[11px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
+        <span className="mt-0.5 text-[#8A8F86] text-[11px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
           your week
         </span>
       </div>
@@ -737,7 +737,7 @@ function QuickCard({
     <button
       onClick={onClick}
       className="flex flex-1 flex-col items-center gap-1.5 rounded-[12px] p-[14px] active:scale-[0.97]"
-      style={{ background: "#f4f9ec", border: "1.5px solid #8ec47a", boxShadow: "0 1px 6px rgba(63,89,50,0.08)" }}
+      style={{ background: "#F3F6EF", border: "1.5px solid #4F7A3B", boxShadow: "0 1px 6px rgba(53,90,42,0.08)" }}
     >
       {avatar ? (
         <img src={avatar} alt="" className="h-9 w-9 rounded-full object-cover" />
@@ -756,12 +756,12 @@ function QuickCard({
 
 function CircleCard({ name, status, avatarSrc }: { name: string; status: string; avatarSrc: string }) {
   return (
-    <div className="flex-1 rounded-[8px] p-2" style={{ background: "#f4f9ec", border: "1px solid #b2d49e" }}>
+    <div className="flex-1 rounded-[8px] p-2" style={{ background: "#F3F6EF", border: "1px solid #b2d49e" }}>
       <img src={avatarSrc} alt={`${name} profile`} className="h-[32px] w-[32px] rounded-full object-cover" />
-      <p className="mt-2 text-[14px] text-[#2d4422]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
+      <p className="mt-2 text-[14px] text-[#243A1E]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
         {name}
       </p>
-      <p className="mt-0.5 text-[14px] leading-[16px] text-[#5b5b5b]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
+      <p className="mt-0.5 text-[14px] leading-[16px] text-[#8A8F86]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
         {status}
       </p>
     </div>
@@ -770,9 +770,9 @@ function CircleCard({ name, status, avatarSrc }: { name: string; status: string;
 
 function AddCircleCard() {
   return (
-    <button className="flex flex-1 flex-col items-center justify-center gap-1 rounded-[8px] border border-dashed border-[#5b5b5b] py-4 active:scale-[0.97]">
-      <Plus size={22} color="#5b5b5b" />
-      <span className="text-[14px] text-[#5b5b5b]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
+    <button className="flex flex-1 flex-col items-center justify-center gap-1 rounded-[8px] border border-dashed border-[#8A8F86] py-4 active:scale-[0.97]">
+      <Plus size={22} color="#8A8F86" />
+      <span className="text-[14px] text-[#8A8F86]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
         Add
       </span>
     </button>

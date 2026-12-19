@@ -91,14 +91,14 @@ function Hit({
         animate={
           selected
             ? {
-                backgroundColor: "rgba(255,168,202,0.30)",
+                backgroundColor: "rgba(255,193,214,0.30)",
                 boxShadow:
-                  "0 6px 22px -4px rgba(255,168,202,0.55), inset 0 0 0 2px rgba(63,89,50,1)",
+                  "0 6px 22px -4px rgba(255,193,214,0.55), inset 0 0 0 2px rgba(53,90,42,1)",
               }
             : {
-                backgroundColor: "rgba(255,168,202,0)",
+                backgroundColor: "rgba(255,193,214,0)",
                 boxShadow:
-                  "0 0px 0px 0px rgba(255,168,202,0), inset 0 0 0 0px rgba(63,89,50,0)",
+                  "0 0px 0px 0px rgba(255,193,214,0), inset 0 0 0 0px rgba(53,90,42,0)",
               }
         }
         transition={EASE_OUT_SOFT}
@@ -151,7 +151,7 @@ export function RoleSelectScreen({ data, setData, next, prev }: ScreenProps) {
   const selected = data.role ?? "mother";
 
   return (
-    <div className="relative size-full overflow-hidden" style={{ background: "#e2ecc9" }}>
+    <div className="relative size-full overflow-hidden" style={{ background: "#FFFBF3" }}>
       {/* soft pink radial glow over sage — matches onboarding background */}
       <svg className="absolute inset-0 size-full pointer-events-none" fill="none" preserveAspectRatio="none" viewBox="0 0 402 874" aria-hidden>
         <defs>
@@ -164,13 +164,13 @@ export function RoleSelectScreen({ data, setData, next, prev }: ScreenProps) {
       </svg>
 
       <div className="absolute inset-0 flex flex-col px-6 pt-[120px] pb-[40px]">
-        <p className="text-[14px] uppercase tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}>
+        <p className="text-[14px] uppercase tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#8A8F86" }}>
           Welcome to Mantra
         </p>
-        <h1 className="mt-2 text-[26px] leading-[31px] text-[#1f1f1f]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
+        <h1 className="mt-2 text-[26px] leading-[31px] text-[#243A1E]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
           Who are you here as?
         </h1>
-        <p className="mt-2 text-[14px] leading-[20px] text-[#4f4f4f]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
+        <p className="mt-2 text-[14px] leading-[20px] text-[#8A8F86]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
           Mantra is a circle of care. This shapes how the app speaks to you — you can change it anytime.
         </p>
 
@@ -185,7 +185,7 @@ export function RoleSelectScreen({ data, setData, next, prev }: ScreenProps) {
                 style={{
                   background: on ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.4)",
                   border: `1.5px solid ${on ? r.accent : "rgba(255,255,255,0.6)"}`,
-                  boxShadow: on ? "0px 2px 10px rgba(71,22,22,0.08)" : "none",
+                  boxShadow: on ? "0px 2px 10px rgba(36,58,30,0.08)" : "none",
                 }}
               >
                 <span
@@ -196,11 +196,11 @@ export function RoleSelectScreen({ data, setData, next, prev }: ScreenProps) {
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#1f1f1f" }}>
+                    <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#243A1E" }}>
                       {r.label}
                     </p>
                     {r.id === "mother" && (
-                      <span className="rounded-full px-2 py-0.5 text-[11px]" style={{ background: "rgba(119,133,56,0.15)", color: "#3f5932", fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
+                      <span className="rounded-full px-2 py-0.5 text-[11px]" style={{ background: "rgba(119,133,56,0.15)", color: "#355A2A", fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
                         Primary user
                       </span>
                     )}
@@ -210,7 +210,7 @@ export function RoleSelectScreen({ data, setData, next, prev }: ScreenProps) {
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-[13px] leading-[18px] text-[#4f4f4f]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                  <p className="mt-1 text-[13px] leading-[18px] text-[#8A8F86]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
                     {r.blurb}
                   </p>
                 </div>
@@ -223,14 +223,14 @@ export function RoleSelectScreen({ data, setData, next, prev }: ScreenProps) {
           <button
             onClick={prev}
             className="h-[48px] flex-1 rounded-[40px] border-[1.5px] text-[16px] font-bold"
-            style={{ borderColor: "#3f5932", color: "#3f5932", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+            style={{ borderColor: "#355A2A", color: "#355A2A", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
           >
             Back
           </button>
           <button
             onClick={next}
             className="h-[48px] flex-1 rounded-[40px] text-[16px] active:scale-[0.98] font-bold"
-            style={{ background: "#ffa8ca", color: "#3f5932", fontFamily: "'Quicksand:Bold', sans-serif" }}
+            style={{ background: "#FFC1D6", color: "#355A2A", fontFamily: "'Quicksand:Bold', sans-serif" }}
           >
             Next
           </button>
@@ -425,7 +425,7 @@ function RoleTitle({ role, step }: { role: Role; step: StepKey }) {
         fontSize: 18,
         lineHeight: "normal",
         wordBreak: "break-word",
-        color: "#3f5932",
+        color: "#355A2A",
         fontStyle: "italic",
         fontFamily: "'Lato:Medium Italic', sans-serif",
       }}
@@ -504,7 +504,7 @@ export function NameDateScreen({ data, setData, next, prev }: ScreenProps) {
         value={data.name}
         onChange={(e) => setData({ name: e.target.value })}
         placeholder="Your name"
-        className="absolute bg-white rounded-[8px] outline-none px-[20px] text-[16px] text-[#274418] border border-[#ccc] focus:border-[#3f5932]"
+        className="absolute bg-white rounded-[8px] outline-none px-[20px] text-[16px] text-[#243A1E] border border-[#ccc] focus:border-[#355A2A]"
         style={{
           left: 24.5,
           top: 208,
@@ -534,7 +534,7 @@ export function NameDateScreen({ data, setData, next, prev }: ScreenProps) {
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path
               d="M8 2V5M16 2V5M3.5 9.5H20.5M4 4H20C20.5523 4 21 4.44772 21 5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V5C3 4.44772 3.44772 4 4 4Z"
-              stroke="#274418"
+              stroke="#243A1E"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -553,7 +553,7 @@ export function NameDateScreen({ data, setData, next, prev }: ScreenProps) {
           value={draft}
           onChange={(e) => onType(e.target.value)}
           placeholder="dd/mm/yyyy"
-          className="flex-1 h-full bg-transparent outline-none pr-[16px] text-[16px] text-[#3f5932]"
+          className="flex-1 h-full bg-transparent outline-none pr-[16px] text-[16px] text-[#355A2A]"
           style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
         />
       </div>
@@ -574,7 +574,7 @@ export function NameDateScreen({ data, setData, next, prev }: ScreenProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
-              className="italic text-[16px] text-[#3f5932] leading-snug"
+              className="italic text-[16px] text-[#355A2A] leading-snug"
               style={{ fontFamily: "'Lato:Medium Italic', sans-serif" }}
             >
               {msg}
@@ -587,7 +587,7 @@ export function NameDateScreen({ data, setData, next, prev }: ScreenProps) {
         <button
           onClick={prev}
           className="flex-1 h-full rounded-[40px] border-[1.5px] text-[16px] font-bold"
-          style={{ borderColor: "#3f5932", color: "#3f5932", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+          style={{ borderColor: "#355A2A", color: "#355A2A", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
         >
           Back
         </button>
@@ -596,8 +596,8 @@ export function NameDateScreen({ data, setData, next, prev }: ScreenProps) {
           disabled={phase !== "revealed"}
           className="flex-1 h-full rounded-[40px] text-[16px] font-bold"
           style={{
-            background: "#ffa8ca",
-            color: "#3f5932",
+            background: "#FFC1D6",
+            color: "#355A2A",
             fontFamily: "'Quicksand:Bold', sans-serif",
             opacity: phase === "revealed" ? 1 : 0.4,
             cursor: phase === "revealed" ? "pointer" : "default",
@@ -615,7 +615,7 @@ function BackChip({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="absolute left-[16px] top-[44px] z-10 flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-[13px] text-[#3f5932] backdrop-blur-sm active:scale-95"
+      className="absolute left-[16px] top-[44px] z-10 flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-[13px] text-[#355A2A] backdrop-blur-sm active:scale-95"
       style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
     >
       ← Back
@@ -856,7 +856,7 @@ function searchUsers(q: string): MantraUser[] {
 
 /* small relationship icon used in the tagging grid */
 function RelIcon({ r, active }: { r: Relationship; active: boolean }) {
-  const fg = active ? "#3f5932" : "white";
+  const fg = active ? "#355A2A" : "white";
   const fg2 = active ? "#688B55" : "white";
   return (
     <svg viewBox="0 0 22 22" width="22" height="22" fill="none">
@@ -1017,7 +1017,7 @@ function AddSomeoneSheet({
           >
             {/* drag handle */}
             <div className="flex justify-center pt-3 pb-1">
-              <div className="h-[4px] w-[40px] rounded-full bg-[#c9c9c9]" />
+              <div className="h-[4px] w-[40px] rounded-full bg-[#E7EDE3]" />
             </div>
 
             <div className="px-[13px] pb-8 pt-1">
@@ -1033,7 +1033,7 @@ function AddSomeoneSheet({
                   >
                     <CrayonIcon name="leaf" size={48} />
                     <p
-                      className="text-[18px] text-[#3f5932] text-center font-bold"
+                      className="text-[18px] text-[#355A2A] text-center font-bold"
                       style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
                     >
                       {pending?.invited ? "Invite on its way" : "Added to your circle"}
@@ -1057,7 +1057,7 @@ function AddSomeoneSheet({
                   >
                     {/* chosen person preview */}
                     <div
-                      className="rounded-[16px] border border-[#3f5932] p-[13px] mb-4"
+                      className="rounded-[16px] border border-[#355A2A] p-[13px] mb-4"
                       style={{ background: "#fffbf6" }}
                     >
                       <div className="flex items-center gap-3">
@@ -1079,7 +1079,7 @@ function AddSomeoneSheet({
                         {pending?.onMantra && (
                           <span
                             className="inline-flex items-center gap-1 text-[13px] px-2 py-1 rounded-full"
-                            style={{ background: "rgba(255,168,202,0.3)", color: "#3f5932", fontFamily: "'Quicksand:Bold', sans-serif" }}
+                            style={{ background: "rgba(255,193,214,0.3)", color: "#355A2A", fontFamily: "'Quicksand:Bold', sans-serif" }}
                           >
                             <CrayonIcon name="flower" size={12} /> On Mantra
                           </span>
@@ -1100,8 +1100,8 @@ function AddSomeoneSheet({
                             onClick={() => setRel(r)}
                             className="flex-1 flex flex-col items-center justify-end rounded-[8px] pt-2 pb-2 gap-1 transition-all duration-150"
                             style={{
-                              background: rel === r ? "rgba(255,168,202,0.25)" : "#3f5932",
-                              border: rel === r ? "2px solid #3f5932" : "2px solid transparent",
+                              background: rel === r ? "rgba(255,193,214,0.25)" : "#355A2A",
+                              border: rel === r ? "2px solid #355A2A" : "2px solid transparent",
                             }}
                           >
                             <div className="w-[22px] h-[22px] rounded-sm flex items-center justify-center">
@@ -1110,7 +1110,7 @@ function AddSomeoneSheet({
                             <span
                               className="text-[13px] font-normal"
                               style={{
-                                color: rel === r ? "#3f5932" : "#fff5eb",
+                                color: rel === r ? "#355A2A" : "#fff5eb",
                                 fontFamily: "'Quicksand:Regular', sans-serif",
                               }}
                             >
@@ -1128,7 +1128,7 @@ function AddSomeoneSheet({
                     >
                       <div className="flex-1 pr-3">
                         <p
-                          className="text-[13px] text-[#3f5932]"
+                          className="text-[13px] text-[#355A2A]"
                           style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
                         >
                           Can they see my daily updates?
@@ -1145,7 +1145,7 @@ function AddSomeoneSheet({
                         aria-checked={shareUpdates}
                         onClick={() => setShareUpdates((v) => !v)}
                         className="relative w-[44px] h-[26px] rounded-full flex-shrink-0 transition-colors duration-200"
-                        style={{ background: shareUpdates ? "#3f5932" : "#c9c9c9" }}
+                        style={{ background: shareUpdates ? "#355A2A" : "#E7EDE3" }}
                       >
                         <motion.div
                           className="absolute top-[3px] w-[20px] h-[20px] rounded-full bg-white shadow"
@@ -1158,15 +1158,15 @@ function AddSomeoneSheet({
                     <div className="flex gap-2">
                       <button
                         onClick={() => setStage("input")}
-                        className="h-[52px] px-5 rounded-[40px] text-[16px] border border-[#3f5932]"
-                        style={{ color: "#3f5932", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+                        className="h-[52px] px-5 rounded-[40px] text-[16px] border border-[#355A2A]"
+                        style={{ color: "#355A2A", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
                       >
                         Back
                       </button>
                       <button
                         onClick={confirmAdd}
                         className="flex-1 h-[52px] rounded-[40px] text-[16px] font-bold"
-                        style={{ background: "#ffa8ca", color: "#3f5932", fontFamily: "'Quicksand:Bold', sans-serif" }}
+                        style={{ background: "#FFC1D6", color: "#355A2A", fontFamily: "'Quicksand:Bold', sans-serif" }}
                       >
                         {pending?.invited ? "Send invite" : "Add to my support circle"}
                       </button>
@@ -1193,13 +1193,13 @@ function AddSomeoneSheet({
                           key={t.key}
                           onClick={() => setTab(t.key)}
                           className="relative flex-1 h-[36px] rounded-full text-[13px]"
-                          style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: tab === t.key ? "#3f5932" : "#688b55" }}
+                          style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: tab === t.key ? "#355A2A" : "#688b55" }}
                         >
                           {tab === t.key && (
                             <motion.div
                               layoutId="cornerTab"
                               className="absolute inset-0 rounded-full"
-                              style={{ background: "#fffbf6", border: "1px solid #3f5932" }}
+                              style={{ background: "#fffbf6", border: "1px solid #355A2A" }}
                               transition={{ type: "spring", stiffness: 400, damping: 32 }}
                             />
                           )}
@@ -1218,7 +1218,7 @@ function AddSomeoneSheet({
                           transition={{ duration: 0.2 }}
                         >
                           <div
-                            className="rounded-[16px] border border-[#3f5932] p-[13px] mb-4"
+                            className="rounded-[16px] border border-[#355A2A] p-[13px] mb-4"
                             style={{ background: "#fffbf6" }}
                           >
                             <input
@@ -1226,7 +1226,7 @@ function AddSomeoneSheet({
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
                               placeholder="Enter phone number"
-                              className="w-full h-[37px] rounded-[8px] border border-black px-3 text-[14px] text-[#3f5932] outline-none bg-white"
+                              className="w-full h-[37px] rounded-[8px] border border-black px-3 text-[14px] text-[#355A2A] outline-none bg-white"
                               style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
                             />
                             <p
@@ -1240,7 +1240,7 @@ function AddSomeoneSheet({
                               value={name}
                               onChange={(e) => setName(e.target.value)}
                               placeholder="Name (optional)"
-                              className="w-full h-[37px] rounded-[8px] border border-black px-3 text-[14px] text-[#3f5932] outline-none bg-white"
+                              className="w-full h-[37px] rounded-[8px] border border-black px-3 text-[14px] text-[#355A2A] outline-none bg-white"
                               style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
                             />
 
@@ -1253,9 +1253,9 @@ function AddSomeoneSheet({
                                   animate={{ opacity: 1, y: 0 }}
                                   exit={{ opacity: 0 }}
                                   className="mt-3 rounded-[12px] p-3"
-                                  style={{ background: "rgba(255,168,202,0.18)", border: "1px solid #3f5932" }}
+                                  style={{ background: "rgba(255,193,214,0.18)", border: "1px solid #355A2A" }}
                                 >
-                                  <p className="inline-flex items-center gap-1 text-[14px] text-[#3f5932] mb-2" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
+                                  <p className="inline-flex items-center gap-1 text-[14px] text-[#355A2A] mb-2" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
                                     <CrayonIcon name="flower" size={14} /> We found someone on Mantra
                                   </p>
                                   <div className="flex items-center gap-3">
@@ -1267,7 +1267,7 @@ function AddSomeoneSheet({
                                     <button
                                       onClick={() => addMantraUser(phoneMatch)}
                                       className="h-[32px] px-4 rounded-full text-[14px]"
-                                      style={{ background: "#ffa8ca", color: "#3f5932", fontFamily: "'Quicksand:Bold', sans-serif" }}
+                                      style={{ background: "#FFC1D6", color: "#355A2A", fontFamily: "'Quicksand:Bold', sans-serif" }}
                                     >
                                       Add
                                     </button>
@@ -1282,8 +1282,8 @@ function AddSomeoneSheet({
                             disabled={!phone.trim() && !name.trim()}
                             className="w-full h-[52px] rounded-[40px] text-[16px] font-bold transition-opacity"
                             style={{
-                              background: "#ffa8ca",
-                              color: "#3f5932",
+                              background: "#FFC1D6",
+                              color: "#355A2A",
                               opacity: !phone.trim() && !name.trim() ? 0.45 : 1,
                               fontFamily: "'Quicksand:Bold', sans-serif",
                             }}
@@ -1305,7 +1305,7 @@ function AddSomeoneSheet({
                               value={query}
                               onChange={(e) => setQuery(e.target.value)}
                               placeholder="Search by username or handle"
-                              className="w-full h-[44px] rounded-[12px] border border-[#3f5932] pl-10 pr-3 text-[14px] text-[#3f5932] outline-none bg-white"
+                              className="w-full h-[44px] rounded-[12px] border border-[#355A2A] pl-10 pr-3 text-[14px] text-[#355A2A] outline-none bg-white"
                               style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
                             />
                             <svg className="absolute left-3 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -1335,13 +1335,13 @@ function AddSomeoneSheet({
                                   exit={{ opacity: 0 }}
                                   className="text-center py-6 px-3"
                                 >
-                                  <p className="text-[13px] text-[#3f5932] mb-3" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
+                                  <p className="text-[13px] text-[#355A2A] mb-3" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
                                     No one here by that name yet.
                                   </p>
                                   <button
                                     onClick={() => choosePerson({ name: query.trim(), handle: query.trim().startsWith("@") ? query.trim() : `@${query.trim()}`, onMantra: false, invited: true })}
                                     className="h-[40px] px-5 rounded-full text-[13px]"
-                                    style={{ background: "#ffa8ca", color: "#3f5932", fontFamily: "'Quicksand:Bold', sans-serif" }}
+                                    style={{ background: "#FFC1D6", color: "#355A2A", fontFamily: "'Quicksand:Bold', sans-serif" }}
                                   >
                                     Invite “{query.trim()}” instead
                                   </button>
@@ -1360,7 +1360,7 @@ function AddSomeoneSheet({
                                       initial={{ opacity: 0, y: 6 }}
                                       animate={{ opacity: 1, y: 0 }}
                                       className="flex items-center gap-3 rounded-[14px] p-3"
-                                      style={{ background: "#fffbf6", border: "1px solid #e4e0d8", boxShadow: "0 4px 14px rgba(63,89,50,0.08)" }}
+                                      style={{ background: "#fffbf6", border: "1px solid #e4e0d8", boxShadow: "0 4px 14px rgba(53,90,42,0.08)" }}
                                     >
                                       <div className="w-[36px] h-[36px] rounded-full flex-shrink-0" style={{ background: "#D9D9D9" }} />
                                       <div className="flex-1 min-w-0">
@@ -1370,7 +1370,7 @@ function AddSomeoneSheet({
                                       <button
                                         onClick={() => addMantraUser(u)}
                                         className="h-[34px] px-4 rounded-full text-[14px] flex-shrink-0"
-                                        style={{ background: "#ffa8ca", color: "#3f5932", fontFamily: "'Quicksand:Bold', sans-serif" }}
+                                        style={{ background: "#FFC1D6", color: "#355A2A", fontFamily: "'Quicksand:Bold', sans-serif" }}
                                       >
                                         Add to circle
                                       </button>
@@ -1431,9 +1431,9 @@ export function CornerScreen2({ data, next, prev }: ScreenProps) {
               key={m.id}
               className="flex items-center gap-1 rounded-full px-3 py-1 text-[14px]"
               style={{
-                background: "rgba(255,168,202,0.3)",
-                border: "1px solid #3f5932",
-                color: "#3f5932",
+                background: "rgba(255,193,214,0.3)",
+                border: "1px solid #355A2A",
+                color: "#355A2A",
                 fontFamily: "'Quicksand:Bold', sans-serif",
               }}
             >
@@ -1457,7 +1457,7 @@ export function CornerScreen2({ data, next, prev }: ScreenProps) {
       <button
         onClick={prev}
         className="absolute cursor-pointer rounded-[35px] z-10 flex items-center justify-center text-[16px]"
-        style={{ left: 16, top: 784, width: 181, height: 48, color: "#3f5932", fontFamily: "'Quicksand:Bold', sans-serif" }}
+        style={{ left: 16, top: 784, width: 181, height: 48, color: "#355A2A", fontFamily: "'Quicksand:Bold', sans-serif" }}
         aria-label="Back"
       >
         Back

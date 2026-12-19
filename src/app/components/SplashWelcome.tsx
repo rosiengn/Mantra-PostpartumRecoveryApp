@@ -74,7 +74,7 @@ export function SplashWelcome() {
       className="relative size-full overflow-hidden"
       style={{
         backgroundImage:
-          "linear-gradient(90deg, rgb(224, 237, 199) 0%, rgb(224, 237, 199) 100%)",
+          "linear-gradient(90deg, #FFFBF3 0%, #FFFBF3 100%)",
       }}
       data-name="Onboarding"
     >
@@ -128,12 +128,12 @@ export function SplashWelcome() {
       </div>
 
       {/* ---- Card ---- */}
-      <div className="-translate-x-1/2 -translate-y-1/2 absolute border border-[#8ec47a] border-solid h-[280px] left-1/2 rounded-[35px] top-1/2 w-[319px] backdrop-blur-[12px]" style={{ background: "rgba(253,255,247,0.45)", boxShadow: "0 8px 32px rgba(63,89,50,0.10), inset 0 1px 0 rgba(255,255,255,0.55)" }} />
+      <div className="-translate-x-1/2 -translate-y-1/2 absolute border border-[#4F7A3B] border-solid h-[280px] left-1/2 rounded-[35px] top-1/2 w-[319px] backdrop-blur-[12px]" style={{ background: "rgba(253,255,247,0.45)", boxShadow: "0 8px 32px rgba(53,90,42,0.10), inset 0 1px 0 rgba(255,255,255,0.55)" }} />
 
       {/* ---- Title: optically centered on screen, aligned to the card ---- */}
       <div className="absolute flex justify-center left-0 top-[247px] w-full">
         <p
-          className="leading-[normal] not-italic text-[#426e55] text-[66.6px] text-shadow-[0px_4px_4px_rgba(0,0,0,0.25)] whitespace-nowrap mx-[0px] my-[32px]"
+          className="leading-[normal] not-italic text-[#355A2A] text-[66.6px] text-shadow-[0px_4px_4px_rgba(0,0,0,0.25)] whitespace-nowrap mx-[0px] my-[32px]"
           style={{
             fontFamily: "'Radon', serif",
             fontWeight: 500,
@@ -145,7 +145,7 @@ export function SplashWelcome() {
 
       {/* ---- Body copy ---- */}
       <div
-        className="-translate-x-1/2 absolute font-semibold leading-[0] left-1/2 text-[#32581e] text-[14px] text-center top-[321px] w-[353px] whitespace-pre-wrap"
+        className="-translate-x-1/2 absolute font-semibold leading-[0] left-1/2 text-[#355A2A] text-[14px] text-center top-[321px] w-[353px] whitespace-pre-wrap"
         style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
       >
         <p className="leading-[normal] mb-0">{`We notice. We understand.`}</p>
@@ -153,9 +153,9 @@ export function SplashWelcome() {
       </div>
 
       {/* ---- Primary button ---- */}
-      <div className="absolute bg-[#ffa8ca] h-[48px] left-[81px] rounded-[35px] top-[389px] w-[240px]" />
+      <div className="absolute bg-[#FF9DBE] h-[48px] left-[81px] rounded-[35px] top-[389px] w-[240px]" />
       <p
-        className="absolute font-bold leading-[normal] left-[141px] text-[#3f5932] text-[13px] top-[405px] whitespace-nowrap"
+        className="absolute font-bold leading-[normal] left-[141px] text-[#355A2A] text-[13px] top-[405px] whitespace-nowrap"
         style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
       >
         Start Your Journey
@@ -169,9 +169,9 @@ export function SplashWelcome() {
       </div>
 
       {/* ---- Secondary button ---- */}
-      <div className="absolute bg-[rgba(255,255,255,0.6)] border-[#8ec47a] border-[1.5px] border-solid h-[48px] left-[81px] rounded-[35px] top-[455px] w-[240px]" />
+      <div className="absolute bg-[rgba(255,255,255,0.6)] border-[#4F7A3B] border-[1.5px] border-solid h-[48px] left-[81px] rounded-[35px] top-[455px] w-[240px]" />
       <p
-        className="absolute font-bold leading-[normal] left-[calc(50%-82px)] text-[#3f5932] text-[13px] top-[471px] whitespace-nowrap"
+        className="absolute font-bold leading-[normal] left-[calc(50%-82px)] text-[#355A2A] text-[13px] top-[471px] whitespace-nowrap"
         style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
       >
         I already have an account

@@ -1,5 +1,37 @@
 @custom-variant dark (&:is(.dark *));
 
+/* ── Mantra Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  /* Primary — Sage System */
+  --mantra-p900: #243A1E;   /* headings, primary text */
+  --mantra-p600: #355A2A;   /* buttons, emphasis states */
+  --mantra-p400: #4F7A3B;   /* icons, structure elements */
+  --mantra-p100: #DDECC8;   /* soft highlights, background accents */
+
+  /* Secondary — Emotional System */
+  --mantra-cta:  #FF9DBE;   /* main CTA buttons, key actions */
+  --mantra-soft: #FFC1D6;   /* hover states, soft emotional highlights */
+
+  /* Neutral — Layout System */
+  --mantra-bg:      #FFFBF3;  /* page / screen background */
+  --mantra-surface: #F3F6EF;  /* cards, containers */
+  --mantra-border:  #E7EDE3;  /* dividers, borders */
+  --mantra-muted:   #8A8F86;  /* secondary text */
+
+  /* Semantic — Status Only */
+  --mantra-success: #5BA66F;
+  --mantra-warning: #D97C7C;
+  --mantra-info:    #7FA6D6;
+
+  /* Gradients */
+  --mantra-grad-warm:     linear-gradient(106deg, #FFFBF3 0%, #FFC1D6 100%);
+  --mantra-grad-recovery: linear-gradient(180deg, #DDECC8 0%, #F3F6EF 100%);
+
+  /* Shadows */
+  --mantra-shadow-cta:  0 4px 20px rgba(255,157,190,0.42);
+  --mantra-shadow-card: 0 2px 14px rgba(36,58,30,0.10), 0 1px 3px rgba(36,58,30,0.06);
+}
+
 :root {
   --font-size: 16px;
   --background: #ffffff;

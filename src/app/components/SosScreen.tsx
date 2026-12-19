@@ -144,7 +144,7 @@ export function SosScreen({
       <button
         onClick={onClose}
         aria-label="Close"
-        className="absolute right-4 top-12 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/70 text-[#355A2A] shadow-sm active:scale-95"
+        className="absolute right-4 top-12 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/70 text-[#3f5932] shadow-sm active:scale-95"
       >
         <X size={20} />
       </button>
@@ -213,7 +213,7 @@ export function SosScreen({
             className="h-px w-16"
             style={{
               background:
-                "linear-gradient(90deg, rgba(255,193,214,0), rgba(255,193,214,0.7))",
+                "linear-gradient(90deg, rgba(255,168,202,0), rgba(255,168,202,0.7))",
             }}
           />
           <CrayonIcon name="flower" size={16} />
@@ -221,7 +221,7 @@ export function SosScreen({
             className="h-px w-16"
             style={{
               background:
-                "linear-gradient(90deg, rgba(255,193,214,0.7), rgba(255,193,214,0))",
+                "linear-gradient(90deg, rgba(255,168,202,0.7), rgba(255,168,202,0))",
             }}
           />
         </motion.div>
@@ -248,7 +248,7 @@ export function SosScreen({
                   glow={glow === "breathe"}
                   onClick={() => choose("breathe")}
                   icon={<Leaf size={22} color="#EBEEE2" />}
-                  iconBg="#243A1E"
+                  iconBg="#274418"
                   title="Help me breathe through this"
                   sub="3-minute grounding exercise"
                   bg="linear-gradient(106deg, #dae8d5 0.5%, #f9f3ec 124%)"
@@ -257,7 +257,7 @@ export function SosScreen({
                   glow={glow === "talk"}
                   onClick={() => choose("talk")}
                   icon={<MessageCircle size={22} color="#EBEEE2" />}
-                  iconBg="#243A1E"
+                  iconBg="#274418"
                   title="I need to talk to someone"
                   sub="Connect with support"
                   bg="linear-gradient(106deg, #dae8d5 0.5%, #f9f3ec 124%)"
@@ -284,7 +284,7 @@ export function SosScreen({
             >
               <button
                 onClick={() => setActive(null)}
-                className="mb-4 flex items-center gap-1 text-[14px] text-[#355A2A] active:scale-95"
+                className="mb-4 flex items-center gap-1 text-[14px] text-[#3f5932] active:scale-95"
                 style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
               >
                 <ArrowLeft size={16} /> Back to options
@@ -350,7 +350,7 @@ function OptionCard({
         background: bg,
         boxShadow: danger
           ? "0 4px 16px rgba(190,0,74,0.12)"
-          : "0 4px 16px rgba(53,90,42,0.10)",
+          : "0 4px 16px rgba(63,89,50,0.10)",
         outline: danger ? "1px solid rgba(255,0,0,0.45)" : "none",
       }}
       animate={
@@ -358,9 +358,9 @@ function OptionCard({
           ? {
               scale: [1, 1.03, 1],
               boxShadow: [
-                "0 4px 16px rgba(53,90,42,0.10)",
-                `0 0 0 6px ${danger ? "rgba(255,120,120,0.35)" : "rgba(255,193,214,0.45)"}`,
-                "0 4px 16px rgba(53,90,42,0.10)",
+                "0 4px 16px rgba(63,89,50,0.10)",
+                `0 0 0 6px ${danger ? "rgba(255,120,120,0.35)" : "rgba(255,168,202,0.45)"}`,
+                "0 4px 16px rgba(63,89,50,0.10)",
               ],
             }
           : {}
@@ -382,27 +382,27 @@ function OptionCard({
           {title}
         </p>
         <p
-          className="text-[14px] text-[#8A8F86]"
+          className="text-[14px] text-[#5b5b5b]"
           style={{ fontFamily: "'Inter:Regular', sans-serif" }}
         >
           {sub}
         </p>
       </div>
-      <ChevronRight size={22} color={danger ? "#BE004A" : "#355A2A"} />
+      <ChevronRight size={22} color={danger ? "#BE004A" : "#3f5932"} />
     </motion.button>
   );
 }
 
 function TalkPanel({ context }: { context: SupportContext }) {
   const items: { icon: CrayonIconName; iconColor: string; title: string; sub: string }[] = [
-    { icon: "phone",     iconColor: "#5BA66F", title: "Call someone in your circle", sub: "Abu · Mom" },
+    { icon: "phone",     iconColor: "#5b9821", title: "Call someone in your circle", sub: "Abu · Mom" },
     { icon: "message",   iconColor: "#4ea0c8", title: "Message a midwife", sub: "Usually replies in minutes" },
     { icon: "handshake", iconColor: "#d56a93", title: "Peer support line", sub: "Talk to someone who's been there" },
   ];
   return (
     <div className="flex flex-col gap-3">
       <p
-        className="text-[14px] text-[#8A8F86]"
+        className="text-[14px] text-[#4f4f4f]"
         style={{ fontFamily: "'Inter:Regular', sans-serif" }}
       >
         You don&rsquo;t have to explain everything. Just reach out.
@@ -410,7 +410,7 @@ function TalkPanel({ context }: { context: SupportContext }) {
       {items.map((it) => (
         <button
           key={it.title}
-          className="flex items-center gap-3 rounded-[14px] bg-[#fdfbf7] p-3 text-left shadow-[0_2px_10px_rgba(53,90,42,0.08)] active:scale-[0.99]"
+          className="flex items-center gap-3 rounded-[14px] bg-[#fdfbf7] p-3 text-left shadow-[0_2px_10px_rgba(63,89,50,0.08)] active:scale-[0.99]"
         >
           <CrayonIcon name={it.icon} size={24} color={it.iconColor} />
           <span className="flex-1">
@@ -421,19 +421,19 @@ function TalkPanel({ context }: { context: SupportContext }) {
               {it.title}
             </span>
             <span
-              className="block text-[13px] text-[#8A8F86]"
+              className="block text-[13px] text-[#5b5b5b]"
               style={{ fontFamily: "'Inter:Regular', sans-serif" }}
             >
               {it.sub}
             </span>
           </span>
-          <ChevronRight size={20} color="#355A2A" />
+          <ChevronRight size={20} color="#3f5932" />
         </button>
       ))}
 
       {/* AI-drafted message */}
       <p
-        className="mt-3 text-[14px] text-[#8A8F86]"
+        className="mt-3 text-[14px] text-[#4f4f4f]"
         style={{ fontFamily: "'Inter:Regular', sans-serif" }}
       >
         Send a message
@@ -486,22 +486,22 @@ function WriteForMe({ context }: { context: SupportContext }) {
   };
 
   return (
-    <div className="rounded-[14px] bg-[#fdfbf7] p-3 shadow-[0_2px_10px_rgba(53,90,42,0.08)]">
+    <div className="rounded-[14px] bg-[#fdfbf7] p-3 shadow-[0_2px_10px_rgba(63,89,50,0.08)]">
       {/* header row */}
       <button onClick={toggle} className="flex w-full items-center gap-3 text-left">
         <span className="flex h-[22px] w-[22px] items-center justify-center">
-          <Pencil size={20} color="#355A2A" />
+          <Pencil size={20} color="#3f5932" />
         </span>
         <span className="flex-1">
           <span className="block text-[16px] text-black" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
             Write it for me
           </span>
-          <span className="block text-[13px] text-[#8A8F86]" style={{ fontFamily: "'Inter:Regular', sans-serif" }}>
+          <span className="block text-[13px] text-[#5b5b5b]" style={{ fontFamily: "'Inter:Regular', sans-serif" }}>
             We&rsquo;ll draft something based on how you&rsquo;re feeling
           </span>
         </span>
         <motion.span animate={{ rotate: open ? 90 : 0 }} transition={{ duration: 0.25, ease: "easeInOut" }}>
-          <ChevronRight size={20} color="#355A2A" />
+          <ChevronRight size={20} color="#3f5932" />
         </motion.span>
       </button>
 
@@ -518,15 +518,15 @@ function WriteForMe({ context }: { context: SupportContext }) {
             <div className="mt-4 border-t border-[#ece6dd] pt-4">
               {state === "sent" ? (
                 <div className="flex items-center justify-center gap-2 py-2">
-                  <Check size={18} color="#355A2A" strokeWidth={3} />
-                  <span className="text-[14px] text-[#355A2A]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
+                  <Check size={18} color="#3f5932" strokeWidth={3} />
+                  <span className="text-[14px] text-[#3f5932]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
                     Sent to {recipient}
                   </span>
                 </div>
               ) : (
                 <>
                   {/* recipient selector */}
-                  <p className="text-[14px] text-[#8A8F86]" style={{ fontFamily: "'Inter:Regular', sans-serif" }}>
+                  <p className="text-[14px] text-[#5b5b5b]" style={{ fontFamily: "'Inter:Regular', sans-serif" }}>
                     Who is this for?
                   </p>
                   <div className="mt-2 flex gap-2 overflow-x-auto">
@@ -538,8 +538,8 @@ function WriteForMe({ context }: { context: SupportContext }) {
                           onClick={() => setRecipient(r)}
                           className="flex-shrink-0 rounded-full px-4 py-1.5 text-[14px] transition-colors duration-200"
                           style={{
-                            background: on ? "#355A2A" : "#eef4e4",
-                            color: on ? "#fffbf6" : "#355A2A",
+                            background: on ? "#3f5932" : "#eef4e4",
+                            color: on ? "#fffbf6" : "#3f5932",
                             fontFamily: "'Quicksand:Medium', sans-serif",
                           }}
                         >
@@ -556,8 +556,8 @@ function WriteForMe({ context }: { context: SupportContext }) {
                       disabled={!recipient}
                       className="mt-4 h-[44px] w-full rounded-[12px] text-[16px] transition-opacity"
                       style={{
-                        background: "#FFC1D6",
-                        color: "#355A2A",
+                        background: "#ffa8ca",
+                        color: "#3f5932",
                         opacity: recipient ? 1 : 0.45,
                         fontFamily: "'Quicksand:Bold', sans-serif",
                       }}
@@ -571,7 +571,7 @@ function WriteForMe({ context }: { context: SupportContext }) {
                       {[0, 1, 2].map((i) => (
                         <motion.span
                           key={i}
-                          className="h-2 w-2 rounded-full bg-[#FFC1D6]"
+                          className="h-2 w-2 rounded-full bg-[#ffa8ca]"
                           animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1, 0.8] }}
                           transition={{ duration: 1, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
                         />
@@ -581,12 +581,12 @@ function WriteForMe({ context }: { context: SupportContext }) {
 
                   {state === "error" && (
                     <div className="mt-4 text-center">
-                      <p className="text-[14px] text-[#8A8F86]" style={{ fontFamily: "'Inter:Regular', sans-serif" }}>
+                      <p className="text-[14px] text-[#5b5b5b]" style={{ fontFamily: "'Inter:Regular', sans-serif" }}>
                         Something went wrong. Try again.
                       </p>
                       <button
                         onClick={generate}
-                        className="mt-1 text-[14px] text-[#355A2A] underline"
+                        className="mt-1 text-[14px] text-[#3f5932] underline"
                         style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
                       >
                         Try again
@@ -604,14 +604,14 @@ function WriteForMe({ context }: { context: SupportContext }) {
                       />
                       <button
                         onClick={send}
-                        className="mt-4 h-[52px] w-full rounded-[14px] text-[16px] text-[#355A2A] active:scale-[0.98]"
-                        style={{ background: "#FFC1D6", fontFamily: "'Quicksand:Bold', sans-serif" }}
+                        className="mt-4 h-[52px] w-full rounded-[14px] text-[16px] text-[#3f5932] active:scale-[0.98]"
+                        style={{ background: "#ffa8ca", fontFamily: "'Quicksand:Bold', sans-serif" }}
                       >
                         Send to {recipient}
                       </button>
                       <button
                         onClick={generate}
-                        className="mt-2 h-[44px] w-full text-[14px] text-[#8A8F86]"
+                        className="mt-2 h-[44px] w-full text-[14px] text-[#5b5b5b]"
                         style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
                       >
                         Regenerate

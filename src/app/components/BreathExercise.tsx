@@ -73,7 +73,7 @@ export function BreathExercise({
       <button
         onClick={onBack}
         aria-label="Back"
-        className="absolute left-4 top-12 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/70 text-[#355A2A] shadow-sm active:scale-95"
+        className="absolute left-4 top-12 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/70 text-[#3f5932] shadow-sm active:scale-95"
       >
         <ArrowLeft size={20} />
       </button>
@@ -119,7 +119,7 @@ export function BreathExercise({
           <AnimatePresence mode="wait">
             <motion.p
               key={phase}
-              className="text-[16px] text-[#355A2A]"
+              className="text-[16px] text-[#3f5932]"
               style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -145,7 +145,7 @@ export function BreathExercise({
               className="h-[7px] rounded-full"
               animate={{
                 width: i < done.size ? 22 : 7,
-                backgroundColor: i < done.size ? "#355A2A" : "#d8d2c6",
+                backgroundColor: i < done.size ? "#3f5932" : "#d8d2c6",
               }}
               transition={{ duration: 0.4, ease: "easeInOut" }}
             />
@@ -175,13 +175,13 @@ export function BreathExercise({
                   onClick={() => complete(g.n)}
                   className="flex items-center gap-3 rounded-[12px] px-2 py-2 text-left"
                   animate={{
-                    backgroundColor: isDone ? "rgba(53,90,42,0.10)" : "rgba(53,90,42,0)",
+                    backgroundColor: isDone ? "rgba(63,89,50,0.10)" : "rgba(63,89,50,0)",
                     opacity: isDone ? 0.7 : 1,
                   }}
                   transition={{ duration: 0.4, ease: "easeInOut" }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#243A1E]">
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#274418]">
                     <AnimatePresence mode="wait" initial={false}>
                       {isDone ? (
                         <motion.span
@@ -230,14 +230,14 @@ export function BreathExercise({
                 transition={{ duration: 0.5, ease: "easeInOut" }}
               >
                 <p
-                  className="mb-4 text-center text-[18px] text-[#355A2A]"
+                  className="mb-4 text-center text-[18px] text-[#3f5932]"
                   style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
                 >
                   You&rsquo;re safe in this moment.
                 </p>
                 <button
                   onClick={onHome}
-                  className="h-[48px] w-full rounded-[40px] border border-[#ccc] bg-[#355A2A] text-[16px] text-white active:scale-[0.98]"
+                  className="h-[48px] w-full rounded-[40px] border border-[#ccc] bg-[#3f5932] text-[16px] text-white active:scale-[0.98]"
                   style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
                 >
                   I feel better. Go home

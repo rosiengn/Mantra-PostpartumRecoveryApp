@@ -72,7 +72,7 @@ function ProgressBar({ step }: { step: number }) {
           key={i}
           className="shrink-0 rounded-[6.375px]"
           style={{ width: 56, height: 6 }}
-          animate={{ backgroundColor: i < barStep ? "#FF9DBE" : "#E7EDE3" }}
+          animate={{ backgroundColor: i < barStep ? "#ff95b4" : "#c9c9c9" }}
           transition={{
             duration: 0.38,
             ease: "easeInOut",

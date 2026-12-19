@@ -19,12 +19,12 @@ import type { GlobalState } from "../lib/emotionalState";
 import { type Role, DOCTOR_ACCESS, ROLE_SUGGESTIONS, roleMeta } from "../lib/roles";
 
 // ─── shared colours (matches InsightsScreen / Mantra system) ─────────────────
-const SAGE = "#355A2A";
-const SAGE_LIGHT = "#4F7A3B";
-const SAGE_BG = "#F3F6EF";
-const BLUSH = "#FFC1D6";
-const CREAM = "#FFFBF3";
-const GREEN_TEXT = "#355A2A";
+const SAGE = "#778538";
+const SAGE_LIGHT = "#6f7a3c";
+const SAGE_BG = "#f4f6ee";
+const BLUSH = "#ffa8ca";
+const CREAM = "#fffaf2";
+const GREEN_TEXT = "#3f5932";
 const CARD_SHADOW = "0 2px 12px rgba(119,133,56,0.12)";
 
 // ─── appointment + data (seeded from the wireframe, kept realistic) ──────────
@@ -171,7 +171,7 @@ function OverviewScreen({
       {/* next appointment card */}
       <div
         className="rounded-[18px] p-4"
-        style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,193,214,0.28)" }}
+        style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,168,202,0.28)" }}
       >
         <div className="flex items-center gap-3">
           {/* date chip */}
@@ -191,17 +191,17 @@ function OverviewScreen({
               {APPOINTMENT.doctor}
             </p>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <p className="text-[14px] truncate" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
+              <p className="text-[14px] truncate" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>
                 {APPOINTMENT.clinic}
               </p>
-              <span className="w-1 h-1 rounded-full shrink-0" style={{ background: "#E7EDE3" }} />
-              <p className="text-[14px] shrink-0" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
+              <span className="w-1 h-1 rounded-full shrink-0" style={{ background: "#c9c9c9" }} />
+              <p className="text-[14px] shrink-0" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>
                 {APPOINTMENT.time}
               </p>
             </div>
             <span
               className="inline-flex items-center mt-2 rounded-full px-2.5 py-1 text-[13px]"
-              style={{ background: "rgba(255,193,214,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}
+              style={{ background: "rgba(255,168,202,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}
             >
               {APPOINTMENT.daysAway} days away
             </span>
@@ -235,7 +235,7 @@ function OverviewScreen({
               <p className="text-[14px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>
                 {title}
               </p>
-              <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
+              <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
                 {sub}
               </p>
             </div>
@@ -260,7 +260,7 @@ function OverviewScreen({
                 <p className="text-[14px] leading-snug" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#2a3a0a" }}>
                   {h.text}
                 </p>
-                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
+                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
                   {h.source}
                 </p>
               </div>
@@ -272,11 +272,11 @@ function OverviewScreen({
       {/* message your care team */}
       <button
         className="w-full rounded-[16px] flex items-center gap-3 p-3.5 text-left active:scale-[0.98] transition-transform"
-        style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,193,214,0.28)" }}
+        style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,168,202,0.28)" }}
       >
         <div
           className="shrink-0 w-10 h-10 rounded-[12px] flex items-center justify-center"
-          style={{ background: "linear-gradient(150deg, #FFC1D6 0%, #e06699 100%)" }}
+          style={{ background: "linear-gradient(150deg, #ffa8ca 0%, #e06699 100%)" }}
         >
           <MessageCircle size={18} color="#fff" />
         </div>
@@ -311,7 +311,7 @@ function OverviewScreen({
         </div>
         <button
           className="mt-3 w-full h-[40px] rounded-[40px] flex items-center justify-center gap-2 text-[13px] active:scale-[0.98] transition-transform"
-          style={{ background: "linear-gradient(150deg, #FFC1D6 0%, #e06699 100%)", color: "#fff", fontFamily: "'Quicksand:SemiBold',sans-serif" }}
+          style={{ background: "linear-gradient(150deg, #ffa8ca 0%, #e06699 100%)", color: "#fff", fontFamily: "'Quicksand:SemiBold',sans-serif" }}
         >
           <Heart size={15} fill="#fff" />
           Get support now
@@ -370,7 +370,7 @@ function PatternsScreen() {
                 <p className="text-[14px] leading-snug" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#2a3a0a" }}>
                   {m.text}
                 </p>
-                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
+                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
                   {m.date}
                 </p>
               </div>
@@ -402,7 +402,7 @@ function PatternsScreen() {
             <span
               key={f}
               className="rounded-full px-3 py-1.5 text-[14px]"
-              style={{ background: "rgba(255,193,214,0.18)", color: "#9c4d6e", fontFamily: "'Quicksand:Medium',sans-serif" }}
+              style={{ background: "rgba(255,168,202,0.18)", color: "#9c4d6e", fontFamily: "'Quicksand:Medium',sans-serif" }}
             >
               {f}
             </span>
@@ -462,7 +462,7 @@ function QuestionsScreen({
                 <p className="text-[14px] leading-snug" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#2a3a0a" }}>
                   {q.text}
                 </p>
-                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
+                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
                   {q.source}
                 </p>
               </div>
@@ -593,7 +593,7 @@ function BriefScreen({
                 ))}
               </ul>
             ) : (
-              <p className="text-[14px] italic" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
+              <p className="text-[14px] italic" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
                 No questions selected yet — add them on the Questions screen.
               </p>
             )}
@@ -604,7 +604,7 @@ function BriefScreen({
       {/* trust note */}
       <div className="flex items-center justify-center gap-1.5">
         <ShieldCheck size={13} style={{ color: SAGE_LIGHT }} />
-        <p className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
+        <p className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
           Only shared when you choose to send it.
         </p>
       </div>
@@ -706,7 +706,7 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
               >
                 <span className="text-[28px] leading-none">{s.icon}</span>
                 <span className="text-[14px] text-center" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "#2a3a0a" }}>{s.label}</span>
-                {s.sub && <span className="text-[12px] text-center" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>{s.sub}</span>}
+                {s.sub && <span className="text-[12px] text-center" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>{s.sub}</span>}
               </div>
             ))}
           </div>
@@ -739,11 +739,11 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
             A gentle overview of how she's been doing.
           </p>
           {/* appointment card */}
-          <div className="rounded-[18px] p-4" style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,193,214,0.28)" }}>
+          <div className="rounded-[18px] p-4" style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,168,202,0.28)" }}>
             <p className="text-[13px] mb-1" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "#b25b7f" }}>Upcoming appointment</p>
             <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>{APPOINTMENT.doctor}</p>
-            <p className="text-[14px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>{APPOINTMENT.clinic} · {APPOINTMENT.time}</p>
-            <span className="inline-flex items-center mt-2 rounded-full px-2.5 py-1 text-[13px]" style={{ background: "rgba(255,193,214,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
+            <p className="text-[14px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>{APPOINTMENT.clinic} · {APPOINTMENT.time}</p>
+            <span className="inline-flex items-center mt-2 rounded-full px-2.5 py-1 text-[13px]" style={{ background: "rgba(255,168,202,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
               {APPOINTMENT.daysAway} days away
             </span>
           </div>
@@ -760,7 +760,7 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
               </div>
             ))}
           </div>
-          <p className="text-[13px] text-center px-4" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>
+          <p className="text-[13px] text-center px-4" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
             Detailed health data is private to her. This summary is shared with your care permissions.
           </p>
         </div>
@@ -786,7 +786,7 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
             Stay informed so you can support her at the right moments.
           </p>
           {/* appointment card */}
-          <div className="rounded-[18px] p-4" style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,193,214,0.28)" }}>
+          <div className="rounded-[18px] p-4" style={{ background: "linear-gradient(120deg, #fff2f7 0%, #ffe0ec 100%)", boxShadow: "0 2px 12px rgba(255,168,202,0.28)" }}>
             <div className="flex items-center gap-3">
               <div className="shrink-0 w-[64px] h-[64px] rounded-[16px] flex flex-col items-center justify-center" style={{ background: "linear-gradient(160deg, #8aba5a 0%, #4f7a28 100%)" }}>
                 <span className="text-[13px] tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "rgba(255,255,255,0.85)" }}>{APPOINTMENT.month}</span>
@@ -794,8 +794,8 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>{APPOINTMENT.doctor}</p>
-                <p className="text-[14px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>{APPOINTMENT.clinic} · {APPOINTMENT.time}</p>
-                <span className="inline-flex items-center mt-2 rounded-full px-2.5 py-1 text-[13px]" style={{ background: "rgba(255,193,214,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
+                <p className="text-[14px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>{APPOINTMENT.clinic} · {APPOINTMENT.time}</p>
+                <span className="inline-flex items-center mt-2 rounded-full px-2.5 py-1 text-[13px]" style={{ background: "rgba(255,168,202,0.22)", color: "#b25b7f", fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
                   {APPOINTMENT.daysAway} days away
                 </span>
               </div>
@@ -821,7 +821,7 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
                 <span className="text-[20px]">{s.icon}</span>
                 <div>
                   <p className="text-[14px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "#2a3a0a" }}>{s.label}</p>
-                  {s.sub && <p className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}>{s.sub}</p>}
+                  {s.sub && <p className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>{s.sub}</p>}
                 </div>
               </div>
             ))}

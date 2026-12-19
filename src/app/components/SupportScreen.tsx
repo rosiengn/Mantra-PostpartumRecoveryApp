@@ -5,14 +5,14 @@ import { CrayonIcon } from "./CrayonIcon";
 import { type Role, roleMeta, SUPPORT_COPY } from "../lib/roles";
 
 // ─── design tokens — identical to InsightsScreen ─────────────────────────────
-const SAGE        = "#355A2A";
-const SAGE_LIGHT  = "#4F7A3B";
-const BLUSH       = "#FFC1D6";
-const CREAM       = "#FFFBF3";
+const SAGE        = "#778538";
+const SAGE_LIGHT  = "#6f7a3c";
+const BLUSH       = "#ffa8ca";
+const CREAM       = "#fffaf2";
 const CARD_SHADOW = "0 2px 12px rgba(119,133,56,0.12)";
 
 const TOPIC_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-  Recovery:      { bg: "rgba(255,193,214,0.18)", text: "#b25b7f", border: "#FFC1D6" },
+  Recovery:      { bg: "rgba(255,168,202,0.18)", text: "#b25b7f", border: "#ffa8ca" },
   Feeding:       { bg: "rgba(119,133,56,0.12)",  text: SAGE,      border: SAGE_LIGHT },
   Emotions:      { bg: "rgba(130,87,179,0.12)",  text: "#7a4fae", border: "#c9b0e0" },
   Relationships: { bg: "rgba(255,200,100,0.18)", text: "#9a6a20", border: "#f5c866" },
@@ -264,7 +264,7 @@ function PostCard({
       {/* body */}
       <p
         className="text-[13px] leading-[1.65]"
-        style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#355A2A" }}
+        style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#3f5932" }}
       >
         {post.body}
       </p>
@@ -520,7 +520,7 @@ function PostTab({ onPosted }: { onPosted: (p: Post) => void }) {
                 onClick={() => setPostAs(id)}
                 className="rounded-[16px] p-3 flex flex-col items-center gap-2 transition-all active:scale-[0.97]"
                 style={{
-                  background: isActive ? (id === "anon" ? "rgba(255,193,214,0.18)" : "rgba(119,133,56,0.12)") : "#fff",
+                  background: isActive ? (id === "anon" ? "rgba(255,168,202,0.18)" : "rgba(119,133,56,0.12)") : "#fff",
                   border: `2px solid ${isActive ? (id === "anon" ? BLUSH : SAGE) : "rgba(119,133,56,0.15)"}`,
                   boxShadow: isActive ? CARD_SHADOW : "none",
                 }}
@@ -598,7 +598,7 @@ function PostTab({ onPosted }: { onPosted: (p: Post) => void }) {
         disabled={!body.trim()}
         className="w-full rounded-[40px] h-12 transition-all active:scale-[0.98]"
         style={{
-          background: body.trim() ? BLUSH : "rgba(255,193,214,0.4)",
+          background: body.trim() ? BLUSH : "rgba(255,168,202,0.4)",
           color: body.trim() ? SAGE : "#aaa",
           fontFamily: "'Quicksand:Bold',sans-serif",
           fontSize: 14,
@@ -693,7 +693,7 @@ export function SupportScreen({ role = "mother", onSwitchRole }: { role?: Role; 
         </h1>
         <p
           className="text-[13px] mt-0.5 mb-2"
-          style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#8A8F86" }}
+          style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}
         >
           {SUPPORT_COPY[role].sub}
         </p>

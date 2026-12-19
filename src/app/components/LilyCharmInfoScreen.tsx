@@ -11,19 +11,19 @@ const SECTIONS: { icon: CrayonIconName; title: string; body: string; accent: str
     icon: "flower",
     title: "It senses gently",
     body: "The charm quietly tracks patterns like sleep, heart rhythm, and rest in the background — no interaction needed.",
-    accent: "#FFC1D6",
+    accent: "#ffa8ca",
   },
   {
     icon: "breath",
     title: "It syncs with Mantra",
     body: "It sends signals to the app, where your body data is translated into gentle emotional insights.",
-    accent: "#7FA6D6",
+    accent: "#8aa6d8",
   },
   {
     icon: "leaf",
     title: "It responds softly",
     body: "Instead of notifications, it uses gentle pulses — a reminder if you haven't checked in, soft calm in rest mode, and warmth after a check-in.",
-    accent: "#5BA66F",
+    accent: "#7cc0a0",
   },
 ];
 
@@ -42,7 +42,7 @@ function CharmGlow() {
           left: "50%",
           transform: "translate(-50%, -50%)",
           background:
-            "radial-gradient(circle, rgba(79,122,59,0.22) 0%, rgba(255,193,214,0.18) 45%, transparent 68%)",
+            "radial-gradient(circle, rgba(142,196,122,0.22) 0%, rgba(255,168,202,0.18) 45%, transparent 68%)",
         }}
         animate={{ scale: [0.92, 1.15, 0.92], opacity: [0.55, 0.85, 0.55] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -56,7 +56,7 @@ function CharmGlow() {
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
-          border: "1.5px solid rgba(79,122,59,0.45)",
+          border: "1.5px solid rgba(142,196,122,0.45)",
         }}
         animate={{ scale: [1, 1.08, 1], opacity: [0.7, 0.2, 0.7] }}
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
@@ -91,7 +91,7 @@ function SectionCard({
         borderWidth: "1.5px 1.5px 1.5px 3px",
         borderStyle: "solid",
         borderColor: `${accent}38 ${accent}38 ${accent}38 ${accent}`,
-        boxShadow: "0 2px 10px rgba(53,90,42,0.06)",
+        boxShadow: "0 2px 10px rgba(63,89,50,0.06)",
       }}
     >
       {/* Icon bubble */}
@@ -107,7 +107,7 @@ function SectionCard({
           className="text-[15px] mb-1"
           style={{
             fontFamily: "'Quicksand:Bold', sans-serif",
-            color: "#243A1E",
+            color: "#274418",
           }}
         >
           {title}
@@ -116,7 +116,7 @@ function SectionCard({
           className="text-[13px] leading-[19px]"
           style={{
             fontFamily: "'Quicksand:Regular', sans-serif",
-            color: "#355A2A",
+            color: "#4a5e36",
           }}
         >
           {body}
@@ -134,7 +134,7 @@ export function LilyCharmInfoScreen({ next }: ScreenProps) {
       {/* Sage green base — matches charm pairing screen */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: "#FFFBF3" }}
+        style={{ background: "#e2ecc9" }}
       />
       {/* Pink radial bloom */}
       <div
@@ -147,7 +147,7 @@ export function LilyCharmInfoScreen({ next }: ScreenProps) {
           transform: "translateX(-50%)",
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(255,193,214,0.18) 0%, transparent 68%)",
+            "radial-gradient(circle, rgba(255,168,202,0.18) 0%, transparent 68%)",
         }}
       />
 
@@ -161,7 +161,7 @@ export function LilyCharmInfoScreen({ next }: ScreenProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.38 }}
             className="text-[12px] uppercase tracking-[1.4px] mb-2 text-center"
-            style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#8A8F86" }}
+            style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}
           >
             Your companion
           </motion.p>
@@ -170,7 +170,7 @@ export function LilyCharmInfoScreen({ next }: ScreenProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.38, delay: 0.06 }}
             className="text-[25px] leading-[30px] text-center mb-1"
-            style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#243A1E" }}
+            style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#274418" }}
           >
             How your Lily Charm works
           </motion.h1>
@@ -203,7 +203,7 @@ export function LilyCharmInfoScreen({ next }: ScreenProps) {
                 position: "relative",
                 zIndex: 10,
                 filter:
-                  "drop-shadow(0 6px 16px rgba(53,90,42,0.18)) drop-shadow(0 0 12px rgba(79,122,59,0.40)) drop-shadow(0 0 8px rgba(255,193,214,0.35))",
+                  "drop-shadow(0 6px 16px rgba(63,89,50,0.18)) drop-shadow(0 0 12px rgba(142,196,122,0.40)) drop-shadow(0 0 8px rgba(255,168,202,0.35))",
               }}
             />
           </motion.div>
@@ -231,7 +231,7 @@ export function LilyCharmInfoScreen({ next }: ScreenProps) {
             style={{
               fontFamily: "'Lato:Medium Italic', sans-serif",
               fontStyle: "italic",
-              color: "#355A2A",
+              color: "#5a7040",
             }}
           >
             "It's not here to monitor you. It's here to stay with you."
@@ -254,10 +254,10 @@ export function LilyCharmInfoScreen({ next }: ScreenProps) {
           onClick={next}
           className="w-full h-[56px] rounded-[40px] text-[17px] active:scale-[0.97] transition-transform"
           style={{
-            background: "#FF9DBE",
-            color: "#243A1E",
+            background: "#ff92bc",
+            color: "#2d4422",
             fontFamily: "'Quicksand:Bold', sans-serif",
-            boxShadow: "0 4px 20px rgba(255,157,190,0.40)",
+            boxShadow: "0 4px 20px rgba(255,140,175,0.40)",
           }}
         >
           Enter your space →

@@ -2,8 +2,8 @@ import svgPaths from "../../imports/DailyCheckin1-4/svg-t5hscm24de";
 import { CrayonIcon, type CrayonIconName } from "./CrayonIcon";
 
 /* shared design tokens (match the check-in + home screens) */
-const PINK = "#FF9DBE";
-const GREEN = "#4F7A3B";
+const PINK = "#ffa8ca";
+const GREEN = "#3f5932";
 
 // ── Emotion spider chart nodes (mirrors Figma DailyCheckin1-4 layout) ────────
 export const EMOTION_NODES: { v: string; icon: CrayonIconName; angle: number }[] = [
@@ -82,13 +82,13 @@ export function EmotionSpiderChart({
               disabled={!interactive}
               className="flex items-center gap-2 rounded-[14px] pl-2.5 pr-2.5 py-2.5 text-left transition-all duration-150 active:scale-[0.97] overflow-hidden"
               style={{
-                background: on ? "rgba(255,193,214,0.28)" : "rgba(199,213,158,0.22)",
-                border: `1.5px solid ${on ? "#FFC1D6" : "rgba(163,195,122,0.5)"}`,
+                background: on ? "rgba(255,168,202,0.28)" : "rgba(199,213,158,0.22)",
+                border: `1.5px solid ${on ? "#ffa8ca" : "rgba(163,195,122,0.5)"}`,
               }}
             >
               <span
                 className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full"
-                style={{ background: on ? "rgba(255,193,214,0.4)" : "rgba(255,255,255,0.6)" }}
+                style={{ background: on ? "rgba(255,168,202,0.4)" : "rgba(255,255,255,0.6)" }}
               >
                 <CrayonIcon name={n.icon} size={20} color={on ? "#c0507e" : undefined} />
               </span>
@@ -105,8 +105,8 @@ export function EmotionSpiderChart({
               <span
                 className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full transition-all duration-150"
                 style={{
-                  background: on ? "#FFC1D6" : "transparent",
-                  border: `1.5px solid ${on ? "#FFC1D6" : "#bbb"}`,
+                  background: on ? "#ffa8ca" : "transparent",
+                  border: `1.5px solid ${on ? "#ffa8ca" : "#bbb"}`,
                 }}
               >
                 {on && (
@@ -169,7 +169,7 @@ export function EmotionSpiderChart({
               <g key={n.v} transform={`rotate(${n.angle + 90}, ${CX}, ${CY})`}>
                 <path
                   d={svgPaths.pa699580}
-                  fill={on ? "rgba(255,193,214,0.65)" : "rgba(217,217,217,0.45)"}
+                  fill={on ? "rgba(255,168,202,0.65)" : "rgba(217,217,217,0.45)"}
                   stroke={on ? PINK : "#D9D9D9"}
                   strokeWidth="0.6"
                   transform={`translate(${tx}, ${ty}) scale(${sx}, ${sy})`}
@@ -177,7 +177,7 @@ export function EmotionSpiderChart({
                 />
                 <circle
                   cx={CX} cy={CY - 95} r="3.5"
-                  fill={on ? "rgba(255,193,214,0.8)" : "rgba(217,217,217,0.5)"}
+                  fill={on ? "rgba(255,168,202,0.8)" : "rgba(217,217,217,0.5)"}
                   stroke={on ? PINK : "#CCCCCC"}
                   strokeWidth="1"
                   style={{ transition: "fill 0.2s ease, stroke 0.2s ease" }}
@@ -189,7 +189,7 @@ export function EmotionSpiderChart({
           {emotions.size > 0 && (
             <polygon
               points={selectedPoly}
-              fill="rgba(255,193,214,0.25)"
+              fill="rgba(255,168,202,0.25)"
               stroke={PINK}
               strokeWidth="1.5"
             />
@@ -213,7 +213,7 @@ export function EmotionSpiderChart({
             <>
               <span
                 className="flex h-[36px] w-[36px] items-center justify-center rounded-full transition-colors duration-150"
-                style={{ background: on ? "rgba(255,193,214,0.35)" : "rgba(255,255,255,0.55)" }}
+                style={{ background: on ? "rgba(255,168,202,0.35)" : "rgba(255,255,255,0.55)" }}
               >
                 <CrayonIcon name={n.icon} size={22} color={on ? "#c0507e" : undefined} />
               </span>

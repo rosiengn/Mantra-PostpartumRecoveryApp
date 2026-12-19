@@ -3,8 +3,8 @@ import { Check, X } from "lucide-react";
 import { ROLES, type Role } from "../lib/roles";
 import { CrayonIcon } from "./CrayonIcon";
 
-const BG = "#FFFBF3";
-const GREEN = "#4F7A3B";
+const BG = "#e2ecc9";
+const GREEN = "#3f5932";
 
 /**
  * Role-preview selection screen.
@@ -52,13 +52,13 @@ export function RolePreview({
           <X size={18} color={GREEN} />
         </button>
 
-        <p className="text-[14px] uppercase tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#8A8F86" }}>
+        <p className="text-[14px] uppercase tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7549" }}>
           Care network
         </p>
-        <h1 className="mt-1.5 text-[26px] leading-[30px] text-[#243A1E]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
+        <h1 className="mt-1.5 text-[26px] leading-[30px] text-[#1f1f1f]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
           See how Mantra works for others
         </h1>
-        <p className="mt-2 text-[14px] leading-[20px] text-[#8A8F86]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
+        <p className="mt-2 text-[14px] leading-[20px] text-[#4f4f4f]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
           Mantra isn&rsquo;t just for one person. Preview how it feels for everyone in the circle of care.
         </p>
 
@@ -73,7 +73,7 @@ export function RolePreview({
                 style={{
                   background: active ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.45)",
                   border: `1.5px solid ${active ? r.accent : "rgba(255,255,255,0.6)"}`,
-                  boxShadow: "0px 2px 10px rgba(36,58,30,0.06)",
+                  boxShadow: "0px 2px 10px rgba(71,22,22,0.06)",
                 }}
               >
                 <span
@@ -84,7 +84,7 @@ export function RolePreview({
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#243A1E" }}>
+                    <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#1f1f1f" }}>
                       {r.label}
                     </p>
                     {r.id === "mother" && (
@@ -98,10 +98,10 @@ export function RolePreview({
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-[13px] leading-[18px] text-[#8A8F86]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                  <p className="mt-1 text-[13px] leading-[18px] text-[#4f4f4f]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
                     {r.blurb}
                   </p>
-                  <p className="mt-1.5 text-[13px] leading-[17px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#8A8F86" }}>
+                  <p className="mt-1.5 text-[13px] leading-[17px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#6b7549" }}>
                     {r.preview}
                   </p>
                 </div>

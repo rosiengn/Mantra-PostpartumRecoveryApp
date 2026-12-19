@@ -13,12 +13,12 @@ import { EmotionSpiderChart } from "./EmotionSpiderChart";
 import type { CheckInData } from "../lib/emotionalState";
 
 /* ---- design tokens matched to the onboarding + home screens ---- */
-const BG = "#FFFBF3";
-const PINK = "#FF9DBE";
-const GREEN = "#4F7A3B";
+const BG = "#e2ecc9";
+const PINK = "#ffa8ca";
+const GREEN = "#3f5932";
 
 /* soft pastel emotional-state gradients shared with the Home screen palette */
-const GRAD_BLUSH = "linear-gradient(135deg, rgba(255,193,214,0.24) 0%, #fffaf4 100%)";
+const GRAD_BLUSH = "linear-gradient(135deg, rgba(255,168,202,0.24) 0%, #fffaf4 100%)";
 const GRAD_LAVENDER = "linear-gradient(135deg, #f3ecff 0%, #f9f2f1 100%)";
 const GRAD_CREAM = "linear-gradient(135deg, #eef6e4 0%, #fffaf4 100%)";
 
@@ -152,7 +152,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
       className="rounded-[16px] border px-4 pt-3 pb-2 backdrop-blur-md"
       style={{ background: "rgba(255,255,255,0.35)", borderColor: "rgba(255,255,255,0.5)" }}
     >
-      <p className="mb-1 text-[14px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#243A1E" }}>
+      <p className="mb-1 text-[14px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
         {title}
       </p>
       {children}
@@ -176,11 +176,11 @@ function OptionRow({
     <button onClick={onClick} className="flex w-full items-center gap-3 py-[7px]">
       <span
         className={`flex h-5 w-5 flex-none items-center justify-center ${shape === "square" ? "rounded-[4px]" : "rounded-full"}`}
-        style={{ background: selected ? GREEN : "#fff", border: selected ? "none" : "1px solid #8A8F86" }}
+        style={{ background: selected ? GREEN : "#fff", border: selected ? "none" : "1px solid #5b5b5b" }}
       >
         {selected && <Check size={12} strokeWidth={3} color="#fff" />}
       </span>
-      <span className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#243A1E" }}>
+      <span className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#1f1f1f" }}>
         {label}
       </span>
     </button>
@@ -298,10 +298,10 @@ export function CheckInFlow({
               <p className="mb-1.5 text-[13px] uppercase tracking-[1px]" style={{ color: "#7a5d76", fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
                 Today&rsquo;s reflection
               </p>
-              <h2 className="text-[26px] leading-[30px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#243A1E" }}>
+              <h2 className="text-[26px] leading-[30px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#1f1f1f" }}>
                 What Mantra noticed today
               </h2>
-              <p className="mt-2 text-[14px] leading-[18px]" style={{ color: "#8A8F86", fontFamily: "'Quicksand:Regular', sans-serif" }}>
+              <p className="mt-2 text-[14px] leading-[18px]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
                 A gentle read on what your mind and body are telling us.
               </p>
             </div>
@@ -314,7 +314,7 @@ export function CheckInFlow({
                   style={{
                     width: 120,
                     height: 120,
-                    background: "radial-gradient(closest-side, rgba(255,193,214,0.6), rgba(255,193,214,0) 70%)",
+                    background: "radial-gradient(closest-side, rgba(255,168,202,0.6), rgba(255,168,202,0) 70%)",
                     filter: "blur(7px)",
                   }}
                   animate={{ opacity: [0.5, 0.85, 0.5], scale: [1, 1.08, 1] }}
@@ -344,11 +344,11 @@ export function CheckInFlow({
             className="mt-6 flex gap-3 rounded-[22px] p-5"
             style={{ backgroundImage: GRAD_BLUSH, boxShadow: "0px 8px 24px -8px rgba(255,143,178,0.55)" }}
           >
-            <div className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-full" style={{ background: "rgba(255,193,214,0.35)" }}>
-              <Heart size={19} color="#d76d96" fill="rgba(255,193,214,0.5)" strokeWidth={1.6} />
+            <div className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-full" style={{ background: "rgba(255,168,202,0.35)" }}>
+              <Heart size={19} color="#d76d96" fill="rgba(255,168,202,0.5)" strokeWidth={1.6} />
             </div>
             <div className="flex-1">
-              <p className="text-[16px] leading-[21px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#243A1E" }}>
+              <p className="text-[16px] leading-[21px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#1f1f1f" }}>
                 {REFLECTION_TITLE[mood]}
               </p>
               <p className="mt-1.5 text-[14px] leading-[18px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#5e5350" }}>
@@ -363,7 +363,7 @@ export function CheckInFlow({
               <Activity size={19} color="#8a72b8" strokeWidth={1.8} />
             </div>
             <div className="flex-1">
-              <p className="text-[13px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#243A1E" }}>
+              <p className="text-[13px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#1f1f1f" }}>
                 {topEmotion} · 4 of last 7 days
               </p>
               <p className="mt-0.5 text-[14px] leading-[18px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b6275" }}>
@@ -376,7 +376,7 @@ export function CheckInFlow({
                   <motion.div
                     key={i}
                     className="flex-1 rounded-full"
-                    style={{ background: h > 0.75 ? "rgba(255,193,214,0.85)" : "rgba(167,139,202,0.35)" }}
+                    style={{ background: h > 0.75 ? "rgba(255,168,202,0.85)" : "rgba(167,139,202,0.35)" }}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: `${Math.max(14, h * 100)}%`, opacity: 1 }}
                     transition={{ duration: 0.5, delay: 0.6 + i * 0.06, ease: "easeOut" }}
@@ -399,13 +399,13 @@ export function CheckInFlow({
           {/* card C — gentle action (lightest weight) */}
           <motion.div {...card(2)} className="mt-4 flex gap-3 rounded-[18px] p-4" style={{ backgroundImage: GRAD_CREAM, opacity: 0.92 }}>
             <div className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-full" style={{ background: "rgba(118,133,56,0.16)" }}>
-              <Leaf size={18} color="#355A2A" strokeWidth={1.7} />
+              <Leaf size={18} color="#778538" strokeWidth={1.7} />
             </div>
             <div className="flex-1">
-              <p className="text-[13px] tracking-[0.5px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#8A8F86" }}>
+              <p className="text-[13px] tracking-[0.5px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7549" }}>
                 ONE THING FOR TODAY
               </p>
-              <p className="mt-1 text-[14px] leading-[19px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#355A2A" }}>
+              <p className="mt-1 text-[14px] leading-[19px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#3f5932" }}>
                 {oneThing.title}
               </p>
               <p className="mt-1 text-[14px] leading-[18px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#647154" }}>
@@ -427,7 +427,7 @@ export function CheckInFlow({
           <button
             onClick={() => finish("home")}
             className="h-[48px] w-full rounded-[40px] border-[1.5px] text-[16px] active:scale-[0.98]"
-            style={{ borderColor: "#355A2A", color: "#355A2A", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+            style={{ borderColor: "#778538", color: "#778538", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
           >
             Back to Home
           </button>
@@ -451,7 +451,7 @@ export function CheckInFlow({
       <svg className="absolute inset-0 size-full" style={{ zIndex: -1 }} fill="none" preserveAspectRatio="none" viewBox="0 0 402 874">
         <g clipPath="url(#checkin-bg-clip)">
           <rect fill="white" height="874" width="402" />
-          <rect fill="#FFFBF3" height="874" width="402" />
+          <rect fill="#E0EDC7" height="874" width="402" />
           <g filter="url(#checkin-bg-blur)">
             <ellipse cx="201" cy="441.5" fill="url(#checkin-bg-grad)" rx="201" ry="441.5" />
           </g>
@@ -502,10 +502,10 @@ export function CheckInFlow({
             {/* ============ STEP 1 — weather */}
             {step === 0 && (
               <>
-                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#243A1E" }}>
+                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
                   If today was weather, what would it be?
                 </h2>
-                <p className="mt-1 text-[14px]" style={{ color: "#8A8F86", fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                <p className="mt-1 text-[14px]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
                   Just go with your gut. No right answer.
                 </p>
 
@@ -517,22 +517,22 @@ export function CheckInFlow({
                         key={w.v}
                         onClick={() => setWeather(w.v)}
                         className="flex w-full items-center gap-3 rounded-[16px] border px-4 py-3 text-left transition-colors duration-200"
-                        style={{ background: on ? "rgba(255,193,214,0.18)" : "#f5f5f5", borderColor: on ? GREEN : "transparent" }}
+                        style={{ background: on ? "rgba(255,168,202,0.18)" : "#f5f5f5", borderColor: on ? GREEN : "transparent" }}
                       >
                         <span className="size-[40px] flex-none">
                           <WeatherIcon kind={w.v} />
                         </span>
                         <span className="flex-1">
-                          <span className="block text-[14px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#243A1E" }}>
+                          <span className="block text-[14px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
                             {w.v}
                           </span>
-                          <span className="block text-[14px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#8A8F86" }}>
+                          <span className="block text-[14px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#5b5b5b" }}>
                             {w.desc}
                           </span>
                         </span>
                         <span
                           className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full"
-                          style={{ border: on ? "none" : "1px solid #8A8F86", background: on ? GREEN : "transparent" }}
+                          style={{ border: on ? "none" : "1px solid #5b5b5b", background: on ? GREEN : "transparent" }}
                         >
                           {on && <Check size={12} strokeWidth={3} color="#fff" />}
                         </span>
@@ -546,10 +546,10 @@ export function CheckInFlow({
             {/* ============ STEP 2 — emotions spider chart */}
             {step === 1 && (
               <>
-                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#243A1E" }}>
+                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
                   Does this feeling have more than one layer?
                 </h2>
-                <p className="mt-1 text-[14px]" style={{ color: "#8A8F86", fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                <p className="mt-1 text-[14px]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
                   Pick as many as feel true.
                 </p>
                 <div className="mt-4">
@@ -570,10 +570,10 @@ export function CheckInFlow({
             {/* ============ STEP 3 — body map + concerns */}
             {step === 2 && (
               <>
-                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#243A1E" }}>
+                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
                   Where do you feel it in your body?
                 </h2>
-                <p className="mt-1 text-[14px] leading-[normal]" style={{ color: "#8A8F86", fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                <p className="mt-1 text-[14px] leading-[normal]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
                   Tap any area that feels tense, heavy, painful, or tight.{"\n"}Skip if nothing stands out.
                 </p>
 
@@ -593,7 +593,7 @@ export function CheckInFlow({
                         {on ? (
                           <motion.span
                             className="rounded-full border-2 border-white"
-                            style={{ width: 14, height: 14, background: "#FFC1D6" }}
+                            style={{ width: 14, height: 14, background: "#ffa8ca" }}
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
                             transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -602,7 +602,7 @@ export function CheckInFlow({
                           // pulsing hotspot hint — fades in/out so the user knows where to tap
                           <motion.span
                             className="rounded-full"
-                            style={{ width: 8, height: 8, background: "rgba(53,90,42,0.45)", boxShadow: "0 0 0 2px rgba(53,90,42,0.14)" }}
+                            style={{ width: 8, height: 8, background: "rgba(63,89,50,0.45)", boxShadow: "0 0 0 2px rgba(63,89,50,0.14)" }}
                             animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0.75, 0.3] }}
                             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: i * 0.22 }}
                           />
@@ -630,7 +630,7 @@ export function CheckInFlow({
             {/* ============ STEP 4 — supporting your body */}
             {step === 3 && (
               <>
-                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#243A1E" }}>
+                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
                   How have you been supporting your body today?
                 </h2>
 
@@ -651,7 +651,7 @@ export function CheckInFlow({
                             onClick={() => setWater(i + 1)}
                             whileTap={{ scale: 1.2 }}
                             className="flex h-[40px] w-[40px] items-center justify-center rounded-full border"
-                            style={{ borderColor: "#8A8F86" }}
+                            style={{ borderColor: "#5b5b5b" }}
                             aria-label={`${i + 1} glasses`}
                           >
                             <Droplet size={22} color={fillIt ? PINK : "#6f8257"} fill={fillIt ? PINK : "transparent"} />
@@ -679,10 +679,10 @@ export function CheckInFlow({
             {/* ============ STEP 5 — journal */}
             {step === 4 && (
               <>
-                <h2 className="text-[18px] italic leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#243A1E" }}>
+                <h2 className="text-[18px] italic leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
                   Anything you want to add?
                 </h2>
-                <p className="mt-1 text-[14px]" style={{ color: "#8A8F86", fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                <p className="mt-1 text-[14px]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
                   Optional. Just for you.
                 </p>
                 <textarea
@@ -690,7 +690,7 @@ export function CheckInFlow({
                   onChange={(e) => setJournal(e.target.value)}
                   placeholder="Anything your body or mind wants to say"
                   className="mt-4 min-h-[160px] w-full rounded-[16px] border p-4 text-[14px] outline-none"
-                  style={{ background: "#fff", borderColor: "#FFC1D6", color: "#333", fontFamily: "'Quicksand:Regular', sans-serif" }}
+                  style={{ background: "#fff", borderColor: "#ffd6e4", color: "#333", fontFamily: "'Quicksand:Regular', sans-serif" }}
                 />
               </>
             )}
@@ -703,7 +703,7 @@ export function CheckInFlow({
         <button
           onClick={back}
           className="h-[48px] flex-1 rounded-[40px] border-[1.5px] text-[16px]"
-          style={{ borderColor: "#355A2A", color: "#355A2A", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+          style={{ borderColor: "#778538", color: "#778538", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
         >
           Back
         </button>

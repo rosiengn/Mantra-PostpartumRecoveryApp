@@ -47,7 +47,7 @@ export function PhoneFrame({ children }: { children: React.ReactNode }) {
         }}
       >
         <div
-          className="relative origin-top-left overflow-hidden rounded-[44px] bg-[#e0edc7] shadow-[0_24px_70px_rgba(53,90,42,0.35)] ring-1 ring-black/5"
+          className="relative origin-top-left overflow-hidden rounded-[44px] bg-[#e0edc7] shadow-[0_24px_70px_rgba(63,89,50,0.35)] ring-1 ring-black/5"
           style={{
             width: STAGE_W,
             height: STAGE_H,

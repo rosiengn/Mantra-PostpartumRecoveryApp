@@ -14,7 +14,6 @@ import {
   RoleSelectScreen,
   NameDateScreen,
   BirthTypeScreen,
-  BodyFeelingsScreen,
   MindFeelingsScreen,
   ContextScreen2,
   CornerScreen2,
@@ -32,13 +31,12 @@ const FLOW: Array<(p: ScreenProps) => JSX.Element> = [
   RoleSelectScreen,   // 1 — no progress bar (intro role choice)
   NameDateScreen,     // 2 — bar: 1/6
   BirthTypeScreen,    // 3 — bar: 2/6
-  BodyFeelingsScreen, // 4 — bar: 3/6
-  MindFeelingsScreen, // 5 — bar: 4/6
-  ContextScreen2,     // 6 — bar: 5/6
-  CornerScreen2,       // 7 — bar: 6/6
-  LilyCharmScreen,     // 8 — no progress bar (companion pairing)
-  LilyCharmInfoScreen, // 9 — no progress bar (how it works)
-  ReadyScreen2,        // 10 — no progress bar
+  MindFeelingsScreen, // 4 — bar: 3/6
+  ContextScreen2,     // 5 — bar: 4/6
+  CornerScreen2,      // 6 — bar: 5/6
+  LilyCharmScreen,    // 7 — no progress bar (companion pairing)
+  LilyCharmInfoScreen,// 8 — no progress bar (how it works)
+  ReadyScreen2,       // 9 — no progress bar
 ];
 
 const TOTAL_STEPS = 6; // segments in the progress bar

@@ -710,15 +710,90 @@ export function CheckInFlow({
                   </Card>
 
                   <Card title="Were you able to stay hydrated today?">
-                    {["Yes", "Mostly", "It was difficult"].map((opt) => (
-                      <OptionRow key={opt} label={opt} selected={water === (opt === "Yes" ? 5 : opt === "Mostly" ? 3 : 1)} onClick={() => setWater(opt === "Yes" ? 5 : opt === "Mostly" ? 3 : 1)} />
-                    ))}
+                    {[
+                      { icon: "water"    as const, label: "Yes, I drank enough",   val: 5 },
+                      { icon: "neutral"  as const, label: "Mostly",                val: 3 },
+                      { icon: "recovery" as const, label: "It was difficult",       val: 1 },
+                    ].map(({ icon, label, val }) => {
+                      const on = water === val;
+                      return (
+                        <button
+                          key={label}
+                          onClick={() => setWater(val)}
+                          className="flex w-full items-center gap-3 rounded-[12px] border py-2.5 text-left transition-all duration-150 active:scale-[0.98] backdrop-blur-[8px] px-[12px] py-[10px] mx-[0px] my-[10px]"
+                          style={{
+                            background: on ? "rgba(255,255,255,0.62)" : "rgba(255,255,255,0.32)",
+                            borderColor: on ? "rgba(142,196,122,0.70)" : "rgba(255,255,255,0.55)",
+                            boxShadow: on
+                              ? "0 2px 12px rgba(142,196,122,0.18), inset 0 1px 0 rgba(255,255,255,0.80)"
+                              : "inset 0 1px 0 rgba(255,255,255,0.60)",
+                          }}
+                        >
+                          <span className="flex h-[32px] w-[32px] flex-none items-center justify-center">
+                            <CrayonIcon name={icon} size={26} color={on ? "#3f5932" : undefined} />
+                          </span>
+                          <span
+                            className="flex-1 text-[14px]"
+                            style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: on ? "#3f5932" : "#1f1f1f" }}
+                          >
+                            {label}
+                          </span>
+                          <span
+                            className="flex h-[20px] w-[20px] flex-none items-center justify-center rounded-full transition-all duration-150"
+                            style={{
+                              background: on ? GREEN : "transparent",
+                              border: `1.5px solid ${on ? GREEN : "rgba(180,180,180,0.7)"}`,
+                            }}
+                          >
+                            {on && <Check size={11} strokeWidth={3} color="#fff" />}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </Card>
 
                   <Card title="How was your appetite today?">
-                    {["Normal", "Ate less than usual", "Hard to eat", "Ate more than usual"].map((opt) => (
-                      <OptionRow key={opt} label={opt} selected={meals === opt} onClick={() => setMeals(opt)} />
-                    ))}
+                    {[
+                      { icon: "nutrition" as const, label: "Normal" },
+                      { icon: "leaf"      as const, label: "Ate less than usual" },
+                      { icon: "moon"      as const, label: "Hard to eat" },
+                      { icon: "heart"     as const, label: "Ate more than usual" },
+                    ].map(({ icon, label }) => {
+                      const on = meals === label;
+                      return (
+                        <button
+                          key={label}
+                          onClick={() => setMeals(label)}
+                          className="flex w-full items-center gap-3 rounded-[12px] border py-2.5 text-left transition-all duration-150 active:scale-[0.98] backdrop-blur-[8px] px-[12px] py-[10px] mx-[0px] my-[10px]"
+                          style={{
+                            background: on ? "rgba(255,255,255,0.62)" : "rgba(255,255,255,0.32)",
+                            borderColor: on ? "rgba(142,196,122,0.70)" : "rgba(255,255,255,0.55)",
+                            boxShadow: on
+                              ? "0 2px 12px rgba(142,196,122,0.18), inset 0 1px 0 rgba(255,255,255,0.80)"
+                              : "inset 0 1px 0 rgba(255,255,255,0.60)",
+                          }}
+                        >
+                          <span className="flex h-[32px] w-[32px] flex-none items-center justify-center">
+                            <CrayonIcon name={icon} size={26} color={on ? "#3f5932" : undefined} />
+                          </span>
+                          <span
+                            className="flex-1 text-[14px]"
+                            style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: on ? "#3f5932" : "#1f1f1f" }}
+                          >
+                            {label}
+                          </span>
+                          <span
+                            className="flex h-[20px] w-[20px] flex-none items-center justify-center rounded-full transition-all duration-150"
+                            style={{
+                              background: on ? GREEN : "transparent",
+                              border: `1.5px solid ${on ? GREEN : "rgba(180,180,180,0.7)"}`,
+                            }}
+                          >
+                            {on && <Check size={11} strokeWidth={3} color="#fff" />}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </Card>
 
                 </div>

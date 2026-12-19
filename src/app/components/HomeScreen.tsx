@@ -478,17 +478,15 @@ export function HomeScreen({
           {/* ============================== SECTION 6 — what might help today */}
           <SectionTitle>{rc.helpTitle}</SectionTitle>
           <div className="flex gap-2">
-            {homeSuggestions.slice(0, 4).map((h, i) => (
-              {(() => {
-                // Map suggestion emojis to crayon icons so every card
-                // matches the hand-drawn aesthetic used across the app.
-                const EMOJI_ICON: Record<string, CrayonIconName> = {
-                  "🌬️": "breath",   "💧": "droplet",  "🛏️": "rest",
-                  "📓": "thought",  "🫶": "handshake", "🍵": "teacup",
-                  "💬": "message",  "🛒": "checklist", "📞": "phone",
-                  "💌": "message",  "🍱": "plate",     "👁️": "neutral",
-                  "☕": "teacup",   "❤️": "heart",     "🌸": "flower",
-                };
+            {(() => {
+              const EMOJI_ICON: Record<string, CrayonIconName> = {
+                "🌬️": "breath",   "💧": "droplet",  "🛏️": "rest",
+                "📓": "thought",  "🫶": "handshake", "🍵": "teacup",
+                "💬": "message",  "🛒": "checklist", "📞": "phone",
+                "💌": "message",  "🍱": "plate",     "👁️": "neutral",
+                "☕": "teacup",   "❤️": "heart",     "🌸": "flower",
+              };
+              return homeSuggestions.slice(0, 4).map((h, i) => {
                 const iconName = EMOJI_ICON[h.icon];
                 return (
                   <motion.button
@@ -519,8 +517,8 @@ export function HomeScreen({
                     )}
                   </motion.button>
                 );
-              })()}
-            ))}
+              });
+            })()}
           </div>
 
           {/* community card (kept) */}

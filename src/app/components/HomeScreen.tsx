@@ -1,5 +1,5 @@
 import image_IMG_3789 from '@/imports/IMG_3789.jpg'
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Wind, Calendar, Plus, Droplet, ChevronRight, Pill } from "lucide-react";
 
@@ -215,15 +215,17 @@ export function HomeScreen({
       : { week: weekId(new Date()), days: [] },
   );
 
-  // when a check-in completes, gently add today's flower (once per day)
+  // each completed check-in adds one flower (the mount check-in is already seeded)
+  const lastCheckIn = useRef(checkIn);
   useEffect(() => {
-    if (!checkIn) return;
+    if (!checkIn || checkIn === lastCheckIn.current) return;
+    lastCheckIn.current = checkIn;
     const wk = weekId(new Date());
-    const today = isoDay(new Date());
+    const stamp = `${isoDay(new Date())}#${Date.now()}`;
     setBouquet((prev) => {
-      if (prev.week !== wk) return { week: wk, days: [today] }; // new week → new bouquet
-      if (prev.days.includes(today)) return prev; // same day → no duplicate flower
-      return { week: wk, days: [...prev.days, today].slice(-WEEK_MAX) };
+      if (prev.week !== wk) return { week: wk, days: [stamp] }; // new week → new bouquet
+      if (prev.days.length >= WEEK_MAX) return prev; // cap at seven flowers
+      return { week: wk, days: [...prev.days, stamp] };
     });
   }, [checkIn]);
 

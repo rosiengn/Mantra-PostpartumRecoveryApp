@@ -711,7 +711,7 @@ export function CheckInFlow({
 
                   <Card title="Were you able to stay hydrated today?">
                     {[
-                      { icon: "water"    as const, label: "Yes, I drank enough",   val: 5 },
+                      { icon: "droplet"  as const, label: "Yes, I drank enough",   val: 5 },
                       { icon: "neutral"  as const, label: "Mostly",                val: 3 },
                       { icon: "recovery" as const, label: "It was difficult",       val: 1 },
                     ].map(({ icon, label, val }) => {
@@ -754,10 +754,10 @@ export function CheckInFlow({
 
                   <Card title="How was your appetite today?">
                     {[
-                      { icon: "nutrition" as const, label: "Normal" },
-                      { icon: "leaf"      as const, label: "Ate less than usual" },
-                      { icon: "moon"      as const, label: "Hard to eat" },
-                      { icon: "heart"     as const, label: "Ate more than usual" },
+                      { icon: "plate"  as const, label: "Normal" },
+                      { icon: "leaf"   as const, label: "Ate less than usual" },
+                      { icon: "moon"   as const, label: "Hard to eat" },
+                      { icon: "heart"  as const, label: "Ate more than usual" },
                     ].map(({ icon, label }) => {
                       const on = meals === label;
                       return (

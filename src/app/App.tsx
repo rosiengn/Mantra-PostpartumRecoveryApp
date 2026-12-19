@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { PhoneFrame } from "./components/PhoneFrame";
 import { HomeScreen } from "./components/HomeScreen";
 import { PairingFlow } from "./components/PairingFlow";
+import { LilyCharmScreen } from "./components/LilyCharmScreen";
 import type { CheckInData } from "./lib/emotionalState";
 import {
   type ScreenProps,
@@ -35,6 +36,7 @@ const FLOW: Array<(p: ScreenProps) => JSX.Element> = [
   ContextScreen2,     // 6 — bar: 5/6
   CornerScreen2,      // 7 — bar: 6/6
   ReadyScreen2,       // 8 — no progress bar
+  LilyCharmScreen,    // 9 — no progress bar (companion pairing)
 ];
 
 const TOTAL_STEPS = 6; // segments in the progress bar

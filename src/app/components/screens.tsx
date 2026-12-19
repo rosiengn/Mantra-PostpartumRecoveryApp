@@ -27,6 +27,10 @@ export interface UserData {
   role: Role;
   /** for non-mother roles: the mother they've paired with */
   connectedTo?: { name: string; handle: string };
+  /** upcoming appointment date yyyy-mm-dd — separate from birthDate */
+  appointmentDate?: string;
+  /** support circle members */
+  circleMembers?: CircleMember[];
 }
 
 export interface ScreenProps {
@@ -807,7 +811,7 @@ export function ContextScreen2({ data, setData, next, prev }: ScreenProps) {
 
 type Relationship = "Partner" | "Parent" | "Friend" | "Sibling" | "Other";
 
-interface CircleMember {
+export interface CircleMember {
   id: string;
   name: string;
   relationship: Relationship;
@@ -1497,4 +1501,24 @@ export function ReadyScreen2({ next }: ScreenProps) {
       />
     </motion.div>
   );
+}
+
+// ─── appointment helper ───────────────────────────────────────────────────────
+export function computeAppointment(appointmentDate?: string) {
+  if (!appointmentDate) return null;
+  const d = new Date(appointmentDate + "T00:00:00");
+  if (isNaN(d.getTime())) return null;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const daysAway = Math.floor((d.getTime() - today.getTime()) / 86_400_000);
+  if (daysAway < 0) return null;
+  return {
+    doctor: "Dr. Patel",
+    clinic: "St. Mary's Women's Clinic",
+    time: "10:30 am",
+    month: d.toLocaleDateString("en-US", { month: "short" }).toUpperCase(),
+    day: String(d.getDate()),
+    daysAway,
+    formatted: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+  };
 }

@@ -494,7 +494,7 @@ function TrendsTab({
             <div className="flex items-center gap-1.5">
               {icon}
               <p className="leading-tight text-[10px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a2a2a", fontWeight: 700 }}>
-                {label.replace(/^your\s+/i, "")}
+                {label.replace(/^your\s+/i, "").replace(/\b\w/g, c => c.toUpperCase())}
               </p>
             </div>
             <div className="flex items-center gap-0.5 pl-[22px] mt-[4px]">

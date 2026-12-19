@@ -272,7 +272,7 @@ export function HomeScreen({
             <img
               src={avatarImg}
               alt="Your profile"
-              className="h-[52px] w-[52px] flex-shrink-0 rounded-full border-[1.5px] border-[#ffa8ca] mx-[10px] my-[30px]"
+              className="h-[52px] w-[52px] flex-shrink-0 rounded-full border-[1.5px] border-[#ffa8ca] mx-[3px] mt-[0px] mb-[31px]"
             />
           </div>
 

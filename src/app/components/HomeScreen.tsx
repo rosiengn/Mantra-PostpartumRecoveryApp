@@ -31,11 +31,11 @@ const CARD_GRAD = "linear-gradient(106deg, #fff8e2 0%, #fdeced 100%)";
 
 /* warm sentence by postpartum week range (Section 1) */
 function weekSentence(w: number) {
-  if (w <= 2) return "The hardest days are still ahead — you are already doing it.";
-  if (w <= 6) return "This is one of the hardest stretches. You are not alone in feeling this way.";
-  if (w <= 12) return "You are past the first wave. Keep going.";
-  if (w <= 26) return "Half a year of showing up for yourself and your baby. That matters.";
-  return "Every day you check in is a day you chose yourself.";
+  if (w <= 2) return "You're in an early and tender stage of recovery. Take today one step at a time.";
+  if (w <= 6) return "The early weeks can feel all-consuming. It's okay to go at your own pace.";
+  if (w <= 12) return "You're finding your way through this, day by day. That's enough.";
+  if (w <= 26) return "You've been showing up for yourself and your baby, week by week. That matters.";
+  return "Every time you check in, you're choosing to pay attention to yourself.";
 }
 
 /* today's lily — reflects the day's check-in condition, paired with a message */
@@ -53,7 +53,7 @@ const NUDGES = [
   "You showed up yesterday. That counts.",
   "One check-in at a time. You're doing it.",
   "Halfway through the week. You are enough.",
-  "You don't have to feel okay to keep going.",
+  "You don't have to feel okay right now. That's allowed.",
   "You made it to Friday. That's real.",
   "Rest is not giving up. Rest is part of healing.",
 ];
@@ -178,6 +178,12 @@ export function HomeScreen({
 
   // greeting warm line: state-driven once a check-in exists, else week-range copy
   const warmLine = checkIn ? gs.reflection : weekSentence(weeks);
+  // role-aware warm line for the sub-heading (non-mother roles use the mother's first name)
+  const motherName = (data.name || "Maya").split(" ")[0];
+  const roleWarmLine =
+    role === "partner"
+      ? `${motherName} is in an early and tender stage of recovery.`
+      : rc.warm;
 
   const checkInsCount = gs.insightState.consistencyDays;
   const trendIcon: CrayonIconName =
@@ -255,7 +261,7 @@ export function HomeScreen({
               </h1>
               <AnimatePresence mode="wait">
                 <motion.p
-                  key={isMother ? warmLine : rc.warm}
+                  key={isMother ? warmLine : roleWarmLine}
                   className="mt-2 text-[14px] leading-[20px] text-[#4f4f4f]"
                   style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
                   initial={{ opacity: 0, y: 4 }}
@@ -263,7 +269,7 @@ export function HomeScreen({
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.4, ease: "easeInOut" }}
                 >
-                  {isMother ? warmLine : rc.warm}
+                  {isMother ? warmLine : roleWarmLine}
                 </motion.p>
               </AnimatePresence>
             </div>

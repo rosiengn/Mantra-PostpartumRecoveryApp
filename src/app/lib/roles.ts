@@ -122,8 +122,8 @@ export const HOME_COPY: Record<Role, RoleHomeCopy> = {
   },
   friend: {
     eyebrow: (s, w) => `${s} is ${w} weeks postpartum`,
-    heading: "She might need a message from you today",
-    warm: "A short hello can brighten a hard day.",
+    heading: "She'd love to hear from you",
+    warm: "A short message can mean more than you think.",
     cta: "Reach out to her",
     recoveryTitle: "How she's been lately",
     helpTitle: "Ways to reach out",

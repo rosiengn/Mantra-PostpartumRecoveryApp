@@ -301,26 +301,27 @@ export function HomeScreen({
               >
                 {rc.heading}
               </h1>
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={isMother ? warmLine : roleWarmLine}
-                  className="mt-2 text-[14px] leading-[20px] text-[#4f4f4f]"
-                  style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                >
-                  {isMother ? warmLine : roleWarmLine}
-                </motion.p>
-              </AnimatePresence>
             </div>
             <img
               src={avatarImg}
               alt="Your profile"
-              className="h-[52px] w-[52px] flex-shrink-0 rounded-full border-[1.5px] border-[#ffa8ca] mx-[3px] mt-[0px] mb-[31px]"
+              className="h-[52px] w-[52px] flex-shrink-0 rounded-full border-[1.5px] border-[#ffa8ca] mx-[3px] mt-[0px]"
             />
           </div>
+          {/* warm line — full width, below the greeting row */}
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={isMother ? warmLine : roleWarmLine}
+              className="mt-2 w-full text-[14px] leading-[20px] text-[#4f4f4f]"
+              style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+            >
+              {isMother ? warmLine : roleWarmLine}
+            </motion.p>
+          </AnimatePresence>
 
           {/* ============================== SECTION 2 — check-in bouquet */}
           <div

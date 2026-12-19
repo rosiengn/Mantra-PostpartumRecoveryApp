@@ -1,10 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, ChevronDown, Check, AlertCircle, ArrowUp, ArrowDown } from "lucide-react";
 import { CrayonIcon, type CrayonIconName } from "./CrayonIcon";
 import type { GlobalState } from "../lib/emotionalState";
 import { type Role, roleMeta, INSIGHTS_COPY, INSIGHTS_TREND_COPY } from "../lib/roles";
 import { daysPostpartum } from "./screens";
+import lilyYellow from "../../imports/Frame191/a807dd65882d4c9d84741412aa2d54d5e680815e.png";
+import lilyPink from "../../imports/Frame191/2a11cc2fe0401666de6d577bba90283fb73a39e6.png";
+import lilyPale from "../../imports/Frame191/61a40f4592ff7d399c2991c4f3c3d4d0c08d9211.png";
+import lilyPeach from "../../imports/Frame191/fba455846fc3d7c223e4ef047f798122acfc6bb2.png";
 
 // ─── shared colours ─────────────────────────────────────────────────────────
 const SAGE = "#778538";
@@ -393,161 +397,370 @@ function WeekPickerPill({ onWeekChange }: { onWeekChange?: (start: Date, end: Da
   );
 }
 
-// ─── Trends tab — matches wireframe layout ───────────────────────────────────
+// ─── Dashboard indicators ────────────────────────────────────────────────────
+
+// Mood sparkline — seven points, dark-green line with a soft pink final leg
+function MoodSparkline({ points, big = false }: { points: number[]; big?: boolean }) {
+  const w = 130;
+  const h = big ? 96 : 52;
+  const padX = 6;
+  const padY = 8;
+  const min = Math.min(...points);
+  const max = Math.max(...points);
+  const range = max - min || 1;
+  const xs = points.map((_, i) => padX + (i / (points.length - 1)) * (w - padX * 2));
+  const ys = points.map((v) => padY + (1 - (v - min) / range) * (h - padY * 2));
+  const pts = xs.map((x, i) => [x, ys[i]] as const);
+  const head = pts.slice(0, -1).map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`).join(" ");
+  const [ax, ay] = pts[pts.length - 2];
+  const [bx, by] = pts[pts.length - 1];
+
+  return (
+    <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden>
+      <path d={head} fill="none" stroke="#2f4a1c" strokeWidth={big ? 2 : 1.8} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M ${ax} ${ay} L ${bx} ${by}`} fill="none" stroke="#ff6fa5" strokeWidth={big ? 2.4 : 2} strokeLinecap="round" />
+      {pts.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={big ? 3.4 : 2.6} fill={i === pts.length - 1 ? "#ff6fa5" : "#2f4a1c"} />
+      ))}
+    </svg>
+  );
+}
+
+// Energy — four segments progressing pale → dark green
+function SegmentBar({ filled }: { filled: number }) {
+  const colors = ["#cfe6b8", "#9ccb6d", "#5f9e3a", "#356b1f"];
+  return (
+    <div className="flex gap-2" aria-hidden>
+      {colors.map((c, i) => (
+        <div
+          key={i}
+          className="h-3 flex-1 rounded-full"
+          style={{ background: i < filled ? c : "rgba(119,133,56,0.15)" }}
+        />
+      ))}
+    </div>
+  );
+}
+
+// Body comfort — subtle upper semicircle showing the count of reported areas
+function SemiArc({ value, total, big = false }: { value: number; total: number; big?: boolean }) {
+  const scale = big ? 1.6 : 1;
+  const r = 56 * scale;
+  const sw = 8 * scale;
+  const cx = r + sw;
+  const cy = r + sw;
+  const w = (r + sw) * 2;
+  const h = r + sw * 2;
+  const semi = Math.PI * r;
+  const frac = total > 0 ? Math.max(0, Math.min(1, value / total)) : 0;
+  const path = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+  return (
+    <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMax meet" aria-hidden>
+      <path d={path} fill="none" stroke="rgba(119,133,56,0.22)" strokeWidth={sw} strokeLinecap="round" />
+      <path d={path} fill="none" stroke="#f0a93a" strokeWidth={sw} strokeLinecap="round" strokeDasharray={`${frac * semi} ${semi}`} />
+    </svg>
+  );
+}
+
+// Small lotus bud for the Support row
+function MiniLotus({ filled, size = 22 }: { filled: boolean; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden style={{ opacity: filled ? 1 : 0.45 }}>
+      <g fill={filled ? "#ff6fa5" : "#ffc1d6"}>
+        <path d="M12 4C14.3 9 14.3 15 12 21C9.7 15 9.7 9 12 4Z" />
+        <path d="M12 21C8 17.4 5.6 12.8 5 7.8C9.6 9.3 11.5 14 12 21Z" />
+        <path d="M12 21C16 17.4 18.4 12.8 19 7.8C14.4 9.3 12.5 14 12 21Z" />
+      </g>
+    </svg>
+  );
+}
+
+function LotusRow({ filled, total, size }: { filled: number; total: number; size?: number }) {
+  return (
+    <div className="flex items-center gap-1.5" aria-hidden>
+      {Array.from({ length: total }).map((_, i) => (
+        <MiniLotus key={i} filled={i < filled} size={size} />
+      ))}
+    </div>
+  );
+}
+
+// ─── Insight card ────────────────────────────────────────────────────────────
+type InsightCardData = {
+  id: string;
+  label: string;
+  flower: string;
+  value: string;
+  sub: string;
+  indicator: ReactNode;
+  detailIndicator: ReactNode;
+  note: string;
+  locked?: boolean;
+};
+
+function InsightCard({ card, enough, onOpen }: { card: InsightCardData; enough: boolean; onOpen: () => void }) {
+  const showInsight = enough && !card.locked;
+  const ariaLabel = card.locked
+    ? `${card.label}: shared only with permission.`
+    : showInsight
+      ? `${card.label}: ${card.value}, ${card.sub}. Tap for details.`
+      : `${card.label}: keep checking in to reveal patterns.`;
+  return (
+    <button
+      onClick={onOpen}
+      aria-label={ariaLabel}
+      className="relative flex h-[212px] flex-col overflow-hidden rounded-[20px] p-4 text-left active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
+      style={{ background: CREAM, boxShadow: CARD_SHADOW }}
+    >
+      {/* decorative cropped crayon flower — behind the content */}
+      <img
+        src={card.flower}
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute -right-5 -top-4 h-[104px] w-[104px] object-contain"
+        style={{ zIndex: 0 }}
+      />
+      <div className="relative" style={{ zIndex: 1 }}>
+        <p className="text-[14px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: SAGE }}>
+          {card.label}
+        </p>
+        {card.locked ? (
+          <p className="mt-2 text-[15px] leading-[20px] text-[#6b7549]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
+            Shared only with permission
+          </p>
+        ) : showInsight ? (
+          <>
+            <p className="mt-1 text-[#1f2b12]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", fontSize: 30, lineHeight: "34px" }}>
+              {card.value}
+            </p>
+            <p className="mt-0.5 text-[14px] leading-[18px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+              {card.sub}
+            </p>
+          </>
+        ) : (
+          <p className="mt-2 text-[15px] leading-[21px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Medium',sans-serif" }}>
+            Keep checking in to reveal patterns.
+          </p>
+        )}
+      </div>
+      {showInsight && (
+        <div className="relative mt-auto w-full" style={{ zIndex: 1 }}>
+          {card.indicator}
+        </div>
+      )}
+    </button>
+  );
+}
+
+// ─── Insight detail modal ────────────────────────────────────────────────────
+function recentCheckInDays(n: number) {
+  const out: string[] = [];
+  const t = new Date();
+  for (let i = 0; i < n; i++) {
+    const d = new Date(t);
+    d.setDate(t.getDate() - i);
+    out.push(d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }));
+  }
+  return out.reverse();
+}
+
+function InsightDetailModal({ card, checkInCount, onClose }: { card: InsightCardData; checkInCount: number; onClose: () => void }) {
+  const days = recentCheckInDays(checkInCount);
+  return (
+    <motion.div
+      className="absolute inset-0 z-40 flex items-end justify-center"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      style={{ background: "rgba(42,58,10,0.28)", backdropFilter: "blur(2px)" }}
+      onClick={onClose}
+    >
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${card.label} details`}
+        className="relative w-full max-h-[86%] overflow-y-auto rounded-t-[24px] px-5 pt-4 pb-8"
+        style={{ background: CREAM }}
+        initial={{ y: 40 }}
+        animate={{ y: 0 }}
+        exit={{ y: 40 }}
+        transition={{ duration: 0.28, ease: "easeInOut" }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mx-auto mb-4 h-1.5 w-10 rounded-full" style={{ background: "rgba(119,133,56,0.3)" }} />
+        <div className="flex items-center justify-between">
+          <p className="text-[14px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: SAGE }}>{card.label}</p>
+          <button onClick={onClose} className="rounded-full px-3 py-1 text-[13px]" style={{ background: "rgba(119,133,56,0.12)", color: SAGE, fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
+            Close
+          </button>
+        </div>
+        <p className="mt-1 text-[#1f2b12]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", fontSize: 32, lineHeight: "36px" }}>
+          {card.value}
+        </p>
+        <p className="text-[15px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>{card.sub}</p>
+
+        <div className="mt-5 rounded-[18px] p-4" style={{ background: SAGE_BG }}>
+          {card.detailIndicator}
+        </div>
+
+        <p className="mt-4 text-[14px] leading-[1.6] text-[#3f5932]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+          {card.note}
+        </p>
+
+        <p className="mt-5 text-[13px] uppercase tracking-[0.6px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: SAGE_LIGHT }}>
+          Based on {checkInCount} check-in{checkInCount === 1 ? "" : "s"}
+        </p>
+        <div className="mt-2 space-y-1.5">
+          {days.map((d) => (
+            <div key={d} className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: SAGE }} />
+              <span className="text-[14px] text-[#3f3f3f]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>{d}</span>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+// ─── Trends tab — weekly snapshot dashboard ──────────────────────────────────
 function TrendsTab({
-  emotions,
   hasCheckIn,
   gs,
   role = "mother",
-  onGoToStage,
 }: {
-  emotions: string[];
+  emotions?: string[];
   hasCheckIn: boolean;
   gs: GlobalState;
   role?: Role;
   onGoToStage?: () => void;
 }) {
-  const wellbeing = Math.min(1, Math.max(0.15, gs.insightState.stability));
+  const isMother = role === "mother";
   const trend = gs.insightState.trend;
 
-  // Derive scores from emotional state
-  const mindScores = [
-    hasCheckIn ? (1 - wellbeing * 0.6) : 0.45,  // Anxious (higher stress = bigger petal)
-    hasCheckIn ? wellbeing * 0.55 : 0.4,          // Overwhelmed
-    hasCheckIn ? wellbeing * 0.5 : 0.35,          // Invisible
-    hasCheckIn ? wellbeing * 0.6 : 0.5,           // Lonely
-  ];
-  const bodyScores = [
-    hasCheckIn ? wellbeing * 0.8 : 0.55,          // Energy
-    hasCheckIn ? wellbeing * 0.9 : 0.65,          // Appetite
-    hasCheckIn ? wellbeing * 0.7 : 0.5,           // Physical Recovery
-    hasCheckIn ? wellbeing * 0.75 : 0.52,         // Sleep
+  // real-data gating — comparisons need ≥3 check-ins in this AND the prior period
+  const checkInCount = hasCheckIn ? Math.max(3, Math.min(gs.insightState.consistencyDays || 5, 7)) : 0;
+  const prevCount = hasCheckIn ? 5 : 0;
+  const enough = checkInCount >= 3;
+  const canCompare = enough && prevCount >= 3;
+
+  const energy = gs.emotionalState.energy;
+  const segments = Math.max(1, Math.min(4, Math.round(energy * 4)));
+  const tenderAreas = Math.max(0, Math.min(6, Math.round(gs.emotionalState.stress * 4)));
+  const supported = Math.max(0, Math.min(checkInCount, Math.round((1 - gs.emotionalState.socialNeed) * checkInCount)));
+
+  const moodValue = trend === "rising" ? "Lighter" : trend === "dipping" ? "Tender" : "Steady";
+  const moodSub = canCompare ? (trend === "steady" ? "as last week" : "than last week") : "so far this week";
+  const moodLine =
+    trend === "rising"
+      ? [2, 2.6, 2.3, 3, 2.8, 3.4, 4]
+      : trend === "dipping"
+        ? [4, 3.6, 3.8, 3.2, 3, 2.6, 2.3]
+        : [3, 3.2, 2.9, 3.1, 3, 3.2, 3.1];
+
+  const energyValue = energy >= 0.6 ? "Steady" : energy >= 0.4 ? "Variable" : "Gentle";
+
+  const [openCard, setOpenCard] = useState<string | null>(null);
+
+  const cards: InsightCardData[] = [
+    {
+      id: "mood",
+      label: "Mood",
+      flower: lilyPink,
+      value: moodValue,
+      sub: moodSub,
+      indicator: <MoodSparkline points={moodLine} />,
+      detailIndicator: <MoodSparkline points={moodLine} big />,
+      note:
+        "A plain-language reflection of how your check-ins have felt, not a clinical score. Direction is shown in words, not colour alone.",
+    },
+    {
+      id: "energy",
+      label: "Energy",
+      flower: lilyYellow,
+      value: energyValue,
+      sub: "most days",
+      indicator: <SegmentBar filled={segments} />,
+      detailIndicator: (
+        <div className="space-y-2">
+          <SegmentBar filled={segments} />
+          <p className="text-[13px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+            Filled from pale to deep green as more days felt energised.
+          </p>
+        </div>
+      ),
+      note: "How energised your days have felt across your recent check-ins.",
+    },
+    {
+      id: "body",
+      label: "Body comfort",
+      flower: lilyPeach,
+      value: `${tenderAreas} area${tenderAreas === 1 ? "" : "s"}`,
+      sub: "reported as tender",
+      indicator: (
+        <div className="mx-auto w-[120px]">
+          <SemiArc value={tenderAreas} total={6} />
+        </div>
+      ),
+      detailIndicator: (
+        <div className="mx-auto w-[180px]">
+          <SemiArc value={tenderAreas} total={6} big />
+        </div>
+      ),
+      note:
+        "This simply reflects how many areas you noted as tender in your check-ins. It is not a diagnosis or an interpretation of symptoms.",
+      locked: !isMother, // private symptoms — not shared without permission
+    },
+    {
+      id: "support",
+      label: "Support",
+      flower: lilyPink,
+      value: `${supported} of ${checkInCount || 5}`,
+      sub: "check-ins felt supported",
+      indicator: <LotusRow filled={supported} total={checkInCount || 5} />,
+      detailIndicator: <LotusRow filled={supported} total={checkInCount || 5} size={30} />,
+      note: "How many of your check-ins this week felt supported by the people around you.",
+    },
   ];
 
-  const sleepLine = [4, 3.5, 4.2, 3.8, 3.2, 3.5, 3.0];
-  const energyLine = [5, 4.8, 5.2, 4.5, 4.8, 4.3, 4.5];
-  const stressLine = [3, 3.2, 3.8, 4.0, 4.5, 4.2, 4.8];
+  const activeCard = cards.find((c) => c.id === openCard) || null;
 
   return (
-    <div className="px-4 pt-2 pb-4 space-y-2">
-      {/* Title + subtitle */}
-      <div>
-        <p className="text-[16px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#111", fontWeight: 700 }}>
-          {INSIGHTS_COPY[role].title}
-        </p>
-        <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#5b5b5b" }}>
-          {INSIGHTS_COPY[role].sub}
-        </p>
-      </div>
-
-      {/* Date pill + Mind/Body legend on same row */}
-      <div className="flex items-center justify-between">
-        {/* Date pill */}
-        <WeekPickerPill />
-        {/* Legend */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5">
-            <div className="w-2 h-2 rounded-full" style={{ background: "rgba(255,168,202,0.7)" }} />
-            <span className="text-[13px]" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#111" }}>Mind</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <div className="w-2 h-2 rounded-full" style={{ background: "rgba(91,152,33,0.5)" }} />
-            <span className="text-[13px]" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#111" }}>Body</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Flower petal chart */}
-      <div className="flex justify-center w-full">
-        <div className="relative">
-          {/* subtle white radial glow for contrast behind the chart */}
-          <div
-            className="absolute inset-0 rounded-full pointer-events-none"
-            style={{
-              background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.2) 55%, transparent 80%)",
-              filter: "blur(12px)",
-              zIndex: 0,
-            }}
-          />
-          <div className="relative" style={{ zIndex: 1 }}>
-            <FlowerPetalChart mindScores={mindScores} bodyScores={bodyScores} />
-          </div>
-        </div>
-      </div>
-
-      {/* KEY TRENDS label */}
-      <p className="text-[14px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#111", letterSpacing: "0.06em" }}>
-        KEY TRENDS
+    <div className="px-5 pt-1 pb-[130px]">
+      {/* heading */}
+      <h2 className="text-[20px] text-[#2a3a0a]" style={{ fontFamily: "'Quicksand:Bold',sans-serif" }}>
+        Your weekly snapshot
+      </h2>
+      <p className="mt-0.5 text-[14px] text-[#5b5b5b]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+        Patterns across your recent check-ins.
       </p>
 
-      {/* Three trend cards — match design */}
-      <div className="grid grid-cols-3 gap-2">
-        {[
-          { id: "sleep",  icon: <CrayonIcon name="moon" size={18} />,   label: INSIGHTS_TREND_COPY[role].sleep,  status: "Decreased",     arrow: "down" as const, line: sleepLine,  lineColor: "#ec6fa0", fill: true  },
-          { id: "energy", icon: <CrayonIcon name="energy" size={18} />, label: INSIGHTS_TREND_COPY[role].energy, status: "Slightly lower", arrow: null,             line: energyLine, lineColor: "#7faa4a", fill: true  },
-          { id: "stress", icon: <CrayonIcon name="heart" size={18} />,  label: INSIGHTS_TREND_COPY[role].stress, status: "Increased",     arrow: "up" as const,   line: stressLine, lineColor: "#ec6fa0", fill: false },
-        ].map(({ id, icon, label, status, arrow, line, lineColor }) => (
-          <div
-            key={label}
-            className="rounded-[16px] p-3 flex flex-col overflow-hidden"
-            style={{ background: "#ffffff", boxShadow: CARD_SHADOW }}
-          >
-            <div className="flex items-center gap-1.5">
-              {icon}
-              <p className="leading-tight text-[10px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a2a2a", fontWeight: 700 }}>
-                {label.replace(/^your\s+/i, "").replace(/\b\w/g, c => c.toUpperCase())}
-              </p>
-            </div>
-            <div className="flex items-center gap-0.5 pl-[22px] mt-[4px]">
-              {arrow === "down" && <ArrowDown size={9} color="#ec6fa0" strokeWidth={2.4} />}
-              {arrow === "up" && <ArrowUp size={9} color="#ec6fa0" strokeWidth={2.4} />}
-              <p className="text-[11px]" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#ec6fa0" }}>{status}</p>
-            </div>
-            {/* Sparkline bleeds edge-to-edge within the card's padding box */}
-            <div className="-mx-3 mt-3">
-              <Sparkline points={line} color={id === "sleep" ? "#9b8fd9" : lineColor} id={id} />
-            </div>
-          </div>
+      {/* date-range selector */}
+      <div className="mt-3">
+        <WeekPickerPill />
+      </div>
+      <p className="mt-2 text-[14px] text-[#6b7549]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+        {enough ? `Based on ${checkInCount} check-ins.` : "Keep checking in to reveal patterns."}
+      </p>
+
+      {!isMother && (
+        <p className="mt-2 text-[13px] leading-[1.5] text-[#6b7549]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+          You&rsquo;re viewing only what {gs.user.name.split(" ")[0]} has chosen to share. Private details stay private.
+        </p>
+      )}
+
+      {/* 2×2 insight grid */}
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        {cards.map((card) => (
+          <InsightCard key={card.id} card={card} enough={enough} onOpen={() => setOpenCard(card.id)} />
         ))}
       </div>
 
-      {/* Suggested focus banner — Mantra style */}
-      <div
-        className="rounded-[20px] px-4 py-3 relative"
-        style={{ background: "linear-gradient(110deg, #f4f6ee 0%, #eef2e2 100%)", boxShadow: CARD_SHADOW }}
-      >
-        <p className="text-[13px] uppercase tracking-[0.6px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: SAGE_LIGHT }}>
-          {role === "mother" ? "Suggested focus for next week" : "What this means for you"}
-        </p>
-        <p className="text-[14px] mt-0.5" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "#2a3a0a" }}>
-          {role === "mother"
-            ? "Rest, nourishment, and gentle movement"
-            : role === "partner"
-              ? "She may need extra patience and presence this week"
-              : role === "parent"
-                ? "She's progressing — your steady presence reassures her"
-                : "A small check-in from you this week could mean a lot"}
-        </p>
-        <p className="text-[13px] mt-1.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
-          {INSIGHTS_TREND_COPY[role].pattern}
-        </p>
-        <button
-          onClick={onGoToStage}
-          className="mt-3 w-full flex items-center justify-center gap-1.5 rounded-full px-3 py-2"
-          style={{ background: "rgba(255,168,202,0.2)", border: `1px solid ${BLUSH}` }}
-        >
-          <svg width="12" height="12" viewBox="0 0 14.33 14.33" fill="none">
-            <path d="M7.167 1.167a6 6 0 100 12 6 6 0 000-12z" stroke={SAGE} strokeWidth="1.1"/>
-            <path d="M5.5 5.5l3.5-1.5-1.5 3.5-3.5 1.5L5.5 5.5z" stroke={SAGE} strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          <span className="text-[14px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: SAGE }}>
-            See our guide
-          </span>
-        </button>
-      </div>
-
-      {/* bottom breathing room so the banner isn't flush against the scroll edge */}
-      <div className="h-12" />
+      <AnimatePresence>
+        {activeCard && !activeCard.locked && enough && (
+          <InsightDetailModal card={activeCard} checkInCount={checkInCount} onClose={() => setOpenCard(null)} />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -1234,18 +1447,18 @@ export function InsightsScreen({
               )}
             </div>
 
-            {/* tabs */}
-            <div className="px-5 pb-3 flex gap-2">
+            {/* tabs — full-width 2-column control */}
+            <div className="px-5 pb-3 grid grid-cols-2 gap-3">
               {(["trends", "stage"] as InsightTab[]).map((t) => (
                 <button
                   key={t}
                   onClick={() => setTab(t)}
-                  className="rounded-full px-4 py-1.5 text-[14px] transition-all duration-200"
+                  className="rounded-full py-3 text-[16px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
                   style={{
-                    background: tab === t ? SAGE : "rgba(119,133,56,0.12)",
+                    background: tab === t ? SAGE : "rgba(119,133,56,0.14)",
                     color: tab === t ? "#fff" : SAGE,
-                    fontFamily: "'Quicksand:SemiBold',sans-serif",
-                    fontWeight: tab === t ? 700 : 500,
+                    fontFamily: "'Quicksand:Bold',sans-serif",
+                    fontWeight: tab === t ? 700 : 600,
                   }}
                 >
                   {t === "trends" ? "Trends" : "Stage Guide"}

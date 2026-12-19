@@ -303,9 +303,9 @@ export function HomeScreen({
               </h1>
             </div>
             <img
-              src={avatarImg}
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHx5b3VuZyUyMHdvbWFuJTIwc21pbGluZyUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MXx8fHwxNzg2NTczMzczfDA&ixlib=rb-4.1.0&q=80&w=1080"
               alt="Your profile"
-              className="h-[52px] w-[52px] flex-shrink-0 rounded-full border-[1.5px] border-[#ffa8ca] mx-[3px] mt-[0px]"
+              className="h-[52px] w-[52px] flex-shrink-0 rounded-full border-[1.5px] border-[#ffa8ca] object-cover mx-[3px] mt-[0px]"
             />
           </div>
           {/* warm line — full width, below the greeting row */}

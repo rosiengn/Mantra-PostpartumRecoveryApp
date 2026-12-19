@@ -509,7 +509,7 @@ function InsightCard({ card, enough, onOpen }: { card: InsightCardData; enough: 
     <button
       onClick={onOpen}
       aria-label={ariaLabel}
-      className="relative flex h-[212px] flex-col overflow-hidden rounded-[20px] p-4 text-left active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
+      className="relative flex h-[172px] flex-col overflow-hidden rounded-[20px] p-4 text-left active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
       style={{ background: CREAM, boxShadow: CARD_SHADOW }}
     >
       {/* decorative crayon flower — large, bleeds off both the top and right edges */}
@@ -520,7 +520,7 @@ function InsightCard({ card, enough, onOpen }: { card: InsightCardData; enough: 
         className="pointer-events-none absolute right-0 top-0 h-[220px] w-[220px] object-contain"
         style={{ zIndex: 0, transform: "translate(38%, -34%)" }}
       />
-      <div className="relative pr-[68px]" style={{ zIndex: 1 }}>
+      <div className="relative pr-[36px]" style={{ zIndex: 1 }}>
         <p className="text-[11px] uppercase tracking-[0.5px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: SAGE, opacity: 0.75 }}>
           {card.label}
         </p>

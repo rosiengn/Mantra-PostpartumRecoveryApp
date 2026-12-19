@@ -1,24 +1,26 @@
 import { motion } from "motion/react";
 import type { ScreenProps } from "./screens";
 import charmImg from "../../imports/Frame188-2/b981e84a14ee43f299a41cfe5c249e805c2bf346.png";
+import { CrayonIcon } from "./CrayonIcon";
+import type { CrayonIconName } from "./CrayonIcon";
 
 /* ─── Content ─────────────────────────────────────────────────────────────── */
 
-const SECTIONS = [
+const SECTIONS: { icon: CrayonIconName; title: string; body: string; accent: string }[] = [
   {
-    emoji: "🌸",
+    icon: "flower",
     title: "It senses gently",
     body: "The charm quietly tracks patterns like sleep, heart rhythm, and rest in the background — no interaction needed.",
     accent: "#ffa8ca",
   },
   {
-    emoji: "📡",
+    icon: "breath",
     title: "It syncs with Mantra",
     body: "It sends signals to the app, where your body data is translated into gentle emotional insights.",
     accent: "#8aa6d8",
   },
   {
-    emoji: "🌿",
+    icon: "leaf",
     title: "It responds softly",
     body: "Instead of notifications, it uses gentle pulses — a reminder if you haven't checked in, soft calm in rest mode, and warmth after a check-in.",
     accent: "#7cc0a0",
@@ -66,13 +68,13 @@ function CharmGlow() {
 /* ─── Explanation card ────────────────────────────────────────────────────── */
 
 function SectionCard({
-  emoji,
+  icon,
   title,
   body,
   accent,
   delay,
 }: {
-  emoji: string;
+  icon: CrayonIconName;
   title: string;
   body: string;
   accent: string;
@@ -92,12 +94,12 @@ function SectionCard({
         boxShadow: "0 2px 10px rgba(63,89,50,0.06)",
       }}
     >
-      {/* Emoji bubble */}
+      {/* Icon bubble */}
       <div
         className="flex items-center justify-center rounded-full flex-shrink-0 mt-0.5"
         style={{ width: 38, height: 38, background: `${accent}22` }}
       >
-        <span style={{ fontSize: 18, lineHeight: 1 }}>{emoji}</span>
+        <CrayonIcon name={icon} size={22} />
       </div>
 
       <div className="flex-1 min-w-0">
@@ -211,7 +213,10 @@ export function LilyCharmInfoScreen({ next }: ScreenProps) {
             {SECTIONS.map((s, i) => (
               <SectionCard
                 key={s.title}
-                {...s}
+                icon={s.icon}
+                title={s.title}
+                body={s.body}
+                accent={s.accent}
                 delay={0.22 + i * 0.11}
               />
             ))}

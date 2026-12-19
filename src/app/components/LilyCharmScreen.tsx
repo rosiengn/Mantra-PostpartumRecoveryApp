@@ -253,9 +253,7 @@ export function LilyCharmScreen({ goHome }: ScreenProps) {
             fontFamily: "'Quicksand:SemiBold', sans-serif",
             color: "#c4899a",
           }}
-        >
-          Your Luma companion
-        </p>
+        >Your MANTRA companion</p>
         <h1
           className="text-[27px] leading-[32px]"
           style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#3a2228" }}

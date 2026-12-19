@@ -80,7 +80,7 @@ export function EmotionSpiderChart({
               key={n.v}
               onClick={interactive ? () => onToggle?.(n.v) : undefined}
               disabled={!interactive}
-              className="flex items-center gap-2 rounded-[14px] pl-2.5 pr-2.5 py-2.5 text-left transition-all duration-150 active:scale-[0.97] overflow-hidden backdrop-blur-[12px]"
+              className="flex items-center gap-3 rounded-[14px] pl-3.5 pr-3.5 py-3.5 text-left transition-all duration-150 active:scale-[0.97] overflow-hidden backdrop-blur-[12px]"
               style={{
                 background: on ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.42)",
                 border: `1.5px solid ${on ? "rgba(255,168,202,0.70)" : "rgba(255,255,255,0.62)"}`,
@@ -90,13 +90,13 @@ export function EmotionSpiderChart({
               }}
             >
               <span
-                className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full"
+                className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full"
                 style={{ background: on ? "rgba(255,168,202,0.4)" : "rgba(255,255,255,0.6)" }}
               >
-                <CrayonIcon name={n.icon} size={20} color={on ? "#c0507e" : undefined} />
+                <CrayonIcon name={n.icon} size={24} color={on ? "#c0507e" : undefined} />
               </span>
               <span
-                className="flex-1 min-w-0 text-[12px] leading-tight"
+                className="flex-1 min-w-0 text-[15px] leading-tight"
                 style={{
                   fontFamily: "'Quicksand:SemiBold', sans-serif",
                   color: on ? "#c0507e" : GREEN,
@@ -106,14 +106,14 @@ export function EmotionSpiderChart({
                 {n.v}
               </span>
               <span
-                className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] transition-all duration-150"
+                className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[6px] transition-all duration-150"
                 style={{
                   background: on ? "#ffa8ca" : "transparent",
                   border: `1.5px solid ${on ? "#ffa8ca" : "#bbb"}`,
                 }}
               >
                 {on && (
-                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                  <svg width="12" height="10" viewBox="0 0 10 8" fill="none">
                     <path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 )}

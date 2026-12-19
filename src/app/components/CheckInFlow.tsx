@@ -661,7 +661,7 @@ export function CheckInFlow({
             {step === 3 && (
               <>
                 <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
-                  How have you been supporting your body today?
+                  How did you care for your body today?
                 </h2>
 
                 <div className="mt-4 flex flex-col gap-3">

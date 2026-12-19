@@ -491,7 +491,7 @@ export function HomeScreen({
                 return (
                   <motion.button
                     key={`${role}-${h.label}`}
-                    className="flex h-[90px] flex-1 flex-col items-center justify-center gap-1 rounded-[8px] border border-[#b5d1a6] bg-[#fdfbf7] px-1"
+                    className="flex flex-1 flex-col items-center justify-center gap-1 rounded-[8px] border border-[#b5d1a6] bg-[#fdfbf7] px-2 py-3 min-h-[80px]"
                     aria-label={h.label}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}

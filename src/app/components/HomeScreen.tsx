@@ -179,17 +179,15 @@ export function HomeScreen({
   // greeting warm line: state-driven once a check-in exists, else week-range copy
   const warmLine = checkIn ? gs.reflection : weekSentence(weeks);
 
-  // recovery card values (defaults to 72% before any check-in)
-  const wellness = checkIn
-    ? Math.round(
-        ((gs.emotionalState.energy + gs.emotionalState.calm + gs.emotionalState.clarity) / 3) * 100,
-      )
-    : 72;
   const checkInsCount = gs.insightState.consistencyDays;
-  const trendWord =
-    gs.insightState.trend === "rising" ? "lifting" : gs.insightState.trend === "dipping" ? "tender" : "steady";
   const trendIcon: CrayonIconName =
     gs.insightState.trend === "rising" ? "sun" : gs.insightState.trend === "dipping" ? "rain" : "cloudy";
+  const trendSentence =
+    gs.insightState.trend === "rising"
+      ? "Your mood has felt a little lighter"
+      : gs.insightState.trend === "dipping"
+      ? "Some tender days are showing up"
+      : "Your mood has felt steadier recently";
 
   // suggestions: mother uses emotional-state-driven gs.suggestions; other roles use role-specific static set
   const homeSuggestions = isMother ? gs.suggestions : ROLE_SUGGESTIONS[role];
@@ -276,38 +274,46 @@ export function HomeScreen({
             />
           </div>
 
-          {/* ============================== SECTION 2 — recovery ring card */}
+          {/* ============================== SECTION 2 — weekly pulse card */}
           <div
-            className="mt-8 rounded-[20px] px-[16px] py-[28px]"
+            className="mt-8 rounded-[20px] px-[16px] py-[20px]"
             style={{ backgroundImage: CARD_GRAD, boxShadow: "0px 2px 14px 0px rgba(71,22,22,0.14), 0px 1px 3px rgba(71,22,22,0.08)" }}
           >
-            <div className="flex items-center gap-3">
-              <RecoveryRing percent={wellness} />
-              <div className="flex-1 flex flex-col gap-2.5">
-                <p
-                  className="text-[15px] leading-[20px] text-black"
-                  style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
-                >
-                  {rc.recoveryTitle}
-                </p>
-                <div className="flex gap-2">
-                  <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3.5 gap-1" style={{ background: "#cee5c5" }}>
-                    <span className="text-[20px] leading-none text-[#2a4a1e]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
-                      {checkInsCount}
-                    </span>
-                    <span className="text-[13px] text-[#3f5932]" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
-                      check-ins
-                    </span>
-                  </div>
-                  <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3.5 gap-1.5" style={{ background: "#ffb8d6" }}>
-                    <CrayonIcon name={trendIcon} size={22} color="#7a3055" />
-                    <span className="text-[13px] leading-none text-[#7a3055]" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
-                      Mood: {trendWord}
-                    </span>
-                  </div>
-                </div>
+            <p
+              className="text-[15px] leading-[20px] text-black mb-3"
+              style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
+            >
+              {rc.recoveryTitle}
+            </p>
+            <div className="flex gap-2">
+              {/* reflections chip */}
+              <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3 gap-1.5" style={{ background: "#cee5c5" }}>
+                <ImageWithFallback
+                  src={TODAY_LILY[gs.mood].img}
+                  alt="Your lily"
+                  className="w-8 h-8 object-contain"
+                />
+                <span className="text-[20px] leading-none text-[#2a4a1e]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
+                  {checkInsCount}
+                </span>
+                <span className="text-[12px] text-center text-[#3f5932] px-1" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
+                  reflections this week
+                </span>
+              </div>
+              {/* mood trend chip */}
+              <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3 gap-1.5" style={{ background: "#ffb8d6" }}>
+                <CrayonIcon name={trendIcon} size={22} color="#7a3055" />
+                <span className="text-[12px] leading-snug text-center text-[#7a3055] px-2" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
+                  {trendSentence}
+                </span>
               </div>
             </div>
+            <p
+              className="mt-3 text-center text-[13px] text-[#5c6747]"
+              style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
+            >
+              A pattern is beginning to emerge
+            </p>
           </div>
 
           {/* ============================== SECTION 3 — daily nudge */}
@@ -689,44 +695,6 @@ function RoleChip({ role, onOpen }: { role: Role; onOpen: () => void }) {
   );
 }
 
-/* animated wellness ring (Section 2): solid arc draws from top, clockwise,
-   0 → value over 1.2s ease-in-out. */
-function RecoveryRing({ percent }: { percent: number }) {
-  const r = 36;
-  const c = 2 * Math.PI * r;
-  const pct = percent / 100;
-  return (
-    <div className="relative h-[88px] w-[88px] flex-shrink-0">
-      <svg width="88" height="88" viewBox="0 0 88 88">
-        {/* track: soft gray, full circle, 20% opacity */}
-        <circle cx="44" cy="44" r={r} fill="none" stroke="rgba(125,125,125,0.2)" strokeWidth="8" />
-        {/* fill: dark green, drawn clockwise from 12 o'clock */}
-        <motion.circle
-          cx="44"
-          cy="44"
-          r={r}
-          fill="none"
-          stroke="#3f5932"
-          strokeWidth="8"
-          strokeLinecap="round"
-          strokeDasharray={c}
-          initial={{ strokeDashoffset: c }}
-          animate={{ strokeDashoffset: c * (1 - pct) }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
-          transform="rotate(-90 44 44)"
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="leading-none text-black text-[16px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
-          {percent}%
-        </span>
-        <span className="mt-0.5 text-[#5b5b5b] text-[11px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
-          your week
-        </span>
-      </div>
-    </div>
-  );
-}
 
 function QuickCard({
   icon,

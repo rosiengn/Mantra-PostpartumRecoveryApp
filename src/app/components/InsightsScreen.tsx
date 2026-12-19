@@ -5,10 +5,10 @@ import { CrayonIcon, type CrayonIconName } from "./CrayonIcon";
 import type { GlobalState } from "../lib/emotionalState";
 import { type Role, roleMeta, INSIGHTS_COPY, INSIGHTS_TREND_COPY } from "../lib/roles";
 import { daysPostpartum } from "./screens";
-import lilyYellow from "../../imports/Frame191/a807dd65882d4c9d84741412aa2d54d5e680815e.png";
-import lilyPink from "../../imports/Frame191/2a11cc2fe0401666de6d577bba90283fb73a39e6.png";
-import lilyPale from "../../imports/Frame191/61a40f4592ff7d399c2991c4f3c3d4d0c08d9211.png";
-import lilyPeach from "../../imports/Frame191/fba455846fc3d7c223e4ef047f798122acfc6bb2.png";
+import flowerMood from "../../imports/image-35.png";
+import flowerBody from "../../imports/image-36.png";
+import flowerSupport from "../../imports/image-37.png";
+import flowerEnergy from "../../imports/image-38.png";
 
 // ─── shared colours ─────────────────────────────────────────────────────────
 const SAGE = "#778538";
@@ -628,6 +628,7 @@ function TrendsTab({
   hasCheckIn,
   gs,
   role = "mother",
+  onGoToStage,
 }: {
   emotions?: string[];
   hasCheckIn: boolean;
@@ -666,7 +667,7 @@ function TrendsTab({
     {
       id: "mood",
       label: "Mood",
-      flower: lilyPink,
+      flower: flowerMood,
       value: moodValue,
       sub: moodSub,
       indicator: <MoodSparkline points={moodLine} />,
@@ -677,7 +678,7 @@ function TrendsTab({
     {
       id: "energy",
       label: "Energy",
-      flower: lilyYellow,
+      flower: flowerEnergy,
       value: energyValue,
       sub: "most days",
       indicator: <SegmentBar filled={segments} />,
@@ -694,7 +695,7 @@ function TrendsTab({
     {
       id: "body",
       label: "Body comfort",
-      flower: lilyPeach,
+      flower: flowerBody,
       value: `${tenderAreas} area${tenderAreas === 1 ? "" : "s"}`,
       sub: "reported as tender",
       indicator: (
@@ -714,7 +715,7 @@ function TrendsTab({
     {
       id: "support",
       label: "Support",
-      flower: lilyPink,
+      flower: flowerSupport,
       value: `${supported} of ${checkInCount || 5}`,
       sub: "check-ins felt supported",
       indicator: <LotusRow filled={supported} total={checkInCount || 5} />,
@@ -734,6 +735,20 @@ function TrendsTab({
       <p className="mt-0.5 text-[14px] text-[#5b5b5b]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
         Patterns across your recent check-ins.
       </p>
+
+      {/* view stage guide */}
+      {onGoToStage && (
+        <button
+          onClick={onGoToStage}
+          className="mt-3 flex w-full items-center justify-between rounded-[16px] px-4 py-3 text-left transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
+          style={{ background: "linear-gradient(110deg, #f4f6ee 0%, #eef2e2 100%)", border: "1px solid rgba(119,133,56,0.2)", boxShadow: CARD_SHADOW }}
+        >
+          <span className="text-[15px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "#2a3a0a" }}>
+            View stage guide
+          </span>
+          <ChevronRight size={18} color={SAGE} />
+        </button>
+      )}
 
       {/* date-range selector */}
       <div className="mt-3">

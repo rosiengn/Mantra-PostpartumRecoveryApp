@@ -520,12 +520,12 @@ function InsightCard({ card, enough, onOpen }: { card: InsightCardData; enough: 
         className="pointer-events-none absolute right-0 top-0 h-[220px] w-[220px] object-contain"
         style={{ zIndex: 0, transform: "translate(38%, -34%)" }}
       />
-      <div className="relative pr-[36px]" style={{ zIndex: 1 }}>
+      <div className="relative pr-8" style={{ zIndex: 1 }}>
         <p className="text-[11px] uppercase tracking-[0.5px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: SAGE, opacity: 0.75 }}>
           {card.label}
         </p>
         {card.locked ? (
-          <p className="mt-2 text-[14px] leading-[20px] text-[#6b7549]" style={{ fontFamily: "'Quicksand:Medium',sans-serif" }}>
+          <p className="mt-2 text-[13px] leading-[19px] text-[#6b7549]" style={{ fontFamily: "'Quicksand:Medium',sans-serif" }}>
             Shared only with permission
           </p>
         ) : showInsight ? (
@@ -538,13 +538,14 @@ function InsightCard({ card, enough, onOpen }: { card: InsightCardData; enough: 
             </p>
           </>
         ) : (
-          <p className="mt-2 text-[13px] leading-[19px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+          <p className="mt-2 text-[12px] leading-[17px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
             Keep checking in to reveal patterns.
           </p>
         )}
       </div>
+      {/* indicator pinned to the bottom — absolutely positioned so it never conflicts with text */}
       {showInsight && (
-        <div className="relative mt-auto w-full" style={{ zIndex: 1 }}>
+        <div className="absolute bottom-4 left-4 right-4" style={{ zIndex: 1 }}>
           {card.indicator}
         </div>
       )}

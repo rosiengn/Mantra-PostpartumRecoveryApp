@@ -677,7 +677,7 @@ export function CheckInFlow({
                         <button
                           key={label}
                           onClick={() => setSleep(label)}
-                          className="flex w-full items-center gap-3 rounded-[12px] border px-3 py-2.5 text-left transition-all duration-150 active:scale-[0.98] backdrop-blur-[8px]"
+                          className="flex w-full items-center gap-3 rounded-[12px] border py-2.5 text-left transition-all duration-150 active:scale-[0.98] backdrop-blur-[8px] px-[12px] py-[10px] mx-[0px] my-[10px]"
                           style={{
                             background: on ? "rgba(255,255,255,0.62)" : "rgba(255,255,255,0.32)",
                             borderColor: on ? "rgba(142,196,122,0.70)" : "rgba(255,255,255,0.55)",
@@ -695,14 +695,15 @@ export function CheckInFlow({
                           >
                             {label}
                           </span>
-                          {on && (
-                            <span
-                              className="flex h-[20px] w-[20px] flex-none items-center justify-center rounded-full"
-                              style={{ background: GREEN }}
-                            >
-                              <Check size={11} strokeWidth={3} color="#fff" />
-                            </span>
-                          )}
+                          <span
+                            className="flex h-[20px] w-[20px] flex-none items-center justify-center rounded-full transition-all duration-150"
+                            style={{
+                              background: on ? GREEN : "transparent",
+                              border: `1.5px solid ${on ? GREEN : "rgba(180,180,180,0.7)"}`,
+                            }}
+                          >
+                            {on && <Check size={11} strokeWidth={3} color="#fff" />}
+                          </span>
                         </button>
                       );
                     })}

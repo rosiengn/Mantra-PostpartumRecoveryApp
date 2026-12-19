@@ -683,9 +683,9 @@ export function CheckInFlow({
                     ))}
                   </Card>
 
-                  <Card title="Did you take your vitamins?">
-                    {VITAMINS.map((v) => (
-                      <OptionRow key={v} label={v} selected={vitamins === v} onClick={() => setVitamins(v)} />
+                  <Card title="How was your energy today?">
+                    {["Good", "Okay", "Low", "Completely drained"].map((opt) => (
+                      <OptionRow key={opt} label={opt} selected={vitamins === opt} onClick={() => setVitamins(opt)} />
                     ))}
                   </Card>
                 </div>

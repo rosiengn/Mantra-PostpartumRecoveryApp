@@ -677,9 +677,9 @@ export function CheckInFlow({
                     ))}
                   </Card>
 
-                  <Card title="Meals eaten">
-                    {MEALS.map((m) => (
-                      <OptionRow key={m} label={m} selected={meals === m} onClick={() => setMeals(m)} />
+                  <Card title="How was your appetite today?">
+                    {["Normal", "Ate less than usual", "Hard to eat", "Ate more than usual"].map((opt) => (
+                      <OptionRow key={opt} label={opt} selected={meals === opt} onClick={() => setMeals(opt)} />
                     ))}
                   </Card>
 

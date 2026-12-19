@@ -570,12 +570,8 @@ export function CheckInFlow({
             {/* ============ STEP 3 — body map + concerns */}
             {step === 2 && (
               <>
-                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
-                  Where do you feel it in your body?
-                </h2>
-                <p className="mt-1 text-[14px] leading-[normal]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
-                  Tap any area that feels tense, heavy, painful, or tight.{"\n"}Skip if nothing stands out.
-                </p>
+                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>Is your body asking for attention today?</h2>
+                <p className="mt-1 text-[14px] leading-[normal]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>Tap any area that feels sore, painful, or different. Skip if nothing stands out.</p>
 
                 {/* body map — matches Figma 290×352px proportions */}
                 <div className="relative mx-auto mt-3" style={{ width: 290, height: 352 }}>

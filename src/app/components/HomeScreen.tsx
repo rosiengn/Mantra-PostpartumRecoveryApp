@@ -227,7 +227,8 @@ export function HomeScreen({
     });
   }, [checkIn]);
 
-  const bouquetCount = Math.min(bouquet.days.length, WEEK_MAX);
+  // prototype: always show at least 3 flowers in the vase
+  const bouquetCount = Math.min(Math.max(bouquet.days.length, 3), WEEK_MAX);
 
   // greeting warm line: state-driven once a check-in exists, else week-range copy
   const warmLine = checkIn ? gs.reflection : weekSentence(weeks);
@@ -348,61 +349,20 @@ export function HomeScreen({
           {/* ============================== SECTION 3 — daily nudge */}
           
 
-          {/* ============================== SECTION 4 — check-in CTA → today's lily */}
+          {/* ============================== SECTION 4 — check-in CTA → bloom text */}
           <AnimatePresence mode="wait">
             {checkIn ? (
-              <motion.button
-                key="todays-lily"
-                onClick={() => (isMother ? setSheet("checkin") : setSheet("observe"))}
-                className="mt-4 flex w-full flex-col items-center gap-2 rounded-[16px] px-4 py-4 backdrop-blur-md"
-                style={{ background: "rgba(255,252,245,0.70)", border: "1.5px solid rgba(255,255,255,0.75)", boxShadow: "0px 2px 12px rgba(71,22,22,0.10)" }}
-                initial={{ opacity: 0, y: 8 }}
+              <motion.p
+                key="bloom-text"
+                className="mt-4 text-center text-[15px] leading-[22px] text-[#3f5932]"
+                style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.5, ease: "easeInOut" }}
-                aria-label="Today's lily — tap to update your check-in"
+                transition={{ duration: 0.4, ease: "easeInOut" }}
               >
-                {/* animated lily — entrance scale-in, then a gentle continuous sway */}
-                <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.8, ease: "easeOut" }}
-                >
-                  <motion.div
-                    animate={{ y: [0, -5, 0], rotate: [0, 1.5, 0, -1.5, 0] }}
-                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <div className="relative flex items-center justify-center">
-                      <div
-                        className="pointer-events-none absolute h-[150px] w-[150px] rounded-full"
-                        style={{
-                          background:
-                            "radial-gradient(closest-side, rgba(255,168,202,0.45), rgba(255,168,202,0) 70%)",
-                          filter: "blur(8px)",
-                        }}
-                      />
-                      <ImageWithFallback
-                        src={TODAY_LILY[gs.mood].img}
-                        alt="Your lily today"
-                        className="relative h-[126px] w-[126px] object-contain"
-                      />
-                    </div>
-                  </motion.div>
-                </motion.div>
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={gs.mood}
-                    className="max-w-[300px] text-center text-[14px] leading-[20px] text-[#3f5932]"
-                    style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                  >
-                    {TODAY_LILY[gs.mood].msg}
-                  </motion.p>
-                </AnimatePresence>
-              </motion.button>
+                Look at you bloom
+              </motion.p>
             ) : (
               <motion.button
                 key="checkin-cta"

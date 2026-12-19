@@ -711,10 +711,29 @@ export function CheckInFlow({
 
                   <Card title="Were you able to stay hydrated today?">
                     {[
-                      { icon: "droplet"  as const, label: "Yes, I drank enough",   val: 5 },
-                      { icon: "neutral"  as const, label: "Mostly",                val: 3 },
-                      { icon: "recovery" as const, label: "It was difficult",       val: 1 },
-                    ].map(({ icon, label, val }) => {
+                      { val: 5, label: "Yes, I drank enough",  renderIcon: (on: boolean) => <CrayonIcon name="droplet" size={26} color={on ? "#3f5932" : undefined} /> },
+                      { val: 3, label: "Mostly",               renderIcon: (on: boolean) => (
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                          <defs>
+                            <clipPath id="half-drop">
+                              <rect x="0" y="12" width="24" height="12" />
+                            </clipPath>
+                          </defs>
+                          {/* outline */}
+                          <path d="M12 3 C12 3 5 10 5 15.5 A7 7 0 0 0 19 15.5 C19 10 12 3 12 3Z"
+                            stroke={on ? "#3f5932" : "#9aab85"} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                          {/* bottom half fill */}
+                          <path d="M12 3 C12 3 5 10 5 15.5 A7 7 0 0 0 19 15.5 C19 10 12 3 12 3Z"
+                            fill={on ? "#3f5932" : "#9aab85"} fillOpacity="0.35" clipPath="url(#half-drop)" />
+                        </svg>
+                      )},
+                      { val: 1, label: "It was difficult",     renderIcon: (on: boolean) => (
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                          <path d="M12 3 C12 3 5 10 5 15.5 A7 7 0 0 0 19 15.5 C19 10 12 3 12 3Z"
+                            stroke={on ? "#3f5932" : "#9aab85"} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                        </svg>
+                      )},
+                    ].map(({ val, label, renderIcon }) => {
                       const on = water === val;
                       return (
                         <button
@@ -730,7 +749,7 @@ export function CheckInFlow({
                           }}
                         >
                           <span className="flex h-[32px] w-[32px] flex-none items-center justify-center">
-                            <CrayonIcon name={icon} size={26} color={on ? "#3f5932" : undefined} />
+                            {renderIcon(on)}
                           </span>
                           <span
                             className="flex-1 text-[14px]"

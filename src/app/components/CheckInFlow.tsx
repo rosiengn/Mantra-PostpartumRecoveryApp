@@ -665,7 +665,7 @@ export function CheckInFlow({
                 </h2>
 
                 <div className="mt-4 flex flex-col gap-3">
-                  <Card title="How rested do you feel today?">
+                  <Card title="How was your energy today?">
                     {[
                       { icon: "energy"  as const, label: "Well rested" },
                       { icon: "neutral" as const, label: "A little tired" },
@@ -720,11 +720,6 @@ export function CheckInFlow({
                     ))}
                   </Card>
 
-                  <Card title="How was your energy today?">
-                    {["Good", "Okay", "Low", "Completely drained"].map((opt) => (
-                      <OptionRow key={opt} label={opt} selected={vitamins === opt} onClick={() => setVitamins(opt)} />
-                    ))}
-                  </Card>
                 </div>
               </>
             )}

@@ -665,10 +665,47 @@ export function CheckInFlow({
                 </h2>
 
                 <div className="mt-4 flex flex-col gap-3">
-                  <Card title="How many hours did you sleep?">
-                    {SLEEP.map((s) => (
-                      <OptionRow key={s} label={s} selected={sleep === s} onClick={() => setSleep(s)} />
-                    ))}
+                  <Card title="How rested do you feel today?">
+                    {[
+                      { icon: "energy"  as const, label: "Well rested" },
+                      { icon: "neutral" as const, label: "A little tired" },
+                      { icon: "sleep"   as const, label: "Very tired" },
+                      { icon: "moon"    as const, label: "Completely exhausted" },
+                    ].map(({ icon, label }) => {
+                      const on = sleep === label;
+                      return (
+                        <button
+                          key={label}
+                          onClick={() => setSleep(label)}
+                          className="flex w-full items-center gap-3 rounded-[12px] border px-3 py-2.5 text-left transition-all duration-150 active:scale-[0.98] backdrop-blur-[8px]"
+                          style={{
+                            background: on ? "rgba(255,255,255,0.62)" : "rgba(255,255,255,0.32)",
+                            borderColor: on ? "rgba(142,196,122,0.70)" : "rgba(255,255,255,0.55)",
+                            boxShadow: on
+                              ? "0 2px 12px rgba(142,196,122,0.18), inset 0 1px 0 rgba(255,255,255,0.80)"
+                              : "inset 0 1px 0 rgba(255,255,255,0.60)",
+                          }}
+                        >
+                          <span className="flex h-[32px] w-[32px] flex-none items-center justify-center">
+                            <CrayonIcon name={icon} size={26} color={on ? "#3f5932" : undefined} />
+                          </span>
+                          <span
+                            className="flex-1 text-[14px]"
+                            style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: on ? "#3f5932" : "#1f1f1f" }}
+                          >
+                            {label}
+                          </span>
+                          {on && (
+                            <span
+                              className="flex h-[20px] w-[20px] flex-none items-center justify-center rounded-full"
+                              style={{ background: GREEN }}
+                            >
+                              <Check size={11} strokeWidth={3} color="#fff" />
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
                   </Card>
 
                   <Card title="Were you able to stay hydrated today?">

@@ -13,6 +13,7 @@ import { DoctorScreen } from "./DoctorScreen";
 import { SupportScreen } from "./SupportScreen";
 import { CrayonIcon, type CrayonIconName } from "./CrayonIcon";
 import { LilyTransition } from "./LilyTransition";
+import { CheckInCelebration } from "./CheckInCelebration";
 import { RolePreview } from "./RolePreview";
 import { CheckInBouquet } from "./CheckInBouquet";
 import { ObservationFlow } from "./ObservationFlow";
@@ -227,6 +228,19 @@ export function HomeScreen({
   }, [checkIn]);
 
   const bouquetCount = Math.min(bouquet.days.length, WEEK_MAX);
+
+  // 7-check-in celebration — fires once when the bouquet hits WEEK_MAX
+  const [showCelebration, setShowCelebration] = useState(false);
+  const prevBouquetCount = useRef(bouquetCount);
+  useEffect(() => {
+    const prev = prevBouquetCount.current;
+    prevBouquetCount.current = bouquetCount;
+    if (prev < WEEK_MAX && bouquetCount === WEEK_MAX) {
+      // Delay until after the lily bloom transition finishes (3 200 ms) + buffer
+      const t = setTimeout(() => setShowCelebration(true), 3600);
+      return () => clearTimeout(t);
+    }
+  }, [bouquetCount]);
 
   // greeting warm line: state-driven once a check-in exists, else week-range copy
   const warmLine = checkIn ? gs.reflection : weekSentence(weeks);
@@ -617,6 +631,13 @@ export function HomeScreen({
       {/* lily bloom transition — plays over the destination screen */}
       <AnimatePresence>
         {transition && <LilyTransition onDone={() => setTransition(false)} />}
+      </AnimatePresence>
+
+      {/* 7-check-in milestone celebration */}
+      <AnimatePresence>
+        {showCelebration && (
+          <CheckInCelebration onDone={() => setShowCelebration(false)} />
+        )}
       </AnimatePresence>
 
       {/* care-network role preview — switch the relationship lens */}

@@ -326,7 +326,7 @@ function VerifiedNote() {
   return (
     <div
       className="flex items-start gap-2.5 rounded-[14px] px-3.5 py-3"
-      style={{ background: "rgba(80,180,130,0.1)", border: "1px solid #80c8a8" }}
+      style={{ background: "rgba(80,180,130,0.22)", border: "1px solid #80c8a8" }}
     >
       <BadgeCheck size={18} color={TRUST_GREEN} strokeWidth={2.25} className="shrink-0 mt-0.5" />
       <div>

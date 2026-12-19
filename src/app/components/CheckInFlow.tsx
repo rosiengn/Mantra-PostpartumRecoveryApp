@@ -208,6 +208,8 @@ export function CheckInFlow({
   const [meals, setMeals] = useState<string | null>(null);
   const [vitamins, setVitamins] = useState<string | null>(null);
   const [journal, setJournal] = useState("");
+  const [supported, setSupported] = useState<string | null>(null);
+  const [confidence, setConfidence] = useState<string | null>(null);
 
   // computed reading, frozen when the user reaches the reflection screen
   const [result, setResult] = useState<{ data: CheckInData; mood: Mood } | null>(null);
@@ -699,22 +701,137 @@ export function CheckInFlow({
               </>
             )}
 
-            {/* ============ STEP 5 — journal */}
+            {/* ============ STEP 5 — support & confidence */}
             {step === 4 && (
               <>
-                <h2 className="text-[18px] italic leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
-                  Anything you want to add?
+                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
+                  Support &amp; Confidence
                 </h2>
                 <p className="mt-1 text-[14px]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
-                  Optional. Just for you.
+                  Two quick questions, just for you.
                 </p>
-                <textarea
-                  value={journal}
-                  onChange={(e) => setJournal(e.target.value)}
-                  placeholder="Anything your body or mind wants to say"
-                  className="mt-4 min-h-[160px] w-full rounded-[16px] border p-4 text-[14px] outline-none"
-                  style={{ background: "#fff", borderColor: "#ffd6e4", color: "#333", fontFamily: "'Quicksand:Regular', sans-serif" }}
-                />
+
+                <div className="mt-5 flex flex-col gap-4">
+                  {/* Question 1 */}
+                  <div
+                    className="rounded-[20px] p-5 backdrop-blur-[12px]"
+                    style={{
+                      background: "rgba(255,255,255,0.50)",
+                      border: "1px solid rgba(255,255,255,0.64)",
+                      boxShadow: "0 4px 20px rgba(63,89,50,0.07), inset 0 1px 0 rgba(255,255,255,0.75)",
+                    }}
+                  >
+                    <p className="text-[15px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#1f1f1f" }}>
+                      Did you feel supported today?
+                    </p>
+                    <p className="mt-1 text-[13px] leading-[1.5]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b7a4a" }}>
+                      Support can come from a partner, family, friends, or simply feeling like you weren't alone.
+                    </p>
+                    <div className="mt-3 flex flex-col gap-2">
+                      {[
+                        { emoji: "🤍", label: "Yes, I felt cared for" },
+                        { emoji: "🌤️", label: "Mostly" },
+                        { emoji: "🌥️", label: "A little" },
+                        { emoji: "🌧️", label: "Not today" },
+                      ].map(({ emoji, label }) => {
+                        const on = supported === label;
+                        return (
+                          <button
+                            key={label}
+                            onClick={() => setSupported(label)}
+                            className="flex w-full items-center gap-3 rounded-[14px] border px-4 py-3 text-left transition-all duration-150 active:scale-[0.98] backdrop-blur-[8px]"
+                            style={{
+                              background: on ? "rgba(255,255,255,0.62)" : "rgba(255,255,255,0.32)",
+                              borderColor: on ? "rgba(255,168,202,0.70)" : "rgba(255,255,255,0.55)",
+                              boxShadow: on
+                                ? "0 2px 12px rgba(255,168,202,0.18), inset 0 1px 0 rgba(255,255,255,0.80)"
+                                : "inset 0 1px 0 rgba(255,255,255,0.60)",
+                            }}
+                          >
+                            <span className="text-[22px] leading-none">{emoji}</span>
+                            <span
+                              className="flex-1 text-[14px]"
+                              style={{
+                                fontFamily: "'Quicksand:Medium', sans-serif",
+                                color: on ? "#c0507e" : "#1f1f1f",
+                              }}
+                            >
+                              {label}
+                            </span>
+                            {on && (
+                              <span
+                                className="flex h-[20px] w-[20px] flex-none items-center justify-center rounded-full"
+                                style={{ background: PINK }}
+                              >
+                                <Check size={11} strokeWidth={3} color="#fff" />
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Question 2 */}
+                  <div
+                    className="rounded-[20px] p-5 backdrop-blur-[12px]"
+                    style={{
+                      background: "rgba(255,255,255,0.50)",
+                      border: "1px solid rgba(255,255,255,0.64)",
+                      boxShadow: "0 4px 20px rgba(63,89,50,0.07), inset 0 1px 0 rgba(255,255,255,0.75)",
+                    }}
+                  >
+                    <p className="text-[15px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#1f1f1f" }}>
+                      How confident did you feel caring for yourself and your baby today?
+                    </p>
+                    <p className="mt-1 text-[13px] leading-[1.5]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b7a4a" }}>
+                      {"There's no right answer—every day is different."}
+                    </p>
+                    <div className="mt-3 flex flex-col gap-2">
+                      {[
+                        { emoji: "🌸", label: "Very confident" },
+                        { emoji: "🌼", label: "Mostly confident" },
+                        { emoji: "🍃", label: "Unsure" },
+                        { emoji: "🌱", label: "I struggled today" },
+                      ].map(({ emoji, label }) => {
+                        const on = confidence === label;
+                        return (
+                          <button
+                            key={label}
+                            onClick={() => setConfidence(label)}
+                            className="flex w-full items-center gap-3 rounded-[14px] border px-4 py-3 text-left transition-all duration-150 active:scale-[0.98] backdrop-blur-[8px]"
+                            style={{
+                              background: on ? "rgba(255,255,255,0.62)" : "rgba(255,255,255,0.32)",
+                              borderColor: on ? "rgba(142,196,122,0.70)" : "rgba(255,255,255,0.55)",
+                              boxShadow: on
+                                ? "0 2px 12px rgba(142,196,122,0.18), inset 0 1px 0 rgba(255,255,255,0.80)"
+                                : "inset 0 1px 0 rgba(255,255,255,0.60)",
+                            }}
+                          >
+                            <span className="text-[22px] leading-none">{emoji}</span>
+                            <span
+                              className="flex-1 text-[14px]"
+                              style={{
+                                fontFamily: "'Quicksand:Medium', sans-serif",
+                                color: on ? "#3f5932" : "#1f1f1f",
+                              }}
+                            >
+                              {label}
+                            </span>
+                            {on && (
+                              <span
+                                className="flex h-[20px] w-[20px] flex-none items-center justify-center rounded-full"
+                                style={{ background: GREEN }}
+                              >
+                                <Check size={11} strokeWidth={3} color="#fff" />
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
               </>
             )}
           </motion.div>

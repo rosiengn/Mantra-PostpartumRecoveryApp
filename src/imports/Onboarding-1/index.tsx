@@ -34,13 +34,6 @@ export default function Onboarding() {
           </svg>
         </div>
       </div>
-      <div className="absolute h-0 left-[269px] top-[413px] w-[18px]">
-        <div className="absolute inset-[-2.89px_0]">
-          <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 18 5.7735">
-            <path d={svgPaths.p31feee00} fill="var(--stroke-0, #3F5932)" id="Arrow 1" />
-          </svg>
-        </div>
-      </div>
       <p className="-translate-x-1/2 [word-break:break-word] absolute font-semibold leading-[normal] left-[calc(50%-0.5px)] text-[#274418] text-[14px] text-center top-[249px] w-[353px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}>Your space is ready</p>
       <div className="absolute flex items-center justify-center left-[48px] size-[305.78px] top-[227px]">
         <div className="flex-none rotate-[13.35deg]">

@@ -72,7 +72,7 @@ export function EmotionSpiderChart({
     const wheelSize = (outerR + 10) * 2;
 
     return (
-      <div className="w-full grid grid-cols-2 gap-2">
+      <div className="w-full flex flex-col gap-2">
         {EMOTION_NODES.map((n) => {
           const on = emotions.has(n.v);
           return (

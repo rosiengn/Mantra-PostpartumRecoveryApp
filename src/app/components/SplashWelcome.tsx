@@ -128,7 +128,7 @@ export function SplashWelcome() {
       </div>
 
       {/* ---- Card ---- */}
-      <div className="-translate-x-1/2 -translate-y-1/2 absolute bg-[rgba(253,255,247,0.7)] border border-[#778538] border-solid h-[280px] left-1/2 rounded-[35px] top-1/2 w-[319px]" />
+      <div className="-translate-x-1/2 -translate-y-1/2 absolute border border-[#778538] border-solid h-[280px] left-1/2 rounded-[35px] top-1/2 w-[319px] backdrop-blur-[12px]" style={{ background: "rgba(253,255,247,0.45)", boxShadow: "0 8px 32px rgba(63,89,50,0.10), inset 0 1px 0 rgba(255,255,255,0.55)" }} />
 
       {/* ---- Title: optically centered on screen, aligned to the card ---- */}
       <div className="absolute flex justify-center left-0 top-[247px] w-full">

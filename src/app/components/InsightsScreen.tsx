@@ -1501,8 +1501,6 @@ export function InsightsScreen({
               {tab === "trends" ? (
                 <motion.div
                   key="trends"
-                  className="overflow-y-auto"
-                  style={{ maxHeight: "calc(100vh - 160px)" }}
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
@@ -1539,8 +1537,6 @@ export function InsightsScreen({
         )}
       </AnimatePresence>
 
-      {/* bottom padding spacer */}
-      <div className="h-6" />
     </motion.div>
   );
 }

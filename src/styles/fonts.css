@@ -1,0 +1,98 @@
+/* ---- Quicksand (variable) ---- */
+@font-face {
+  font-family: 'Quicksand:Light';
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hK1QN.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Quicksand:Regular';
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hK1QN.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Quicksand:Medium';
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hK1QN.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Quicksand:SemiBold';
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hK1QN.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Quicksand:Bold';
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hK1QN.woff2) format('woff2');
+}
+
+/* ---- Lato ---- */
+@font-face {
+  font-family: 'Lato:Italic';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lato/v25/S6u8w4BMUTPHjxsAXC-q.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Lato:Medium Italic';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lato/v25/S6u8w4BMUTPHjxsAXC-q.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Lato:Medium';
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lato/v25/S6u9w4BMUTPHh6UVSwiPGQ.woff2) format('woff2');
+}
+
+/* ---- Inter ---- */
+@font-face {
+  font-family: 'Inter:Regular';
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter:Medium Italic';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc69tRipWF.woff2) format('woff2');
+}
+
+/* ---- Roboto (variable) ---- */
+@font-face {
+  font-family: 'Roboto:Regular';
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Roboto:Medium';
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2) format('woff2');
+}
+
+/* ---- Lateef ---- */
+@font-face {
+  font-family: 'Lateef:Medium';
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lateef/v35/hESw6XVnNCxEvkb8oR2F.woff2) format('woff2');
+}
+
+/* ---- Radon (custom, unavailable) -> Fraunces display fallback ---- */
+@font-face {
+  font-family: 'Radon:Regular';
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58nib1603gg7S2nfgRYIcaRyTCf7W.ttf) format('truetype');
+}

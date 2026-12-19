@@ -1,0 +1,11 @@
+{
+  "title": "Mantra",
+  "description": "Guides postpartum users through a personalized onboarding to track recovery progress and access supportive insights via an interactive home dashboard.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,720 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Droplet, Check, X, Heart, Activity, Leaf } from "lucide-react";
+
+import { ImageWithFallback } from "./figma/ImageWithFallback";
+import bodyMap from "../../imports/DailyCheckin1-1/eee64d3a637e7b53bfb2b433f0377c4de2efae1b.png";
+import lilyBud from "../../imports/image-1.png";
+import lilyOpen from "../../imports/image-2.png";
+import lilyDroop from "../../imports/image-3.png";
+import lilyFull from "../../imports/image-4.png";
+import weatherPaths from "../../imports/DailyCheckin1-6/svg-0q6kl5a29r";
+import { EmotionSpiderChart } from "./EmotionSpiderChart";
+import type { CheckInData } from "../lib/emotionalState";
+
+/* ---- design tokens matched to the onboarding + home screens ---- */
+const BG = "#e2ecc9";
+const PINK = "#ffa8ca";
+const GREEN = "#3f5932";
+
+/* soft pastel emotional-state gradients shared with the Home screen palette */
+const GRAD_BLUSH = "linear-gradient(135deg, rgba(255,168,202,0.24) 0%, #fffaf4 100%)";
+const GRAD_LAVENDER = "linear-gradient(135deg, #f3ecff 0%, #f9f2f1 100%)";
+const GRAD_CREAM = "linear-gradient(135deg, #eef6e4 0%, #fffaf4 100%)";
+
+const clamp = (n: number) => Math.max(0, Math.min(1, n));
+
+/* step 1 — "if today was weather…" (single select, ordered worst → best) */
+const WEATHER = [
+  { v: "Stormy", desc: "Heavy, overwhelming, hard to see through", score: 0.05 },
+  { v: "Cloudy", desc: "Low, flat, a bit grey inside", score: 0.3 },
+  { v: "Mixed", desc: "Up and down. Moments of both", score: 0.5 },
+  { v: "Partly sunny", desc: "Okay, with some brighter patches", score: 0.72 },
+  { v: "Clear", desc: "Light, calm, feeling like myself", score: 0.95 },
+] as const;
+const WEATHER_SCORE: Record<string, number> = Object.fromEntries(WEATHER.map((w) => [w.v, w.score]));
+
+const BODY_ZONES = [
+  { v: "Head", top: "8%", left: "50%" },
+  { v: "Chest", top: "27%", left: "50%" },
+  { v: "Belly", top: "40%", left: "50%" },
+  { v: "Pelvis", top: "50%", left: "50%" },
+  { v: "Left arm", top: "52%", left: "31%" },
+  { v: "Right arm", top: "52%", left: "69%" },
+  { v: "Legs", top: "72%", left: "50%" },
+];
+const CONCERNS = ["Fever", "Severe headache", "Dizziness", "Incision discomfort", "Breast pain", "Bleeding"];
+const SLEEP = ["Less than 3", "3-5", "5-7", "More than 7"];
+const MEALS = ["0-1", "2", "3+"];
+const VITAMINS = ["Yes", "Not yet"];
+
+const SLEEP_SCORE: Record<string, number> = { "Less than 3": 0.15, "3-5": 0.4, "5-7": 0.7, "More than 7": 0.9 };
+const MEAL_SCORE: Record<string, number> = { "0-1": 0.2, "2": 0.6, "3+": 0.9 };
+
+/* mood → reflection copy for the final screen */
+type Mood = "bright" | "balanced" | "tired" | "stressed" | "overwhelmed";
+const REFLECTION_TITLE: Record<Mood, string> = {
+  bright: "A bright day. Let yourself feel it.",
+  balanced: "A mixed day. And that's more than okay.",
+  tired: "A slower day. Rest is part of healing.",
+  stressed: "A tender day. Be gentle with yourself.",
+  overwhelmed: "A heavy day. And you still showed up.",
+};
+const REFLECTION_BODY: Record<Mood, string> = {
+  bright: "Something lifted today. Notice it, and let it stay a little longer.",
+  balanced:
+    "You're carrying a lot, and your body is still healing. That's your reality and it's valid. Reaching for support takes courage — you're already doing it.",
+  tired: "Your body is asking for rest. Listening to it is its own kind of strength.",
+  stressed: "You've been holding so much, so tenderly. Let today be a little softer.",
+  overwhelmed: "Even on the heavy days, you keep showing up. That matters more than you know.",
+};
+const ONE_THING: Record<Mood, { title: string; sub: string }> = {
+  bright: { title: "Savour one good moment today.", sub: "Let yourself feel it fully." },
+  balanced: { title: "Put one hand on your chest, one on your belly.", sub: "Three slow breaths. That's enough." },
+  tired: { title: "Lie down for ten quiet minutes.", sub: "Rest is not giving up." },
+  stressed: { title: "Step away from one task.", sub: "It can wait. You matter more." },
+  overwhelmed: { title: "Put one hand on your chest, one on your belly.", sub: "Three slow breaths. That's enough." },
+};
+
+/* mood → which lily image to show and how open it blooms on the reflection screen */
+const LILY_BY_MOOD: Record<Mood, { img: string; bloom: number }> = {
+  bright: { img: lilyFull, bloom: 1 },
+  balanced: { img: lilyOpen, bloom: 0.72 },
+  tired: { img: lilyBud, bloom: 0.46 },
+  stressed: { img: lilyBud, bloom: 0.46 },
+  overwhelmed: { img: lilyDroop, bloom: 0.26 },
+};
+
+/* ---------------------------------------------------------- small building blocks */
+
+/** exact Figma weather glyphs (from DailyCheckin1-6) keyed by option value */
+function WeatherIcon({ kind }: { kind: string }) {
+  const common = { className: "block size-full", fill: "none" as const, preserveAspectRatio: "none" as const, viewBox: "0 0 40 40" };
+  if (kind === "Stormy") {
+    return (
+      <svg {...common}>
+        <path d={weatherPaths.p18c67900} fill="#FECA18" />
+        <path d={weatherPaths.pf2bcb00} fill="#FDB900" />
+        <path d={weatherPaths.p21fcfb00} fill="#FFE36A" />
+        <path d={weatherPaths.p21d2ef00} fill="#E4EAEE" />
+        <path d={weatherPaths.pf3e6a80} fill="#C7D3D6" />
+        <path d={weatherPaths.p3b88db80} fill="#52C0EE" />
+        <path d={weatherPaths.p2b2c080} fill="#B2E6FE" />
+      </svg>
+    );
+  }
+  if (kind === "Cloudy") {
+    return (
+      <svg {...common}>
+        <path d={weatherPaths.p19689400} fill="#E4EAEE" />
+        <path d={weatherPaths.p24cc1480} fill="#BACDD2" />
+      </svg>
+    );
+  }
+  if (kind === "Mixed") {
+    return (
+      <svg {...common}>
+        <path d={weatherPaths.p3527b300} fill="#FCC11A" />
+        <path d={weatherPaths.p3c926f00} fill="#FEE269" />
+        <path d={weatherPaths.p10550800} fill="#FFA722" />
+        <path d={weatherPaths.p169ca780} fill="#E2EBEE" />
+        <path d={weatherPaths.p4510700} fill="#B9CED3" />
+      </svg>
+    );
+  }
+  if (kind === "Partly sunny") {
+    return (
+      <svg {...common}>
+        <path d={weatherPaths.p19a10400} fill="#FCC11A" />
+        <path d={weatherPaths.p29fedb80} fill="#FEE269" />
+        <path d={weatherPaths.p2305c500} fill="#FFA722" />
+        <path d={weatherPaths.p3f23b500} fill="#E2EBEE" />
+        <path d={weatherPaths.p166ebb00} fill="#B9CED3" />
+      </svg>
+    );
+  }
+  // Clear
+  return (
+    <svg {...common}>
+      <path d={weatherPaths.p12c1000} fill="#FCC11A" />
+      <path d={weatherPaths.p13f0f5e0} fill="#FEE269" />
+      <path d={weatherPaths.p2e256900} fill="#FFA722" />
+    </svg>
+  );
+}
+
+/* ---------------------------------------------------------- small building blocks */
+
+/** frosted-glass rounded card used to group a question + its options (steps 3 & 4) */
+function Card({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div
+      className="rounded-[16px] border px-4 pt-3 pb-2 backdrop-blur-md"
+      style={{ background: "rgba(255,255,255,0.35)", borderColor: "rgba(255,255,255,0.5)" }}
+    >
+      <p className="mb-1 text-[14px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
+        {title}
+      </p>
+      {children}
+    </div>
+  );
+}
+
+/** radio / checkbox option row */
+function OptionRow({
+  label,
+  selected,
+  onClick,
+  shape = "circle",
+}: {
+  label: string;
+  selected: boolean;
+  onClick: () => void;
+  shape?: "circle" | "square";
+}) {
+  return (
+    <button onClick={onClick} className="flex w-full items-center gap-3 py-[7px]">
+      <span
+        className={`flex h-5 w-5 flex-none items-center justify-center ${shape === "square" ? "rounded-[4px]" : "rounded-full"}`}
+        style={{ background: selected ? GREEN : "#fff", border: selected ? "none" : "1px solid #5b5b5b" }}
+      >
+        {selected && <Check size={12} strokeWidth={3} color="#fff" />}
+      </span>
+      <span className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#1f1f1f" }}>
+        {label}
+      </span>
+    </button>
+  );
+}
+
+export function CheckInFlow({
+  weeks,
+  onComplete,
+  onCancel,
+}: {
+  weeks: number;
+  onComplete: (c: CheckInData, emotions: string[], dest: "insights" | "home") => void;
+  onCancel: () => void;
+}) {
+  const [step, setStep] = useState(0);
+
+  // selections
+  const [weather, setWeather] = useState<string | null>(null);
+  const [emotions, setEmotions] = useState<Set<string>>(new Set());
+  const [bodyAreas, setBodyAreas] = useState<Set<string>>(new Set());
+  const [concerns, setConcerns] = useState<Set<string>>(new Set());
+  const [water, setWater] = useState(0);
+  const [sleep, setSleep] = useState<string | null>(null);
+  const [meals, setMeals] = useState<string | null>(null);
+  const [vitamins, setVitamins] = useState<string | null>(null);
+  const [journal, setJournal] = useState("");
+
+  // computed reading, frozen when the user reaches the reflection screen
+  const [result, setResult] = useState<{ data: CheckInData; mood: Mood } | null>(null);
+
+  const toggle = (set: Set<string>, setSet: (s: Set<string>) => void, v: string) => {
+    const next = new Set(set);
+    next.has(v) ? next.delete(v) : next.add(v);
+    setSet(next);
+  };
+
+  // 5 input steps (0–4), then the reflection screen (5)
+  const INPUTS = 5;
+  const SEGMENTS = INPUTS; // one progress pill per input step
+  const REFLECTION = 5;
+
+  const compute = (): { data: CheckInData; mood: Mood } => {
+    const weatherScore = weather ? WEATHER_SCORE[weather] : 0.5;
+    const neg = [...emotions].filter((e) => e !== "Calm").length;
+
+    const stress = clamp((1 - weatherScore) * 0.5 + (neg / 4) * 0.3 + concerns.size * 0.08 + bodyAreas.size * 0.04);
+    const support = clamp(["Lonely", "Invisible", "Faking"].filter((e) => emotions.has(e)).length / 2);
+    const selfCare = ((sleep ? SLEEP_SCORE[sleep] : 0.5) + water / 5 + (meals ? MEAL_SCORE[meals] : 0.5)) / 3;
+    const energy = clamp(selfCare * 0.6 + weatherScore * 0.4);
+
+    let mood: Mood;
+    if (stress > 0.6) mood = "overwhelmed";
+    else if (stress > 0.42) mood = "stressed";
+    else if (energy < 0.4) mood = "tired";
+    else if (stress < 0.25 && energy > 0.65) mood = "bright";
+    else mood = "balanced";
+
+    return { data: { energy, stress, support }, mood };
+  };
+
+  const next = () => {
+    if (step < INPUTS - 1) {
+      setStep((s) => s + 1);
+    } else {
+      // leaving the journal step → freeze the reading and show the reflection
+      setResult(compute());
+      setStep(REFLECTION);
+    }
+  };
+  const back = () => {
+    if (step === 0) onCancel();
+    else if (step === REFLECTION) setStep(INPUTS - 1);
+    else setStep((s) => s - 1);
+  };
+
+  // Submit the check-in. HomeScreen commits it, switches to `dest`, then plays
+  // the lily transition over that screen — so no reflection screen is shown
+  // during/after the transition.
+  const finish = (dest: "insights" | "home") => {
+    const r = result ?? compute();
+    onComplete(r.data, [...emotions], dest);
+  };
+
+  /* ============================================================ REFLECTION SCREEN */
+  if (step === REFLECTION && result) {
+    const mood = result.mood;
+    const topEmotion = [...emotions].find((e) => e !== "Calm") ?? "Anxious";
+    const oneThing = ONE_THING[mood];
+    const lily = LILY_BY_MOOD[mood];
+
+    // illustrative 7-day trend — taller, blush bars mark the flagged days
+    const TREND = [0.45, 0.7, 0.5, 0.95, 0.6, 0.9, 0.55];
+
+    // soft staggered entrance for the stacked "emotional layers"
+    const card = (i: number) => ({
+      initial: { opacity: 0, y: 12 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: 0.45, ease: "easeOut", delay: 0.15 + i * 0.12 },
+    });
+
+    return (
+      <motion.div
+        className="absolute inset-0 z-[60] flex flex-col"
+        style={{ background: BG }}
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 40 }}
+        transition={{ type: "spring", stiffness: 260, damping: 30 }}
+      >
+        <div className="flex-1 overflow-y-auto px-6 pb-6 pt-[64px]">
+          {/* header with living lily */}
+          <div className="flex items-start justify-between">
+            <div className="flex-1 pr-2 pt-2">
+              <p className="mb-1.5 text-[13px] uppercase tracking-[1px]" style={{ color: "#7a5d76", fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
+                Today&rsquo;s reflection
+              </p>
+              <h2 className="text-[26px] leading-[30px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#1f1f1f" }}>
+                What Mantra noticed today
+              </h2>
+              <p className="mt-2 text-[14px] leading-[18px]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                A gentle read on what your mind and body are telling us.
+              </p>
+            </div>
+
+            {/* lily: emotional-state indicator — slightly more prominent, with a system caption */}
+            <div className="flex flex-none flex-col items-center pt-1">
+              <div className="relative flex h-[120px] w-[120px] items-center justify-center">
+                <motion.div
+                  className="pointer-events-none absolute rounded-full"
+                  style={{
+                    width: 120,
+                    height: 120,
+                    background: "radial-gradient(closest-side, rgba(255,168,202,0.6), rgba(255,168,202,0) 70%)",
+                    filter: "blur(7px)",
+                  }}
+                  animate={{ opacity: [0.5, 0.85, 0.5], scale: [1, 1.08, 1] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                />
+                <motion.div
+                  initial={{ scale: 0.35 + lily.bloom * 0.3, rotate: -14, opacity: 0.6, filter: "brightness(0.85)" }}
+                  animate={{ scale: 1, rotate: 0, opacity: 1, filter: "brightness(1.08)" }}
+                  transition={{ duration: 1.5, ease: [0.16, 0.62, 0.23, 1] }}
+                  style={{ transformOrigin: "50% 90%" }}
+                >
+                  <motion.div
+                    animate={{ scale: [1, 1.03, 1] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1.3 }}
+                  >
+                    <ImageWithFallback src={lily.img} alt="" className="h-[110px] w-[110px] object-contain" />
+                  </motion.div>
+                </motion.div>
+              </div>
+              
+            </div>
+          </div>
+
+          {/* card A — primary emotional summary (most prominent) */}
+          <motion.div
+            {...card(0)}
+            className="mt-6 flex gap-3 rounded-[22px] p-5"
+            style={{ backgroundImage: GRAD_BLUSH, boxShadow: "0px 8px 24px -8px rgba(255,143,178,0.55)" }}
+          >
+            <div className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-full" style={{ background: "rgba(255,168,202,0.35)" }}>
+              <Heart size={19} color="#d76d96" fill="rgba(255,168,202,0.5)" strokeWidth={1.6} />
+            </div>
+            <div className="flex-1">
+              <p className="text-[16px] leading-[21px]" style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#1f1f1f" }}>
+                {REFLECTION_TITLE[mood]}
+              </p>
+              <p className="mt-1.5 text-[14px] leading-[18px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#5e5350" }}>
+                {REFLECTION_BODY[mood]}
+              </p>
+            </div>
+          </motion.div>
+
+          {/* card B — pattern insight with a soft mini-trend */}
+          <motion.div {...card(1)} className="mt-3 flex gap-3 rounded-[20px] p-4" style={{ backgroundImage: GRAD_LAVENDER }}>
+            <div className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-full" style={{ background: "rgba(167,139,202,0.22)" }}>
+              <Activity size={19} color="#8a72b8" strokeWidth={1.8} />
+            </div>
+            <div className="flex-1">
+              <p className="text-[13px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#1f1f1f" }}>
+                {topEmotion} · 4 of last 7 days
+              </p>
+              <p className="mt-0.5 text-[14px] leading-[18px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b6275" }}>
+                A recurring pattern, gently tracked for Dr. Patel.
+              </p>
+
+              {/* mini 7-day trend */}
+              <div className="mt-2.5 flex h-[26px] items-end gap-[5px]">
+                {TREND.map((h, i) => (
+                  <motion.div
+                    key={i}
+                    className="flex-1 rounded-full"
+                    style={{ background: h > 0.75 ? "rgba(255,168,202,0.85)" : "rgba(167,139,202,0.35)" }}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: `${Math.max(14, h * 100)}%`, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.6 + i * 0.06, ease: "easeOut" }}
+                  />
+                ))}
+              </div>
+
+              <motion.span
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 1.1, ease: "easeOut" }}
+                className="mt-2.5 inline-block rounded-[16px] px-2.5 py-1 text-[13px]"
+                style={{ background: "rgba(255,255,255,0.7)", color: "#7a6aa3", fontFamily: "'Quicksand:SemiBold', sans-serif" }}
+              >
+                Added to doctor brief
+              </motion.span>
+            </div>
+          </motion.div>
+
+          {/* card C — gentle action (lightest weight) */}
+          <motion.div {...card(2)} className="mt-4 flex gap-3 rounded-[18px] p-4" style={{ backgroundImage: GRAD_CREAM, opacity: 0.92 }}>
+            <div className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-full" style={{ background: "rgba(118,133,56,0.16)" }}>
+              <Leaf size={18} color="#778538" strokeWidth={1.7} />
+            </div>
+            <div className="flex-1">
+              <p className="text-[13px] tracking-[0.5px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7549" }}>
+                ONE THING FOR TODAY
+              </p>
+              <p className="mt-1 text-[14px] leading-[19px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#3f5932" }}>
+                {oneThing.title}
+              </p>
+              <p className="mt-1 text-[14px] leading-[18px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#647154" }}>
+                {oneThing.sub}
+              </p>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* stacked actions — clear primary / secondary hierarchy */}
+        <div className="flex flex-col gap-3 px-6 pb-[40px] pt-2">
+          <button
+            onClick={() => finish("insights")}
+            className="h-[48px] w-full rounded-[40px] text-[16px] active:scale-[0.98]"
+            style={{ background: PINK, color: GREEN, fontFamily: "'Quicksand:Bold', sans-serif", boxShadow: "0px 6px 18px -6px rgba(255,143,178,0.7)" }}
+          >
+            View Insights
+          </button>
+          <button
+            onClick={() => finish("home")}
+            className="h-[48px] w-full rounded-[40px] border-[1.5px] text-[16px] active:scale-[0.98]"
+            style={{ borderColor: "#778538", color: "#778538", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+          >
+            Back to Home
+          </button>
+        </div>
+      </motion.div>
+    );
+  }
+
+  /* ============================================================ INPUT STEPS */
+  const filled = Math.min(step + 1, SEGMENTS);
+
+  return (
+    <motion.div
+      className="absolute inset-0 z-[60] flex flex-col"
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 40 }}
+      transition={{ type: "spring", stiffness: 260, damping: 30 }}
+    >
+      {/* Figma onboarding gradient background */}
+      <svg className="absolute inset-0 size-full" style={{ zIndex: -1 }} fill="none" preserveAspectRatio="none" viewBox="0 0 402 874">
+        <g clipPath="url(#checkin-bg-clip)">
+          <rect fill="white" height="874" width="402" />
+          <rect fill="#E0EDC7" height="874" width="402" />
+          <g filter="url(#checkin-bg-blur)">
+            <ellipse cx="201" cy="441.5" fill="url(#checkin-bg-grad)" rx="201" ry="441.5" />
+          </g>
+        </g>
+        <defs>
+          <filter colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse" height="1083" id="checkin-bg-blur" width="602" x="-100" y="-100">
+            <feFlood floodOpacity="0" result="BackgroundImageFix" />
+            <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape" />
+            <feGaussianBlur result="effect1_foregroundBlur_80_1915" stdDeviation="50" />
+          </filter>
+          <radialGradient cx="0" cy="0" gradientTransform="translate(201 441.5) rotate(90) scale(441.5 201)" gradientUnits="userSpaceOnUse" id="checkin-bg-grad" r="1">
+            <stop stopColor="#FFA0B9" />
+            <stop offset="0.595737" stopColor="#FEE0E8" stopOpacity="0.8" />
+            <stop offset="1" stopColor="#FEE0E8" stopOpacity="0" />
+          </radialGradient>
+          <clipPath id="checkin-bg-clip">
+            <rect fill="white" height="874" width="402" />
+          </clipPath>
+        </defs>
+      </svg>
+      {/* header: label + progress */}
+      <div className="px-6 pt-[64px]">
+        <p className="text-[14px] tracking-[0.5px] text-left" style={{ color: GREEN, fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
+          DAILY CHECK-IN
+        </p>
+        <div className="mt-4 flex gap-1">
+          {Array.from({ length: SEGMENTS }).map((_, i) => (
+            <motion.div
+              key={i}
+              className="h-2 flex-1 rounded-full"
+              animate={{ backgroundColor: i < filled ? PINK : "rgba(125,125,125,0.3)" }}
+              transition={{ duration: 0.35, ease: "easeInOut" }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* scrollable step content */}
+      <div className="flex-1 overflow-y-auto px-6 pb-6 pt-5">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -16 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+          >
+            {/* ============ STEP 1 — weather */}
+            {step === 0 && (
+              <>
+                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
+                  If today was weather, what would it be?
+                </h2>
+                <p className="mt-1 text-[14px]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                  Just go with your gut. No right answer.
+                </p>
+
+                <div className="mt-4 flex flex-col gap-2">
+                  {WEATHER.map((w) => {
+                    const on = weather === w.v;
+                    return (
+                      <button
+                        key={w.v}
+                        onClick={() => setWeather(w.v)}
+                        className="flex w-full items-center gap-3 rounded-[16px] border px-4 py-3 text-left transition-colors duration-200"
+                        style={{ background: on ? "rgba(255,168,202,0.18)" : "#f5f5f5", borderColor: on ? GREEN : "transparent" }}
+                      >
+                        <span className="size-[40px] flex-none">
+                          <WeatherIcon kind={w.v} />
+                        </span>
+                        <span className="flex-1">
+                          <span className="block text-[14px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
+                            {w.v}
+                          </span>
+                          <span className="block text-[14px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#5b5b5b" }}>
+                            {w.desc}
+                          </span>
+                        </span>
+                        <span
+                          className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full"
+                          style={{ border: on ? "none" : "1px solid #5b5b5b", background: on ? GREEN : "transparent" }}
+                        >
+                          {on && <Check size={12} strokeWidth={3} color="#fff" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+
+            {/* ============ STEP 2 — emotions spider chart */}
+            {step === 1 && (
+              <>
+                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
+                  Does this feeling have more than one layer?
+                </h2>
+                <p className="mt-1 text-[14px]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                  Pick as many as feel true.
+                </p>
+                <div className="mt-4">
+                  <EmotionSpiderChart emotions={emotions} onToggle={(v) => toggle(emotions, setEmotions, v)} wheel />
+                </div>
+
+                {/* selected emotion chips (tap to remove) */}
+                {emotions.size > 0 && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {[...emotions].map((e) => (
+                      null
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* ============ STEP 3 — body map + concerns */}
+            {step === 2 && (
+              <>
+                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
+                  Where do you feel it in your body?
+                </h2>
+                <p className="mt-1 text-[14px] leading-[normal]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                  Tap any area that feels tense, heavy, painful, or tight.{"\n"}Skip if nothing stands out.
+                </p>
+
+                {/* body map — matches Figma 290×352px proportions */}
+                <div className="relative mx-auto mt-3" style={{ width: 290, height: 352 }}>
+                  <ImageWithFallback src={bodyMap} alt="Body map" className="h-full w-full object-contain" />
+                  {BODY_ZONES.map((z, i) => {
+                    const on = bodyAreas.has(z.v);
+                    return (
+                      <button
+                        key={z.v}
+                        onClick={() => toggle(bodyAreas, setBodyAreas, z.v)}
+                        className="absolute flex h-[44px] w-[44px] -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                        style={{ top: z.top, left: z.left }}
+                        aria-label={z.v}
+                      >
+                        {on ? (
+                          <motion.span
+                            className="rounded-full border-2 border-white"
+                            style={{ width: 14, height: 14, background: "#ffa8ca" }}
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                          />
+                        ) : (
+                          // pulsing hotspot hint — fades in/out so the user knows where to tap
+                          <motion.span
+                            className="rounded-full"
+                            style={{ width: 8, height: 8, background: "rgba(63,89,50,0.45)", boxShadow: "0 0 0 2px rgba(63,89,50,0.14)" }}
+                            animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0.75, 0.3] }}
+                            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: i * 0.22 }}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Physical concerns card (bleeding folded in) */}
+                <Card title="Any physical concerns?">
+                  {CONCERNS.map((c) => (
+                    <OptionRow
+                      key={c}
+                      label={c}
+                      shape="square"
+                      selected={concerns.has(c)}
+                      onClick={() => toggle(concerns, setConcerns, c)}
+                    />
+                  ))}
+                </Card>
+              </>
+            )}
+
+            {/* ============ STEP 4 — supporting your body */}
+            {step === 3 && (
+              <>
+                <h2 className="text-[18px] leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
+                  How have you been supporting your body today?
+                </h2>
+
+                <div className="mt-4 flex flex-col gap-3">
+                  <Card title="How many hours did you sleep?">
+                    {SLEEP.map((s) => (
+                      <OptionRow key={s} label={s} selected={sleep === s} onClick={() => setSleep(s)} />
+                    ))}
+                  </Card>
+
+                  <Card title="Water intake">
+                    <div className="flex items-center gap-2 pb-1">
+                      {Array.from({ length: 5 }).map((_, i) => {
+                        const fillIt = i < water;
+                        return (
+                          <motion.button
+                            key={i}
+                            onClick={() => setWater(i + 1)}
+                            whileTap={{ scale: 1.2 }}
+                            className="flex h-[40px] w-[40px] items-center justify-center rounded-full border"
+                            style={{ borderColor: "#5b5b5b" }}
+                            aria-label={`${i + 1} glasses`}
+                          >
+                            <Droplet size={22} color={fillIt ? PINK : "#6f8257"} fill={fillIt ? PINK : "transparent"} />
+                          </motion.button>
+                        );
+                      })}
+                    </div>
+                  </Card>
+
+                  <Card title="Meals eaten">
+                    {MEALS.map((m) => (
+                      <OptionRow key={m} label={m} selected={meals === m} onClick={() => setMeals(m)} />
+                    ))}
+                  </Card>
+
+                  <Card title="Did you take your vitamins?">
+                    {VITAMINS.map((v) => (
+                      <OptionRow key={v} label={v} selected={vitamins === v} onClick={() => setVitamins(v)} />
+                    ))}
+                  </Card>
+                </div>
+              </>
+            )}
+
+            {/* ============ STEP 5 — journal */}
+            {step === 4 && (
+              <>
+                <h2 className="text-[18px] italic leading-[26px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#1f1f1f" }}>
+                  Anything you want to add?
+                </h2>
+                <p className="mt-1 text-[14px]" style={{ color: "#5b5b5b", fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                  Optional. Just for you.
+                </p>
+                <textarea
+                  value={journal}
+                  onChange={(e) => setJournal(e.target.value)}
+                  placeholder="Anything your body or mind wants to say"
+                  className="mt-4 min-h-[160px] w-full rounded-[16px] border p-4 text-[14px] outline-none"
+                  style={{ background: "#fff", borderColor: "#ffd6e4", color: "#333", fontFamily: "'Quicksand:Regular', sans-serif" }}
+                />
+              </>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* fixed bottom button row */}
+      <div className="flex gap-3 px-6 pb-[40px] pt-2">
+        <button
+          onClick={back}
+          className="h-[48px] flex-1 rounded-[40px] border-[1.5px] text-[16px]"
+          style={{ borderColor: "#778538", color: "#778538", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+        >
+          Back
+        </button>
+        <button
+          onClick={next}
+          className="h-[48px] flex-1 rounded-[40px] text-[16px]"
+          style={{ background: PINK, color: GREEN, fontFamily: "'Quicksand:Bold', sans-serif" }}
+        >
+          {step === INPUTS - 1 ? "Done" : "Next"}
+        </button>
+      </div>
+    </motion.div>
+  );
+}

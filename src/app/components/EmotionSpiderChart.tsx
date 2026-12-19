@@ -80,10 +80,13 @@ export function EmotionSpiderChart({
               key={n.v}
               onClick={interactive ? () => onToggle?.(n.v) : undefined}
               disabled={!interactive}
-              className="flex items-center gap-2 rounded-[14px] pl-2.5 pr-2.5 py-2.5 text-left transition-all duration-150 active:scale-[0.97] overflow-hidden"
+              className="flex items-center gap-2 rounded-[14px] pl-2.5 pr-2.5 py-2.5 text-left transition-all duration-150 active:scale-[0.97] overflow-hidden backdrop-blur-[12px]"
               style={{
-                background: on ? "rgba(255,168,202,0.28)" : "rgba(199,213,158,0.22)",
-                border: `1.5px solid ${on ? "#ffa8ca" : "rgba(163,195,122,0.5)"}`,
+                background: on ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.42)",
+                border: `1.5px solid ${on ? "rgba(255,168,202,0.70)" : "rgba(255,255,255,0.62)"}`,
+                boxShadow: on
+                  ? "0 2px 12px rgba(255,168,202,0.18), inset 0 1px 0 rgba(255,255,255,0.75)"
+                  : "0 2px 8px rgba(63,89,50,0.06), inset 0 1px 0 rgba(255,255,255,0.70)",
               }}
             >
               <span

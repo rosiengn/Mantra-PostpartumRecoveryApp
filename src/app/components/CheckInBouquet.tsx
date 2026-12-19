@@ -90,7 +90,7 @@ export function CheckInBouquet({ count }: { count: number }) {
               src={LILIES[slot.color]}
               alt=""
               aria-hidden
-              className="pointer-events-none absolute bottom-[92px] left-1/2 h-[150px] w-[120px] object-contain"
+              className="pointer-events-none absolute bottom-[74px] left-1/2 h-[150px] w-[120px] object-contain"
               style={{ zIndex: slot.z, transformOrigin: "50% 100%" }}
               initial={
                 reduce

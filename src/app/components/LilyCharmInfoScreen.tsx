@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import type { ScreenProps } from "./screens";
-import charmImg from "figma:asset/f7ddb6bad6ef5ceaed263f4ecc44a1ba5976783f.png";
+import charmImg from "../../imports/Frame188/f7ddb6bad6ef5ceaed263f4ecc44a1ba5976783f.png";
 
 /* ─── Content ─────────────────────────────────────────────────────────────── */
 

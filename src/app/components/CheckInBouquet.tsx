@@ -90,16 +90,16 @@ export function CheckInBouquet({ count }: { count: number }) {
               src={LILIES[slot.color]}
               alt=""
               aria-hidden
-              className="pointer-events-none absolute bottom-[74px] left-1/2 h-[150px] w-[120px] object-contain"
+              className="pointer-events-none absolute bottom-[70px] left-1/2 h-[186px] w-[148px] object-contain"
               style={{ zIndex: slot.z, transformOrigin: "50% 100%" }}
               initial={
                 reduce
-                  ? { opacity: 1, x: slot.x - 60, y: 0, rotate: slot.rotate, scale: slot.scale }
-                  : { opacity: 0, x: slot.x - 60, y: 26, rotate: slot.rotate, scale: slot.scale * 0.6 }
+                  ? { opacity: 1, x: slot.x - 74, y: 0, rotate: slot.rotate, scale: slot.scale }
+                  : { opacity: 0, x: slot.x - 74, y: 26, rotate: slot.rotate, scale: slot.scale * 0.6 }
               }
               animate={{
                 opacity: 1,
-                x: slot.x - 60,
+                x: slot.x - 74,
                 y: 0,
                 rotate: slot.rotate,
                 scale: slot.scale,

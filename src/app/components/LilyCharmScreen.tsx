@@ -5,39 +5,45 @@ import charmImg from "../../imports/Frame188-2/b981e84a14ee43f299a41cfe5c249e805
 
 type CharmStep = "idle" | "scanning" | "found" | "connecting" | "connected";
 
-/* ─── Soft background ─────────────────────────────────────────────────────── */
+/* ─── Background ──────────────────────────────────────────────────────────── */
 
 function CharmBg() {
   return (
     <>
-      {/* Warm cream-to-blush gradient base */}
+      {/* Sage green base — matches rest of onboarding */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(160deg, #fdf6f0 0%, #fff0f5 55%, #fde7ee 100%)",
-        }}
+        style={{ background: "#e2ecc9" }}
       />
-      {/* Soft centred blush radial bloom */}
+      {/* Pink radial bloom centred behind charm */}
       <div
         className="absolute pointer-events-none"
         style={{
-          width: 360,
-          height: 360,
-          top: 160,
+          width: 420,
+          height: 420,
+          top: 120,
           left: "50%",
           transform: "translateX(-50%)",
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(255,168,202,0.20) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(255,168,202,0.22) 0%, transparent 68%)",
         }}
       />
-      {/* Subtle noise texture overlay */}
+      {/* Subtle green tint at bottom */}
+      <div
+        className="absolute bottom-0 left-0 right-0 pointer-events-none"
+        style={{
+          height: 240,
+          background:
+            "linear-gradient(0deg, rgba(63,89,50,0.07) 0%, transparent 100%)",
+        }}
+      />
+      {/* Noise grain */}
       <svg
         className="absolute inset-0 size-full pointer-events-none opacity-[0.03]"
         aria-hidden
       >
-        <filter id="noise">
+        <filter id="charm-noise">
           <feTurbulence
             type="fractalNoise"
             baseFrequency="0.65"
@@ -45,7 +51,7 @@ function CharmBg() {
             stitchTiles="stitch"
           />
         </filter>
-        <rect width="100%" height="100%" filter="url(#noise)" />
+        <rect width="100%" height="100%" filter="url(#charm-noise)" />
       </svg>
     </>
   );
@@ -54,9 +60,17 @@ function CharmBg() {
 /* ─── Ripple rings (scanning / connecting) ────────────────────────────────── */
 
 function CharmRings({ phase }: { phase: "scanning" | "found" | "connecting" }) {
-  const color =
-    phase === "connecting" ? "rgba(255,168,202,0.75)" : "rgba(220,140,165,0.55)";
   const speed = phase === "connecting" ? 1.4 : 2.6;
+
+  const ringColors = [
+    phase === "connecting"
+      ? "rgba(142,196,122,0.65)"
+      : "rgba(63,89,50,0.30)",
+    "rgba(255,168,202,0.55)",
+    phase === "connecting"
+      ? "rgba(255,168,202,0.75)"
+      : "rgba(142,196,122,0.40)",
+  ];
 
   return (
     <>
@@ -67,7 +81,7 @@ function CharmRings({ phase }: { phase: "scanning" | "found" | "connecting" }) {
           style={{
             width: 130 + i * 60,
             height: 130 + i * 60,
-            border: `1.5px solid ${color}`,
+            border: `1.5px solid ${ringColors[i]}`,
             top: "50%",
             left: "50%",
             transform: "translate(-50%, -50%)",
@@ -90,21 +104,38 @@ function CharmRings({ phase }: { phase: "scanning" | "found" | "connecting" }) {
 
 function ConnectedRing() {
   return (
-    <motion.div
-      className="absolute rounded-full pointer-events-none"
-      style={{
-        width: 240,
-        height: 240,
-        border: "2px solid rgba(255,168,202,0.55)",
-        top: "50%",
-        left: "50%",
-        transform: "translate(-50%, -50%)",
-        boxShadow: "0 0 32px 8px rgba(255,168,202,0.18)",
-      }}
-      initial={{ scale: 0.75, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.22, 0.8, 0.36, 1] }}
-    />
+    <>
+      <motion.div
+        className="absolute rounded-full pointer-events-none"
+        style={{
+          width: 248,
+          height: 248,
+          border: "2px solid rgba(142,196,122,0.55)",
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+          boxShadow:
+            "0 0 28px 6px rgba(142,196,122,0.16), 0 0 10px 2px rgba(255,168,202,0.14)",
+        }}
+        initial={{ scale: 0.75, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.7, ease: [0.22, 0.8, 0.36, 1] }}
+      />
+      <motion.div
+        className="absolute rounded-full pointer-events-none"
+        style={{
+          width: 196,
+          height: 196,
+          border: "1px solid rgba(255,168,202,0.35)",
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+        }}
+        initial={{ scale: 0.75, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 0.8, 0.36, 1] }}
+      />
+    </>
   );
 }
 
@@ -122,7 +153,7 @@ function StateLabel({ step }: { step: CharmStep }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             className="text-[14px] text-center"
-            style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#c0899a" }}
+            style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b7a4a" }}
           >
             Hold your charm nearby to begin
           </motion.p>
@@ -136,7 +167,7 @@ function StateLabel({ step }: { step: CharmStep }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.32 }}
             className="text-[15px] text-center"
-            style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#9a5a70" }}
+            style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#3f5932" }}
           >
             Searching for your charm…
           </motion.p>
@@ -154,7 +185,7 @@ function StateLabel({ step }: { step: CharmStep }) {
             <span style={{ fontSize: 16 }}>🌸</span>
             <p
               className="text-[15px]"
-              style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#9a5a70" }}
+              style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#3f5932" }}
             >
               Charm found nearby
             </p>
@@ -171,7 +202,7 @@ function StateLabel({ step }: { step: CharmStep }) {
           >
             <p
               className="text-[15px]"
-              style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#9a5a70" }}
+              style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#3f5932" }}
             >
               Connecting
             </p>
@@ -179,7 +210,7 @@ function StateLabel({ step }: { step: CharmStep }) {
               <motion.span
                 key={i}
                 className="block w-[6px] h-[6px] rounded-full"
-                style={{ background: "#ffa8ca" }}
+                style={{ background: "#8ec47a" }}
                 animate={{ opacity: [0.25, 1, 0.25] }}
                 transition={{ duration: 1, delay: i * 0.22, repeat: Infinity }}
               />
@@ -201,7 +232,7 @@ function StateLabel({ step }: { step: CharmStep }) {
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 320, damping: 18, delay: 0.1 }}
               className="flex items-center justify-center w-[22px] h-[22px] rounded-full flex-shrink-0"
-              style={{ background: "#ffa8ca" }}
+              style={{ background: "#5a8a3f" }}
             >
               <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
                 <path d="M1 4.5L4 7.5L10 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -209,7 +240,7 @@ function StateLabel({ step }: { step: CharmStep }) {
             </motion.span>
             <p
               className="text-[15px]"
-              style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#7a3a52" }}
+              style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#274418" }}
             >
               Your lily charm is now connected.
             </p>
@@ -251,20 +282,22 @@ export function LilyCharmScreen({ goHome, next }: ScreenProps) {
           className="text-[12px] uppercase tracking-[1.4px] mb-2"
           style={{
             fontFamily: "'Quicksand:SemiBold', sans-serif",
-            color: "#c4899a",
+            color: "#6b7a4a",
           }}
-        >Your MANTRA companion</p>
+        >
+          Your MANTRA companion
+        </p>
         <h1
           className="text-[27px] leading-[32px]"
-          style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#3a2228" }}
+          style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#274418" }}
         >
           Connect your lily charm
         </h1>
         <p
-          className="mt-2 text-[14px] leading-[20px]"
+          className="text-[14px] leading-[20px]"
           style={{
             fontFamily: "'Quicksand:Regular', sans-serif",
-            color: "#7a5060",
+            color: "#4a5e36",
             maxWidth: 272,
             margin: "8px auto 0",
           }}
@@ -307,10 +340,10 @@ export function LilyCharmScreen({ goHome, next }: ScreenProps) {
               height: "100%",
               objectFit: "contain",
               filter: isConnected
-                ? "drop-shadow(0 0 20px rgba(255,168,202,0.65)) drop-shadow(0 6px 18px rgba(180,80,110,0.28))"
+                ? "drop-shadow(0 0 18px rgba(142,196,122,0.55)) drop-shadow(0 0 10px rgba(255,168,202,0.45)) drop-shadow(0 8px 18px rgba(63,89,50,0.22))"
                 : isActive
-                  ? "drop-shadow(0 0 10px rgba(255,168,202,0.40)) drop-shadow(0 8px 18px rgba(180,80,110,0.22))"
-                  : "drop-shadow(0 10px 22px rgba(180,80,110,0.20))",
+                  ? "drop-shadow(0 0 10px rgba(255,168,202,0.40)) drop-shadow(0 8px 18px rgba(63,89,50,0.18))"
+                  : "drop-shadow(0 10px 22px rgba(63,89,50,0.18))",
               transition: "filter 0.9s ease",
             }}
           />
@@ -339,10 +372,10 @@ export function LilyCharmScreen({ goHome, next }: ScreenProps) {
                   onClick={startPairing}
                   className="w-full h-[56px] rounded-[40px] text-[17px] active:scale-[0.97] transition-transform"
                   style={{
-                    background: "#ffa8ca",
-                    color: "#3a2228",
+                    background: "#ff92bc",
+                    color: "#2d4422",
                     fontFamily: "'Quicksand:Bold', sans-serif",
-                    boxShadow: "0 4px 20px rgba(255,168,202,0.45)",
+                    boxShadow: "0 4px 20px rgba(255,140,175,0.42)",
                   }}
                 >
                   Find my charm
@@ -352,7 +385,7 @@ export function LilyCharmScreen({ goHome, next }: ScreenProps) {
                 onClick={goHome}
                 className="text-[14px] py-2 active:opacity-60 transition-opacity"
                 style={{
-                  color: "#c0899a",
+                  color: "#6b7a4a",
                   fontFamily: "'Quicksand:Regular', sans-serif",
                 }}
               >
@@ -371,15 +404,16 @@ export function LilyCharmScreen({ goHome, next }: ScreenProps) {
               <div
                 className="rounded-[18px] px-5 py-4 w-full text-center"
                 style={{
-                  background: "rgba(255,240,245,0.65)",
-                  border: "1px solid rgba(255,168,202,0.28)",
+                  background: "rgba(220,237,195,0.65)",
+                  border: "1.5px solid rgba(142,196,122,0.40)",
+                  boxShadow: "0 2px 12px rgba(63,89,50,0.07)",
                 }}
               >
                 <p
                   className="text-[14px] leading-[21px]"
                   style={{
                     fontFamily: "'Quicksand:Regular', sans-serif",
-                    color: "#7a5060",
+                    color: "#3f5932",
                   }}
                 >
                   It will gently support you throughout your day.
@@ -388,7 +422,7 @@ export function LilyCharmScreen({ goHome, next }: ScreenProps) {
                   className="text-[13px] leading-[19px] mt-1"
                   style={{
                     fontFamily: "'Lato:Medium Italic', sans-serif",
-                    color: "#b07a8a",
+                    color: "#5a7040",
                     fontStyle: "italic",
                   }}
                 >
@@ -400,10 +434,10 @@ export function LilyCharmScreen({ goHome, next }: ScreenProps) {
                 onClick={next}
                 className="w-full h-[56px] rounded-[40px] text-[17px] active:scale-[0.97] transition-transform"
                 style={{
-                  background: "#ffa8ca",
-                  color: "#3a2228",
+                  background: "#ff92bc",
+                  color: "#2d4422",
                   fontFamily: "'Quicksand:Bold', sans-serif",
-                  boxShadow: "0 4px 20px rgba(255,168,202,0.40)",
+                  boxShadow: "0 4px 20px rgba(255,140,175,0.40)",
                 }}
               >
                 See how it works →

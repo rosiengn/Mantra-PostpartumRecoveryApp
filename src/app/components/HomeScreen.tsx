@@ -206,14 +206,11 @@ export function HomeScreen({
   // check-in bouquet — one flower per unique day checked in during the current
   // week (max 7), deduped so same-day resubmits never add a flower. Resets on a
   // new week. This is a warm record of check-ins only, not a recovery score.
-  const [bouquet, setBouquet] = useState<{ week: string; days: string[] }>(() =>
-    checkIn
-      ? {
-          week: weekId(new Date()),
-          days: seedWeekDays(Math.min(Math.max(gs.insightState.consistencyDays, 1), WEEK_MAX)),
-        }
-      : { week: weekId(new Date()), days: [] },
-  );
+  const [bouquet, setBouquet] = useState<{ week: string; days: string[] }>(() => ({
+    week: weekId(new Date()),
+    // prototype: start with 3 flowers so the next check-in makes it 4
+    days: seedWeekDays(3),
+  }));
 
   // each completed check-in adds one flower (the mount check-in is already seeded)
   const lastCheckIn = useRef(checkIn);
@@ -229,8 +226,7 @@ export function HomeScreen({
     });
   }, [checkIn]);
 
-  // prototype: always show at least 3 flowers in the vase
-  const bouquetCount = Math.min(Math.max(bouquet.days.length, 3), WEEK_MAX);
+  const bouquetCount = Math.min(bouquet.days.length, WEEK_MAX);
 
   // greeting warm line: state-driven once a check-in exists, else week-range copy
   const warmLine = checkIn ? gs.reflection : weekSentence(weeks);

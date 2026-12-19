@@ -79,7 +79,7 @@ export function CheckInBouquet({ count }: { count: number }) {
           src={vaseImg}
           alt=""
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-1/2 h-[150px] w-[150px] -translate-x-1/2 object-contain"
+          className="pointer-events-none absolute bottom-0 left-1/2 h-[124px] w-[124px] -translate-x-1/2 object-contain"
         />
 
         {/* LAYER 2 — lilies with stems */}
@@ -119,7 +119,7 @@ export function CheckInBouquet({ count }: { count: number }) {
           src={vaseImg}
           alt=""
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-1/2 h-[150px] w-[150px] -translate-x-1/2 object-contain"
+          className="pointer-events-none absolute bottom-0 left-1/2 h-[124px] w-[124px] -translate-x-1/2 object-contain"
           style={{ zIndex: 10, clipPath: "inset(24% 0 0 0)" }}
         />
       </div>

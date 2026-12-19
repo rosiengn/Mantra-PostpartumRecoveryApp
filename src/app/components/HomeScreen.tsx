@@ -22,7 +22,7 @@ import lilyBud from "../../imports/image-1.png";
 import lilyOpen from "../../imports/image-2.png";
 import lilyDroop from "../../imports/image-3.png";
 import lilyFull from "../../imports/image-4.png";
-import { type UserData, weeksPostpartum } from "./screens";
+import { type UserData, weeksPostpartum, computeAppointment } from "./screens";
 import { type CheckInData, buildGlobalState } from "../lib/emotionalState";
 
 const NAV_H = 76;
@@ -165,6 +165,7 @@ export function HomeScreen({
 
   const isMother = role === "mother";
   const rc = HOME_COPY[role]; // role-specific home copy
+  const homeAppt = computeAppointment(data.appointmentDate);
 
   // single shared model — HomeUI = f(globalState)
   const gs = useMemo(
@@ -221,8 +222,8 @@ export function HomeScreen({
             <feGaussianBlur result="effect1" stdDeviation="50" />
           </filter>
           <radialGradient cx="0" cy="0" gradientTransform="translate(201 441.5) rotate(90) scale(441.5 201)" gradientUnits="userSpaceOnUse" id="hs-bg-grad" r="1">
-            <stop stopColor="#FFA0B9" />
-            <stop offset="0.595737" stopColor="#FEE0E8" stopOpacity="0.8" />
+            <stop stopColor="#FFA0B9" stopOpacity="0.38" />
+            <stop offset="0.595737" stopColor="#FEE0E8" stopOpacity="0.22" />
             <stop offset="1" stopColor="#FEE0E8" stopOpacity="0" />
           </radialGradient>
         </defs>
@@ -384,7 +385,7 @@ export function HomeScreen({
               <motion.button
                 key="checkin-cta"
                 onClick={() => (isMother ? setSheet("checkin") : setSheet("observe"))}
-                className="mt-4 h-[56px] w-full rounded-[14px] text-[16px] text-[#2d4422] active:scale-[0.98]"
+                className="mt-4 h-[56px] w-full rounded-[14px] text-[16px] text-[#2d4422] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
                 style={{ background: "#ff92bc", fontFamily: "'Quicksand:Bold', sans-serif", boxShadow: "0px 4px 18px rgba(255,140,175,0.45)" }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -397,18 +398,40 @@ export function HomeScreen({
           </AnimatePresence>
 
           {/* ============================== SECTION 5 — quick access cards */}
-          <div className="mt-4 flex items-stretch gap-2">
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            {/* Calm mode */}
             <QuickCard
               icon={<Wind size={24} color="#3f5932" />}
-              label="Need a moment?"
+              label="Calm mode"
               onClick={() => setOverlay("calm")}
             />
-            <QuickCard icon={<Calendar size={24} color="#3f5932" />} label="Next appointment" />
+            {/* Appointment */}
             <QuickCard
-              avatar="https://images.unsplash.com/photo-1480455624313-e29b44bbfde1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxtYW4lMjBwb3J0cmFpdCUyMHByb2ZpbGV8ZW58MXx8fHwxNzgxNjM5NTcwfDA&ixlib=rb-4.1.0&q=80&w=1080"
-              label="Abu is here"
-              onClick={() => setOverlay("sos")}
+              icon={<Calendar size={24} color="#3f5932" />}
+              label="Next appointment"
+              sublabel={homeAppt ? `${homeAppt.month} ${homeAppt.day}` : undefined}
             />
+            {/* Support — full width */}
+            <button
+              onClick={() => setOverlay("sos")}
+              className="col-span-2 flex min-h-[44px] items-center gap-3 rounded-[12px] px-4 py-3 text-left active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
+              style={{ background: "#f7fbf2", border: "1.5px solid #8ec47a", boxShadow: "0 1px 6px rgba(63,89,50,0.08)" }}
+            >
+              <img
+                src="https://images.unsplash.com/photo-1480455624313-e29b44bbfde1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxtYW4lMjBwb3J0cmFpdCUyMHByb2ZpbGV8ZW58MXx8fHwxNzgxNjM5NTcwfDA&ixlib=rb-4.1.0&q=80&w=1080"
+                alt="Abu"
+                className="h-9 w-9 shrink-0 rounded-full object-cover"
+              />
+              <div className="flex-1 min-w-0">
+                <p className="text-[14px] text-[#3a5228]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}>
+                  Abu is here
+                </p>
+                <p className="text-[12px] text-[#5c7248]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
+                  Reach out for support
+                </p>
+              </div>
+              <ChevronRight size={18} color="#5c7248" aria-hidden />
+            </button>
           </div>
 
           {/* ============================== SECTION 6 — your circle */}
@@ -465,7 +488,7 @@ export function HomeScreen({
           {/* ============================== SECTION 7 — "I need support now" CTA */}
           <button
             onClick={() => setOverlay("sos")}
-            className="mt-6 flex w-full items-center gap-3 rounded-[16px] p-3 text-left active:scale-[0.99]"
+            className="mt-6 flex min-h-[44px] w-full items-center gap-3 rounded-[16px] p-3 text-left active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c0507e] focus-visible:ring-offset-2"
             style={{
               backgroundImage: "linear-gradient(103deg, rgb(250,226,222) 0%, rgb(253,244,237) 100%)",
               border: "1.5px solid #ff8db0",
@@ -704,32 +727,36 @@ function RoleChip({ role, onOpen }: { role: Role; onOpen: () => void }) {
 
 function QuickCard({
   icon,
-  avatar,
   label,
+  sublabel,
   onClick,
 }: {
   icon?: React.ReactNode;
-  avatar?: string;
   label: string;
+  sublabel?: string;
   onClick?: () => void;
 }) {
   return (
     <button
       onClick={onClick}
-      className="flex flex-1 flex-col items-center gap-1.5 rounded-[12px] p-[14px] active:scale-[0.97]"
+      className="flex min-h-[44px] flex-col items-center justify-center gap-1.5 rounded-[12px] px-3 py-[14px] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
       style={{ background: "#f7fbf2", border: "1.5px solid #8ec47a", boxShadow: "0 1px 6px rgba(63,89,50,0.08)" }}
     >
-      {avatar ? (
-        <img src={avatar} alt="" className="h-9 w-9 rounded-full object-cover" />
-      ) : (
-        <div className="flex h-6 w-6 items-center justify-center">{icon}</div>
-      )}
+      <div className="flex h-6 w-6 items-center justify-center">{icon}</div>
       <span
         className="text-center text-[13px] leading-tight text-[#3a5228]"
         style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
       >
         {label}
       </span>
+      {sublabel && (
+        <span
+          className="text-center text-[12px] leading-tight text-[#5c7248]"
+          style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
+        >
+          {sublabel}
+        </span>
+      )}
     </button>
   );
 }

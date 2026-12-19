@@ -671,24 +671,10 @@ export function CheckInFlow({
                     ))}
                   </Card>
 
-                  <Card title="Water intake">
-                    <div className="flex items-center gap-2 pb-1">
-                      {Array.from({ length: 5 }).map((_, i) => {
-                        const fillIt = i < water;
-                        return (
-                          <motion.button
-                            key={i}
-                            onClick={() => setWater(i + 1)}
-                            whileTap={{ scale: 1.2 }}
-                            className="flex h-[40px] w-[40px] items-center justify-center rounded-full border"
-                            style={{ borderColor: "#5b5b5b" }}
-                            aria-label={`${i + 1} glasses`}
-                          >
-                            <Droplet size={22} color={fillIt ? PINK : "#6f8257"} fill={fillIt ? PINK : "transparent"} />
-                          </motion.button>
-                        );
-                      })}
-                    </div>
+                  <Card title="Were you able to stay hydrated today?">
+                    {["Yes", "Mostly", "It was difficult"].map((opt) => (
+                      <OptionRow key={opt} label={opt} selected={water === (opt === "Yes" ? 5 : opt === "Mostly" ? 3 : 1)} onClick={() => setWater(opt === "Yes" ? 5 : opt === "Mostly" ? 3 : 1)} />
+                    ))}
                   </Card>
 
                   <Card title="Meals eaten">

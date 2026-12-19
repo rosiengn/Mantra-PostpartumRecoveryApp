@@ -530,14 +530,7 @@ export function CheckInFlow({
                       >
                         <span className="flex h-[40px] w-[40px] flex-none items-center justify-center">
                           {w.v === "Partly sunny" ? (
-                            <span className="relative flex items-center justify-center" style={{ width: 32, height: 32 }}>
-                              <span className="absolute" style={{ top: 0, left: 0 }}>
-                                <CrayonIcon name="sun" size={22} color={on ? "#c0507e" : undefined} />
-                              </span>
-                              <span className="absolute" style={{ bottom: 0, right: 0 }}>
-                                <CrayonIcon name="cloudy" size={22} color={on ? "#c0507e" : undefined} />
-                              </span>
-                            </span>
+                            <CrayonIcon name="cloudy" size={32} color={on ? "#c0507e" : "#f5b731"} />
                           ) : (
                             <CrayonIcon name={w.icon} size={32} color={on ? "#c0507e" : undefined} />
                           )}

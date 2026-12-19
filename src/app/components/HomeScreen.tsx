@@ -663,9 +663,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
     <p
       className="mb-2 mt-6 text-[18px] text-black"
       style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
-    >
-      {children}
-    </p>
+    >&nbsp;&nbsp;{children}</p>
   );
 }
 

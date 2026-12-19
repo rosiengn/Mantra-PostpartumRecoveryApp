@@ -512,15 +512,15 @@ function InsightCard({ card, enough, onOpen }: { card: InsightCardData; enough: 
       className="relative flex h-[212px] flex-col overflow-hidden rounded-[20px] p-4 text-left active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
       style={{ background: CREAM, boxShadow: CARD_SHADOW }}
     >
-      {/* decorative cropped crayon flower — behind the content */}
+      {/* decorative cropped crayon flower — behind the content, cropped into the top-right */}
       <img
         src={card.flower}
         alt=""
         aria-hidden
-        className="pointer-events-none absolute -right-5 -top-4 h-[104px] w-[104px] object-contain"
+        className="pointer-events-none absolute -right-7 -top-7 h-[150px] w-[150px] object-contain"
         style={{ zIndex: 0 }}
       />
-      <div className="relative" style={{ zIndex: 1 }}>
+      <div className="relative pr-[56px]" style={{ zIndex: 1 }}>
         <p className="text-[14px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: SAGE }}>
           {card.label}
         </p>

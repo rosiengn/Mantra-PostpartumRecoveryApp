@@ -484,6 +484,7 @@ export function HomeScreen({
                 "💬": "message",  "🛒": "checklist", "📞": "phone",
                 "💌": "message",  "🍱": "plate",     "👁️": "neutral",
                 "☕": "teacup",   "❤️": "heart",     "🌸": "flower",
+                "🌳": "walk",    "🧘": "stretch",
               };
               return homeSuggestions.slice(0, 4).map((h, i) => {
                 const iconName = EMOJI_ICON[h.icon];

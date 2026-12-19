@@ -241,8 +241,12 @@ function PostCard({
 
   return (
     <div
-      className="rounded-[20px] p-4 flex flex-col gap-3"
-      style={{ background: "linear-gradient(106deg, #fffadd 0%, #f8f1f0 100%)", boxShadow: CARD_SHADOW }}
+      className="rounded-[20px] p-4 flex flex-col gap-3 backdrop-blur-[14px]"
+      style={{
+        background: "rgba(255,255,255,0.52)",
+        boxShadow: "0 4px 24px rgba(63,89,50,0.08), inset 0 1px 0 rgba(255,255,255,0.72)",
+        border: "1px solid rgba(255,255,255,0.60)",
+      }}
     >
       {/* header */}
       <div className="flex items-center gap-3">

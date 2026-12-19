@@ -133,7 +133,7 @@ export function SplashWelcome() {
       {/* ---- Title: optically centered on screen, aligned to the card ---- */}
       <div className="absolute flex justify-center left-0 top-[247px] w-full">
         <p
-          className="leading-[normal] not-italic text-[#426e55] text-[66.6px] text-shadow-[0px_4px_4px_rgba(0,0,0,0.25)] whitespace-nowrap mx-[0px] my-[34px]"
+          className="leading-[normal] not-italic text-[#426e55] text-[66.6px] text-shadow-[0px_4px_4px_rgba(0,0,0,0.25)] whitespace-nowrap mx-[0px] my-[25px]"
           style={{
             fontFamily: "'Radon', serif",
             fontWeight: 500,

@@ -736,10 +736,31 @@ function TrendsTab({
         Patterns across your recent check-ins.
       </p>
 
+      {/* date-range selector */}
+      <div className="mt-3">
+        <WeekPickerPill />
+      </div>
+      <p className="mt-2 text-[14px] text-[#6b7549]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+        {enough ? `Based on ${checkInCount} check-ins.` : "Keep checking in to reveal patterns."}
+      </p>
+
+      {!isMother && (
+        <p className="mt-2 text-[13px] leading-[1.5] text-[#6b7549]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+          You&rsquo;re viewing only what {gs.user.name.split(" ")[0]} has chosen to share. Private details stay private.
+        </p>
+      )}
+
+      {/* 2×2 insight grid */}
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        {cards.map((card) => (
+          <InsightCard key={card.id} card={card} enough={enough} onOpen={() => setOpenCard(card.id)} />
+        ))}
+      </div>
+
       {/* suggested focus banner → stage guide */}
       {onGoToStage && (
         <div
-          className="mt-3 rounded-[18px] px-4 py-3.5"
+          className="mt-4 rounded-[18px] px-4 py-3.5"
           style={{ background: "linear-gradient(120deg, #f6f8ee 0%, #fbf0f3 100%)", border: "1px solid rgba(119,133,56,0.18)" }}
         >
           <p className="text-[12px] uppercase tracking-[0.6px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: SAGE_LIGHT }}>
@@ -763,27 +784,6 @@ function TrendsTab({
           </button>
         </div>
       )}
-
-      {/* date-range selector */}
-      <div className="mt-3">
-        <WeekPickerPill />
-      </div>
-      <p className="mt-2 text-[14px] text-[#6b7549]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
-        {enough ? `Based on ${checkInCount} check-ins.` : "Keep checking in to reveal patterns."}
-      </p>
-
-      {!isMother && (
-        <p className="mt-2 text-[13px] leading-[1.5] text-[#6b7549]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
-          You&rsquo;re viewing only what {gs.user.name.split(" ")[0]} has chosen to share. Private details stay private.
-        </p>
-      )}
-
-      {/* 2×2 insight grid */}
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        {cards.map((card) => (
-          <InsightCard key={card.id} card={card} enough={enough} onOpen={() => setOpenCard(card.id)} />
-        ))}
-      </div>
 
       <AnimatePresence>
         {activeCard && !activeCard.locked && enough && (

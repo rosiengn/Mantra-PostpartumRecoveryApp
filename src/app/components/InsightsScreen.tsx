@@ -538,7 +538,7 @@ function InsightCard({ card, enough, onOpen }: { card: InsightCardData; enough: 
             </p>
           </>
         ) : (
-          <p className="mt-2 text-[12px] leading-[17px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+          <p className="mt-2 text-[12px] leading-[17px] text-[#5c6747] max-w-[90px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
             Keep checking in to reveal patterns.
           </p>
         )}

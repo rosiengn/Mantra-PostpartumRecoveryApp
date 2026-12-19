@@ -106,7 +106,7 @@ export function EmotionSpiderChart({
                 {n.v}
               </span>
               <span
-                className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full transition-all duration-150"
+                className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] transition-all duration-150"
                 style={{
                   background: on ? "#ffa8ca" : "transparent",
                   border: `1.5px solid ${on ? "#ffa8ca" : "#bbb"}`,

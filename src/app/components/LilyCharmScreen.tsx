@@ -222,7 +222,7 @@ function StateLabel({ step }: { step: CharmStep }) {
 
 /* ─── Main component ──────────────────────────────────────────────────────── */
 
-export function LilyCharmScreen({ goHome }: ScreenProps) {
+export function LilyCharmScreen({ goHome, next }: ScreenProps) {
   const [step, setStep] = useState<CharmStep>("idle");
 
   const startPairing = () => {
@@ -397,7 +397,7 @@ export function LilyCharmScreen({ goHome }: ScreenProps) {
               </div>
 
               <button
-                onClick={goHome}
+                onClick={next}
                 className="w-full h-[56px] rounded-[40px] text-[17px] active:scale-[0.97] transition-transform"
                 style={{
                   background: "#ffa8ca",
@@ -406,7 +406,7 @@ export function LilyCharmScreen({ goHome }: ScreenProps) {
                   boxShadow: "0 4px 20px rgba(255,168,202,0.40)",
                 }}
               >
-                Enter your space →
+                See how it works →
               </button>
             </motion.div>
           )}

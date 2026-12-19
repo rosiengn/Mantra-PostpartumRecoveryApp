@@ -5,6 +5,7 @@ import { PhoneFrame } from "./components/PhoneFrame";
 import { HomeScreen } from "./components/HomeScreen";
 import { PairingFlow } from "./components/PairingFlow";
 import { LilyCharmScreen } from "./components/LilyCharmScreen";
+import { LilyCharmInfoScreen } from "./components/LilyCharmInfoScreen";
 import type { CheckInData } from "./lib/emotionalState";
 import {
   type ScreenProps,
@@ -37,6 +38,7 @@ const FLOW: Array<(p: ScreenProps) => JSX.Element> = [
   CornerScreen2,      // 7 — bar: 6/6
   ReadyScreen2,       // 8 — no progress bar
   LilyCharmScreen,    // 9 — no progress bar (companion pairing)
+  LilyCharmInfoScreen, // 10 — no progress bar (how it works)
 ];
 
 const TOTAL_STEPS = 6; // segments in the progress bar

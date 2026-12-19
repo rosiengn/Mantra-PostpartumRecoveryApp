@@ -21,19 +21,19 @@ const MAX_FLOWERS = 7;
  * purely decorative arrangement.
  */
 const SLOTS: {
-  x: number; // horizontal offset from vase centre (px)
-  rotate: number; // fan rotation (deg)
+  x: number; // small horizontal jitter from the shared neck pivot (px)
+  rotate: number; // fan rotation (deg) — spreads the heads, bases stay converged
   scale: number;
   z: number;
   color: number; // index into LILIES
 }[] = [
   { x: 0, rotate: 0, scale: 1.0, z: 3, color: 0 },
-  { x: -34, rotate: -15, scale: 0.9, z: 2, color: 1 },
-  { x: 34, rotate: 14, scale: 0.92, z: 2, color: 3 },
-  { x: -58, rotate: -25, scale: 0.8, z: 1, color: 2 },
-  { x: 56, rotate: 23, scale: 0.82, z: 1, color: 0 },
-  { x: -18, rotate: -7, scale: 1.03, z: 4, color: 3 },
-  { x: 22, rotate: 8, scale: 1.05, z: 5, color: 1 },
+  { x: -5, rotate: -21, scale: 0.92, z: 2, color: 1 },
+  { x: 6, rotate: 19, scale: 0.94, z: 2, color: 2 },
+  { x: -9, rotate: -41, scale: 0.82, z: 1, color: 3 },
+  { x: 9, rotate: 33, scale: 0.84, z: 1, color: 0 },
+  { x: -4, rotate: -10, scale: 1.02, z: 4, color: 2 },
+  { x: 5, rotate: 11, scale: 1.04, z: 5, color: 1 },
 ];
 
 export function CheckInBouquet({ count }: { count: number }) {
@@ -90,7 +90,7 @@ export function CheckInBouquet({ count }: { count: number }) {
               src={LILIES[slot.color]}
               alt=""
               aria-hidden
-              className="pointer-events-none absolute bottom-[95px] left-1/2 h-[150px] w-[120px] object-contain"
+              className="pointer-events-none absolute bottom-[112px] left-1/2 h-[150px] w-[120px] object-contain"
               style={{ zIndex: slot.z, transformOrigin: "50% 100%" }}
               initial={
                 reduce

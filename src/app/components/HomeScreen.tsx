@@ -479,30 +479,47 @@ export function HomeScreen({
           <SectionTitle>{rc.helpTitle}</SectionTitle>
           <div className="flex gap-2">
             {homeSuggestions.slice(0, 4).map((h, i) => (
-              <motion.button
-                key={`${role}-${h.label}`}
-                className="flex h-[90px] flex-1 flex-col items-center justify-center gap-1 rounded-[8px] border border-[#b5d1a6] bg-[#fdfbf7] px-1 active:scale-[0.97]"
-                aria-label={h.label}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: "easeInOut", delay: i * 0.05 }}
-              >
-                <span className="text-[22px] leading-none">{h.icon}</span>
-                <span
-                  className="text-center text-[14px] leading-tight text-[#3f5932]"
-                  style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
-                >
-                  {h.label}
-                </span>
-                {h.sub && (
-                  <span
-                    className="text-center text-[13px] leading-none text-[#5c6747]"
-                    style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
+              {(() => {
+                // Map suggestion emojis to crayon icons so every card
+                // matches the hand-drawn aesthetic used across the app.
+                const EMOJI_ICON: Record<string, CrayonIconName> = {
+                  "🌬️": "breath",   "💧": "droplet",  "🛏️": "rest",
+                  "📓": "thought",  "🫶": "handshake", "🍵": "teacup",
+                  "💬": "message",  "🛒": "checklist", "📞": "phone",
+                  "💌": "message",  "🍱": "plate",     "👁️": "neutral",
+                  "☕": "teacup",   "❤️": "heart",     "🌸": "flower",
+                };
+                const iconName = EMOJI_ICON[h.icon];
+                return (
+                  <motion.button
+                    key={`${role}-${h.label}`}
+                    className="flex h-[90px] flex-1 flex-col items-center justify-center gap-1 rounded-[8px] border border-[#b5d1a6] bg-[#fdfbf7] px-1"
+                    aria-label={h.label}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, ease: "easeInOut", delay: i * 0.05 }}
                   >
-                    {h.sub}
-                  </span>
-                )}
-              </motion.button>
+                    {iconName
+                      ? <CrayonIcon name={iconName} size={26} />
+                      : <span className="text-[22px] leading-none">{h.icon}</span>
+                    }
+                    <span
+                      className="text-center text-[14px] leading-tight text-[#3f5932]"
+                      style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
+                    >
+                      {h.label}
+                    </span>
+                    {h.sub && (
+                      <span
+                        className="text-center text-[13px] leading-none text-[#5c6747]"
+                        style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}
+                      >
+                        {h.sub}
+                      </span>
+                    )}
+                  </motion.button>
+                );
+              })()}
             ))}
           </div>
 

@@ -35,10 +35,10 @@ const FLOW: Array<(p: ScreenProps) => JSX.Element> = [
   BodyFeelingsScreen, // 4 — bar: 3/6
   MindFeelingsScreen, // 5 — bar: 4/6
   ContextScreen2,     // 6 — bar: 5/6
-  CornerScreen2,      // 7 — bar: 6/6
-  ReadyScreen2,       // 8 — no progress bar
-  LilyCharmScreen,    // 9 — no progress bar (companion pairing)
-  LilyCharmInfoScreen, // 10 — no progress bar (how it works)
+  CornerScreen2,       // 7 — bar: 6/6
+  LilyCharmScreen,     // 8 — no progress bar (companion pairing)
+  LilyCharmInfoScreen, // 9 — no progress bar (how it works)
+  ReadyScreen2,        // 10 — no progress bar
 ];
 
 const TOTAL_STEPS = 6; // segments in the progress bar

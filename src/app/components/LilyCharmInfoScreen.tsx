@@ -126,7 +126,7 @@ function SectionCard({
 
 /* ─── Main screen ─────────────────────────────────────────────────────────── */
 
-export function LilyCharmInfoScreen({ goHome }: ScreenProps) {
+export function LilyCharmInfoScreen({ next }: ScreenProps) {
   return (
     <div className="relative size-full overflow-hidden flex flex-col">
       {/* Background — same warm cream-to-blush as pairing screen */}
@@ -249,7 +249,7 @@ export function LilyCharmInfoScreen({ goHome }: ScreenProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.7 }}
-          onClick={goHome}
+          onClick={next}
           className="w-full h-[56px] rounded-[40px] text-[17px] active:scale-[0.97] transition-transform"
           style={{
             background: "#ffa8ca",

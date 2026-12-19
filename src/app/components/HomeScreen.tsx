@@ -498,7 +498,7 @@ export function HomeScreen({
                   >
                     {iconName
                       ? <CrayonIcon name={iconName === "thought" ? "checklist" : iconName} size={26} />
-                      : <CrayonIcon name="stretch" size={26} />
+                      : <CrayonIcon name="leaf" size={26} />
                     }
                     <span
                       className="text-center text-[14px] leading-tight text-[#3f5932]"

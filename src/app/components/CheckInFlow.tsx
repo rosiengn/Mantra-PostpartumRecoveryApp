@@ -615,17 +615,38 @@ export function CheckInFlow({
                 </div>
 
                 {/* Physical concerns card (bleeding folded in) */}
-                <Card title="Any physical concerns?">
-                  {CONCERNS.map((c) => (
-                    <OptionRow
-                      key={c}
-                      label={c}
-                      shape="square"
-                      selected={concerns.has(c)}
-                      onClick={() => toggle(concerns, setConcerns, c)}
-                    />
-                  ))}
-                </Card>
+                <div className="flex flex-col gap-2">
+                  <p className="text-[13px] uppercase tracking-[1.2px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}>
+                    Any physical concerns?
+                  </p>
+                  {CONCERNS.map((c) => {
+                    const on = concerns.has(c);
+                    return (
+                      <button
+                        key={c}
+                        onClick={() => toggle(concerns, setConcerns, c)}
+                        className="flex w-full items-center gap-3 rounded-[16px] border px-4 py-3 text-left transition-colors duration-200 backdrop-blur-[12px]"
+                        style={{
+                          background: on ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.42)",
+                          borderColor: on ? "rgba(255,168,202,0.70)" : "rgba(255,255,255,0.62)",
+                          boxShadow: on
+                            ? "0 2px 12px rgba(255,168,202,0.18), inset 0 1px 0 rgba(255,255,255,0.75)"
+                            : "0 2px 8px rgba(63,89,50,0.06), inset 0 1px 0 rgba(255,255,255,0.70)",
+                        }}
+                      >
+                        <span className="flex-1 text-[14px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: on ? "#c0507e" : "#1f1f1f" }}>
+                          {c}
+                        </span>
+                        <span
+                          className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-[6px]"
+                          style={{ border: on ? "none" : "1.5px solid #bbb", background: on ? PINK : "transparent" }}
+                        >
+                          {on && <Check size={12} strokeWidth={3} color="#fff" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </>
             )}
 

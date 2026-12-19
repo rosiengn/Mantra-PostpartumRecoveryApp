@@ -241,25 +241,6 @@ export function LilyTransition({ onDone }: { onDone: () => void }) {
         ))}
       </div>
 
-      {/* ---- micro-text: "Your state has been updated" ---- */}
-      <motion.div
-        className="absolute left-0 right-0 text-center pointer-events-none"
-        style={{ top: cy + 250 }}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: [0, 1, 1, 0], y: [8, 0, 0, 0] }}
-        transition={{
-          duration: TOTAL / 1000,
-          times: [0, 0.5, fadeOutStart, 1],
-          ease: "easeInOut",
-        }}
-      >
-        <p
-          className="text-[15px] tracking-[0.4px]"
-          style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#7a5563" }}
-        >
-          Your state has been updated
-        </p>
-      </motion.div>
     </motion.div>
   );
 }

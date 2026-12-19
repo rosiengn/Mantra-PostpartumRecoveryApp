@@ -512,33 +512,33 @@ function InsightCard({ card, enough, onOpen }: { card: InsightCardData; enough: 
       className="relative flex h-[212px] flex-col overflow-hidden rounded-[20px] p-4 text-left active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
       style={{ background: CREAM, boxShadow: CARD_SHADOW }}
     >
-      {/* decorative cropped crayon flower — behind the content, cropped into the top-right */}
+      {/* decorative crayon flower — enlarged, anchored top-right, bleeds off the card corner */}
       <img
         src={card.flower}
         alt=""
         aria-hidden
-        className="pointer-events-none absolute -right-7 -top-7 h-[150px] w-[150px] object-contain"
-        style={{ zIndex: 0 }}
+        className="pointer-events-none absolute right-0 top-0 h-[200px] w-[200px] object-contain"
+        style={{ zIndex: 0, transform: "translate(22%, -12%)" }}
       />
-      <div className="relative pr-[56px]" style={{ zIndex: 1 }}>
-        <p className="text-[14px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: SAGE }}>
+      <div className="relative pr-[68px]" style={{ zIndex: 1 }}>
+        <p className="text-[11px] uppercase tracking-[0.5px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: SAGE, opacity: 0.75 }}>
           {card.label}
         </p>
         {card.locked ? (
-          <p className="mt-2 text-[15px] leading-[20px] text-[#6b7549]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
+          <p className="mt-2 text-[14px] leading-[20px] text-[#6b7549]" style={{ fontFamily: "'Quicksand:Medium',sans-serif" }}>
             Shared only with permission
           </p>
         ) : showInsight ? (
           <>
-            <p className="mt-1 text-[#1f2b12]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", fontSize: 30, lineHeight: "34px" }}>
+            <p className="mt-1 text-[#1f2b12]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", fontSize: 22, lineHeight: "26px" }}>
               {card.value}
             </p>
-            <p className="mt-0.5 text-[14px] leading-[18px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+            <p className="mt-0.5 text-[12px] leading-[16px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
               {card.sub}
             </p>
           </>
         ) : (
-          <p className="mt-2 text-[15px] leading-[21px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Medium',sans-serif" }}>
+          <p className="mt-2 text-[13px] leading-[19px] text-[#5c6747]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
             Keep checking in to reveal patterns.
           </p>
         )}

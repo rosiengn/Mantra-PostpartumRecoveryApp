@@ -772,12 +772,72 @@ export function CheckInFlow({
                   </Card>
 
                   <Card title="How was your appetite today?">
-                    {[
-                      { icon: "plate"  as const, label: "Normal" },
-                      { icon: "leaf"   as const, label: "Ate less than usual" },
-                      { icon: "moon"   as const, label: "Hard to eat" },
-                      { icon: "heart"  as const, label: "Ate more than usual" },
-                    ].map(({ icon, label }) => {
+                    {([
+                      {
+                        label: "Normal",
+                        renderIcon: (on: boolean) => <CrayonIcon name="plate" size={26} color={on ? "#3f5932" : undefined} />,
+                      },
+                      {
+                        label: "Ate less than usual",
+                        renderIcon: (on: boolean) => {
+                          const c = on ? "#3f5932" : "#9aab85";
+                          return (
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                              {/* plate ellipse */}
+                              <ellipse cx="12" cy="17" rx="7.5" ry="2" stroke={c} strokeWidth="1.6" strokeLinecap="round" fill={c} fillOpacity="0.12" />
+                              {/* tiny food scoop left of center */}
+                              <path d="M8.5 17 C8.5 14 10 12.8 10.5 17" stroke={c} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill={c} fillOpacity="0.22" />
+                              {/* fork handle */}
+                              <line x1="17" y1="8" x2="17" y2="14" stroke={c} strokeWidth="1.4" strokeLinecap="round" />
+                              {/* fork tines */}
+                              <line x1="15.5" y1="5" x2="15.5" y2="9" stroke={c} strokeWidth="1.2" strokeLinecap="round" />
+                              <line x1="17" y1="4.5" x2="17" y2="9" stroke={c} strokeWidth="1.2" strokeLinecap="round" />
+                              <line x1="18.5" y1="5" x2="18.5" y2="9" stroke={c} strokeWidth="1.2" strokeLinecap="round" />
+                              <path d="M15.5 9 Q17 10 18.5 9" stroke={c} strokeWidth="1.2" strokeLinecap="round" fill="none" />
+                            </svg>
+                          );
+                        },
+                      },
+                      {
+                        label: "Hard to eat",
+                        renderIcon: (on: boolean) => {
+                          const c = on ? "#3f5932" : "#9aab85";
+                          return (
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                              {/* plate */}
+                              <ellipse cx="12" cy="17" rx="7.5" ry="2" stroke={c} strokeWidth="1.6" strokeLinecap="round" fill={c} fillOpacity="0.10" />
+                              {/* fork */}
+                              <line x1="8" y1="13" x2="8" y2="17" stroke={c} strokeWidth="1.4" strokeLinecap="round" />
+                              <line x1="7" y1="9" x2="7" y2="12" stroke={c} strokeWidth="1.2" strokeLinecap="round" />
+                              <line x1="8" y1="8.5" x2="8" y2="12" stroke={c} strokeWidth="1.2" strokeLinecap="round" />
+                              <line x1="9" y1="9" x2="9" y2="12" stroke={c} strokeWidth="1.2" strokeLinecap="round" />
+                              <path d="M7 12 Q8 13 9 12" stroke={c} strokeWidth="1.2" strokeLinecap="round" fill="none" />
+                              {/* X over plate = can't eat */}
+                              <line x1="13" y1="10" x2="17" y2="14" stroke={c} strokeWidth="1.6" strokeLinecap="round" />
+                              <line x1="17" y1="10" x2="13" y2="14" stroke={c} strokeWidth="1.6" strokeLinecap="round" />
+                            </svg>
+                          );
+                        },
+                      },
+                      {
+                        label: "Ate more than usual",
+                        renderIcon: (on: boolean) => {
+                          const c = on ? "#3f5932" : "#9aab85";
+                          return (
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                              {/* bowl rim */}
+                              <line x1="4" y1="15" x2="20" y2="15" stroke={c} strokeWidth="1.6" strokeLinecap="round" />
+                              {/* bowl body */}
+                              <path d="M5 15 Q5 20 12 20 Q19 20 19 15" stroke={c} strokeWidth="1.6" strokeLinecap="round" fill="none" />
+                              {/* overflowing mound */}
+                              <path d="M6.5 15 C6.5 10.5 9 7 12 7 C15 7 17.5 10.5 17.5 15" stroke={c} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill={c} fillOpacity="0.22" />
+                              {/* extra drip on side */}
+                              <path d="M17.5 15 Q18.5 17 18 18.5" stroke={c} strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.6" />
+                            </svg>
+                          );
+                        },
+                      },
+                    ] as { label: string; renderIcon: (on: boolean) => React.ReactNode }[]).map(({ label, renderIcon }) => {
                       const on = meals === label;
                       return (
                         <button
@@ -793,7 +853,7 @@ export function CheckInFlow({
                           }}
                         >
                           <span className="flex h-[32px] w-[32px] flex-none items-center justify-center">
-                            <CrayonIcon name={icon} size={26} color={on ? "#3f5932" : undefined} />
+                            {renderIcon(on)}
                           </span>
                           <span
                             className="flex-1 text-[14px]"

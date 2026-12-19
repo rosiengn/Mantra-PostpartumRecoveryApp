@@ -52,7 +52,7 @@ export function RolePreview({
           <X size={18} color={GREEN} />
         </button>
 
-        <p className="text-[14px] uppercase tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7549" }}>
+        <p className="text-[14px] uppercase tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}>
           Care network
         </p>
         <h1 className="mt-1.5 text-[26px] leading-[30px] text-[#1f1f1f]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
@@ -101,7 +101,7 @@ export function RolePreview({
                   <p className="mt-1 text-[13px] leading-[18px] text-[#4f4f4f]" style={{ fontFamily: "'Quicksand:Regular', sans-serif" }}>
                     {r.blurb}
                   </p>
-                  <p className="mt-1.5 text-[13px] leading-[17px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#6b7549" }}>
+                  <p className="mt-1.5 text-[13px] leading-[17px]" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#6b7a4a" }}>
                     {r.preview}
                   </p>
                 </div>

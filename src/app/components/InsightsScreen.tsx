@@ -6,7 +6,7 @@ import type { GlobalState } from "../lib/emotionalState";
 import { type Role, roleMeta, INSIGHTS_COPY, INSIGHTS_TREND_COPY } from "../lib/roles";
 
 // ─── shared colours ─────────────────────────────────────────────────────────
-const SAGE = "#778538";
+const SAGE = "#3f5932";
 const SAGE_LIGHT = "#6f7a3c";
 const SAGE_BG = "#f4f6ee";
 const BLUSH = "#ffa8ca";
@@ -527,7 +527,7 @@ function TrendsTab({
                 ? "She's progressing — your steady presence reassures her"
                 : "A small check-in from you this week could mean a lot"}
         </p>
-        <p className="text-[13px] mt-1.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
+        <p className="text-[13px] mt-1.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>
           {INSIGHTS_TREND_COPY[role].pattern}
         </p>
         <button
@@ -1035,7 +1035,7 @@ const EXERCISES: {
 }[] = [
   {
     icon: "lotus",
-    iconColor: "#778538",
+    iconColor: "#3f5932",
     title: "Pelvic floor exercises",
     desc: "3 sets of 10 holds (squeeze, lift, hold 3 seconds, release). Build to longer holds over the weeks.",
     badge: "From week 2",

@@ -164,7 +164,7 @@ export function RoleSelectScreen({ data, setData, next, prev }: ScreenProps) {
       </svg>
 
       <div className="absolute inset-0 flex flex-col px-6 pt-[120px] pb-[40px]">
-        <p className="text-[14px] uppercase tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7549" }}>
+        <p className="text-[14px] uppercase tracking-[1px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}>
           Welcome to Mantra
         </p>
         <h1 className="mt-2 text-[26px] leading-[31px] text-[#1f1f1f]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
@@ -223,7 +223,7 @@ export function RoleSelectScreen({ data, setData, next, prev }: ScreenProps) {
           <button
             onClick={prev}
             className="h-[48px] flex-1 rounded-[40px] border-[1.5px] text-[16px] font-bold"
-            style={{ borderColor: "#778538", color: "#778538", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+            style={{ borderColor: "#3f5932", color: "#3f5932", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
           >
             Back
           </button>
@@ -587,7 +587,7 @@ export function NameDateScreen({ data, setData, next, prev }: ScreenProps) {
         <button
           onClick={prev}
           className="flex-1 h-full rounded-[40px] border-[1.5px] text-[16px] font-bold"
-          style={{ borderColor: "#778538", color: "#778538", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+          style={{ borderColor: "#3f5932", color: "#3f5932", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
         >
           Back
         </button>

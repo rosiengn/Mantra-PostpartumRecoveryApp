@@ -399,10 +399,10 @@ export function CheckInFlow({
           {/* card C — gentle action (lightest weight) */}
           <motion.div {...card(2)} className="mt-4 flex gap-3 rounded-[18px] p-4" style={{ backgroundImage: GRAD_CREAM, opacity: 0.92 }}>
             <div className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-full" style={{ background: "rgba(118,133,56,0.16)" }}>
-              <Leaf size={18} color="#778538" strokeWidth={1.7} />
+              <Leaf size={18} color="#3f5932" strokeWidth={1.7} />
             </div>
             <div className="flex-1">
-              <p className="text-[13px] tracking-[0.5px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7549" }}>
+              <p className="text-[13px] tracking-[0.5px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}>
                 ONE THING FOR TODAY
               </p>
               <p className="mt-1 text-[14px] leading-[19px]" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#3f5932" }}>
@@ -427,7 +427,7 @@ export function CheckInFlow({
           <button
             onClick={() => finish("home")}
             className="h-[48px] w-full rounded-[40px] border-[1.5px] text-[16px] active:scale-[0.98]"
-            style={{ borderColor: "#778538", color: "#778538", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+            style={{ borderColor: "#3f5932", color: "#3f5932", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
           >
             Back to Home
           </button>
@@ -451,7 +451,7 @@ export function CheckInFlow({
       <svg className="absolute inset-0 size-full" style={{ zIndex: -1 }} fill="none" preserveAspectRatio="none" viewBox="0 0 402 874">
         <g clipPath="url(#checkin-bg-clip)">
           <rect fill="white" height="874" width="402" />
-          <rect fill="#E0EDC7" height="874" width="402" />
+          <rect fill="#e2ecc9" height="874" width="402" />
           <g filter="url(#checkin-bg-blur)">
             <ellipse cx="201" cy="441.5" fill="url(#checkin-bg-grad)" rx="201" ry="441.5" />
           </g>
@@ -703,7 +703,7 @@ export function CheckInFlow({
         <button
           onClick={back}
           className="h-[48px] flex-1 rounded-[40px] border-[1.5px] text-[16px]"
-          style={{ borderColor: "#778538", color: "#778538", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
+          style={{ borderColor: "#3f5932", color: "#3f5932", background: "transparent", fontFamily: "'Quicksand:Bold', sans-serif" }}
         >
           Back
         </button>

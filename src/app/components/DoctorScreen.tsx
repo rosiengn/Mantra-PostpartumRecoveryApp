@@ -19,7 +19,7 @@ import type { GlobalState } from "../lib/emotionalState";
 import { type Role, DOCTOR_ACCESS, ROLE_SUGGESTIONS, roleMeta } from "../lib/roles";
 
 // ─── shared colours (matches InsightsScreen / Mantra system) ─────────────────
-const SAGE = "#778538";
+const SAGE = "#3f5932";
 const SAGE_LIGHT = "#6f7a3c";
 const SAGE_BG = "#f4f6ee";
 const BLUSH = "#ffa8ca";
@@ -235,7 +235,7 @@ function OverviewScreen({
               <p className="text-[14px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: "#2a3a0a" }}>
                 {title}
               </p>
-              <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
+              <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>
                 {sub}
               </p>
             </div>
@@ -260,7 +260,7 @@ function OverviewScreen({
                 <p className="text-[14px] leading-snug" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#2a3a0a" }}>
                   {h.text}
                 </p>
-                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
+                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>
                   {h.source}
                 </p>
               </div>
@@ -370,7 +370,7 @@ function PatternsScreen() {
                 <p className="text-[14px] leading-snug" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#2a3a0a" }}>
                   {m.text}
                 </p>
-                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
+                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>
                   {m.date}
                 </p>
               </div>
@@ -462,7 +462,7 @@ function QuestionsScreen({
                 <p className="text-[14px] leading-snug" style={{ fontFamily: "'Quicksand:Medium',sans-serif", color: "#2a3a0a" }}>
                   {q.text}
                 </p>
-                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
+                <p className="text-[13px] mt-0.5" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>
                   {q.source}
                 </p>
               </div>
@@ -593,7 +593,7 @@ function BriefScreen({
                 ))}
               </ul>
             ) : (
-              <p className="text-[14px] italic" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
+              <p className="text-[14px] italic" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>
                 No questions selected yet — add them on the Questions screen.
               </p>
             )}
@@ -604,7 +604,7 @@ function BriefScreen({
       {/* trust note */}
       <div className="flex items-center justify-center gap-1.5">
         <ShieldCheck size={13} style={{ color: SAGE_LIGHT }} />
-        <p className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
+        <p className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>
           Only shared when you choose to send it.
         </p>
       </div>
@@ -706,7 +706,7 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
               >
                 <span className="text-[28px] leading-none">{s.icon}</span>
                 <span className="text-[14px] text-center" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "#2a3a0a" }}>{s.label}</span>
-                {s.sub && <span className="text-[12px] text-center" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>{s.sub}</span>}
+                {s.sub && <span className="text-[12px] text-center" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>{s.sub}</span>}
               </div>
             ))}
           </div>
@@ -760,7 +760,7 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
               </div>
             ))}
           </div>
-          <p className="text-[13px] text-center px-4" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>
+          <p className="text-[13px] text-center px-4" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>
             Detailed health data is private to her. This summary is shared with your care permissions.
           </p>
         </div>
@@ -821,7 +821,7 @@ export function DoctorScreen({ gs, role = "mother" }: { gs: GlobalState; role?: 
                 <span className="text-[20px]">{s.icon}</span>
                 <div>
                   <p className="text-[14px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "#2a3a0a" }}>{s.label}</p>
-                  {s.sub && <p className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7549" }}>{s.sub}</p>}
+                  {s.sub && <p className="text-[13px]" style={{ fontFamily: "'Quicksand:Regular',sans-serif", color: "#6b7a4a" }}>{s.sub}</p>}
                 </div>
               </div>
             ))}

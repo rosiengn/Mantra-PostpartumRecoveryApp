@@ -5,7 +5,7 @@ import { CrayonIcon } from "./CrayonIcon";
 import { type Role, roleMeta, SUPPORT_COPY } from "../lib/roles";
 
 // ─── design tokens — identical to InsightsScreen ─────────────────────────────
-const SAGE        = "#778538";
+const SAGE        = "#3f5932";
 const SAGE_LIGHT  = "#6f7a3c";
 const BLUSH       = "#ffa8ca";
 const CREAM       = "#fffaf2";

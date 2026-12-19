@@ -297,7 +297,7 @@ export function LilyCharmScreen({ goHome, next }: ScreenProps) {
           className="text-[14px] leading-[20px]"
           style={{
             fontFamily: "'Quicksand:Regular', sans-serif",
-            color: "#4a5e36",
+            color: "#3f5932",
             maxWidth: 272,
             margin: "8px auto 0",
           }}
@@ -422,7 +422,7 @@ export function LilyCharmScreen({ goHome, next }: ScreenProps) {
                   className="text-[13px] leading-[19px] mt-1"
                   style={{
                     fontFamily: "'Lato:Medium Italic', sans-serif",
-                    color: "#5a7040",
+                    color: "#3f5932",
                     fontStyle: "italic",
                   }}
                 >

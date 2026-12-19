@@ -116,7 +116,7 @@ function SectionCard({
           className="text-[13px] leading-[19px]"
           style={{
             fontFamily: "'Quicksand:Regular', sans-serif",
-            color: "#4a5e36",
+            color: "#3f5932",
           }}
         >
           {body}
@@ -231,7 +231,7 @@ export function LilyCharmInfoScreen({ next }: ScreenProps) {
             style={{
               fontFamily: "'Lato:Medium Italic', sans-serif",
               fontStyle: "italic",
-              color: "#5a7040",
+              color: "#3f5932",
             }}
           >
             "It's not here to monitor you. It's here to stay with you."

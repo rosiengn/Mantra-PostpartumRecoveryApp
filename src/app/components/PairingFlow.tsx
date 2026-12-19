@@ -196,7 +196,7 @@ function ConnectScreen({
     <div className="absolute inset-0 flex flex-col px-6 pt-[118px] pb-[48px] overflow-y-auto">
       <p
         className="text-[14px] uppercase tracking-[1px]"
-        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7549" }}
+        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}
       >
         Welcome to Mantra
       </p>
@@ -286,8 +286,8 @@ function ConnectScreen({
           onClick={onBack}
           className="h-[52px] flex-1 rounded-[40px] border-[1.5px] text-[16px]"
           style={{
-            borderColor: "#778538",
-            color: "#778538",
+            borderColor: "#3f5932",
+            color: "#3f5932",
             background: "transparent",
             fontFamily: "'Quicksand:Bold', sans-serif",
           }}
@@ -388,7 +388,7 @@ function ResultsScreen({
     <div className="absolute inset-0 flex flex-col px-6 pt-[98px] pb-[48px] overflow-y-auto">
       <p
         className="text-[14px] uppercase tracking-[1px] mb-2"
-        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7549" }}
+        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}
       >
         {isSuggestion ? "Suggested connections" : "Search results"}
       </p>
@@ -444,8 +444,8 @@ function ResultsScreen({
           onClick={onBack}
           className="w-full h-[52px] rounded-[40px] border-[1.5px] text-[16px]"
           style={{
-            borderColor: "#778538",
-            color: "#778538",
+            borderColor: "#3f5932",
+            color: "#3f5932",
             background: "transparent",
             fontFamily: "'Quicksand:Bold', sans-serif",
           }}
@@ -474,7 +474,7 @@ function ConfirmScreen({
     <div className="absolute inset-0 flex flex-col px-6 pt-[98px] pb-[48px]">
       <p
         className="text-[14px] uppercase tracking-[1px] mb-2"
-        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7549" }}
+        style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#6b7a4a" }}
       >
         Confirm connection
       </p>
@@ -569,8 +569,8 @@ function ConfirmScreen({
           onClick={onCancel}
           className="h-[52px] flex-1 rounded-[40px] border-[1.5px] text-[16px]"
           style={{
-            borderColor: "#778538",
-            color: "#778538",
+            borderColor: "#3f5932",
+            color: "#3f5932",
             background: "transparent",
             fontFamily: "'Quicksand:Bold', sans-serif",
           }}

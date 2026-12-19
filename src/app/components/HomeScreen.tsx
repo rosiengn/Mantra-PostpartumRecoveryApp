@@ -18,6 +18,13 @@ import { ObservationFlow } from "./ObservationFlow";
 import { type Role, roleMeta, HOME_COPY, ROLE_SUGGESTIONS } from "../lib/roles";
 import lily from "../../imports/Onboarding/a75e7ad85e260ce38edd0371702ba9f23c6931d0.png";
 import avatarImg from "../../imports/HomepageDashboard-1/6c57395c98b80b10decd3d661b40c7b06b835b6d.png";
+
+const ROLE_AVATARS: Record<string, string> = {
+  mother:  avatarImg,
+  partner: "https://images.unsplash.com/photo-1600603406200-5b2a104684ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+  friend:  "https://images.unsplash.com/photo-1512503680075-3d32d864212a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+  parent:  "https://images.unsplash.com/photo-1498757581981-8ddb3c0b9b07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+};
 import lilyBud from "../../imports/image-1.png";
 import lilyOpen from "../../imports/image-2.png";
 import lilyDroop from "../../imports/image-3.png";
@@ -26,7 +33,7 @@ import { type UserData, weeksPostpartum } from "./screens";
 import { type CheckInData, buildGlobalState } from "../lib/emotionalState";
 
 const NAV_H = 76;
-const BG = "#E0EDC7";
+const BG = "#e2ecc9";
 const CARD_GRAD = "linear-gradient(106deg, #fff8e2 0%, #fdeced 100%)";
 
 /* warm sentence by postpartum week range (Section 1) */
@@ -245,7 +252,7 @@ export function HomeScreen({
             <div className="flex-1 pl-[0px] pr-[15px] py-[0px]">
               <p
                 className="text-[14px] uppercase tracking-[0.14px]"
-                style={{ fontFamily: "'Lato:Medium', sans-serif", color: "#6b7549" }}
+                style={{ fontFamily: "'Lato:Medium', sans-serif", color: "#6b7a4a" }}
               >
                 {rc.eyebrow(name, weeks)}
               </p>
@@ -270,9 +277,9 @@ export function HomeScreen({
               </AnimatePresence>
             </div>
             <img
-              src={avatarImg}
+              src={ROLE_AVATARS[data.role] ?? avatarImg}
               alt="Your profile"
-              className="h-[52px] w-[52px] flex-shrink-0 rounded-full border-[1.5px] border-[#ffa8ca] mx-[10px] my-[30px]"
+              className="h-[52px] w-[52px] flex-shrink-0 rounded-full border-[1.5px] border-[#ffa8ca] mx-[10px] my-[30px] object-cover"
             />
           </div>
 
@@ -292,14 +299,14 @@ export function HomeScreen({
                 </p>
                 <div className="flex gap-2">
                   <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3.5 gap-1" style={{ background: "#cee5c5" }}>
-                    <span className="text-[20px] leading-none text-[#2a4a1e]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
+                    <span className="text-[20px] leading-none text-[#2d4422]" style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}>
                       {checkInsCount}
                     </span>
                     <span className="text-[13px] text-[#3f5932]" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
                       check-ins
                     </span>
                   </div>
-                  <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3.5 gap-1.5" style={{ background: "#ffb8d6" }}>
+                  <div className="flex-1 flex flex-col items-center justify-center rounded-[10px] py-3.5 gap-1.5" style={{ background: "#ffa8ca" }}>
                     <CrayonIcon name={trendIcon} size={22} color="#7a3055" />
                     <span className="text-[13px] leading-none text-[#7a3055]" style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}>
                       Mood: {trendWord}
@@ -492,7 +499,7 @@ export function HomeScreen({
                   <motion.button
                     key={`${role}-${h.label}`}
                     className="flex flex-1 flex-col items-center justify-center gap-1 rounded-[8px] px-2 py-3 min-h-[80px]"
-                    style={{ background: "#f7fbf2", border: "1.5px solid #8ec47a", boxShadow: "0 1px 5px rgba(63,89,50,0.07)" }}
+                    style={{ background: "#f4f9ec", border: "1.5px solid #8ec47a", boxShadow: "0 1px 5px rgba(63,89,50,0.07)" }}
                     aria-label={h.label}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -503,7 +510,7 @@ export function HomeScreen({
                       : <CrayonIcon name="leaf" size={26} />
                     }
                     <span
-                      className="text-center text-[13px] leading-tight text-[#2a3e1c]"
+                      className="text-center text-[13px] leading-tight text-[#2d4422]"
                       style={{ fontFamily: "'Quicksand:SemiBold', sans-serif" }}
                     >
                       {h.label}
@@ -663,7 +670,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mb-2 mt-6 text-[17px]"
-      style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#2a3e1c", letterSpacing: "0.1px" }}
+      style={{ fontFamily: "'Quicksand:Bold', sans-serif", color: "#2d4422", letterSpacing: "0.1px" }}
     >{children}</p>
   );
 }
@@ -682,7 +689,7 @@ function RoleChip({ role, onOpen }: { role: Role; onOpen: () => void }) {
       <span className="text-[13px] leading-none" style={{ fontFamily: "'Quicksand:SemiBold', sans-serif", color: "#3f5932" }}>
         Viewing as: {m.label}
       </span>
-      <span className="text-[12px] leading-none" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#6b7549" }}>
+      <span className="text-[12px] leading-none" style={{ fontFamily: "'Quicksand:Medium', sans-serif", color: "#6b7a4a" }}>
         · Switch
       </span>
     </button>
@@ -743,7 +750,7 @@ function QuickCard({
     <button
       onClick={onClick}
       className="flex flex-1 flex-col items-center gap-1.5 rounded-[12px] p-[14px] active:scale-[0.97]"
-      style={{ background: "#f7fbf2", border: "1.5px solid #8ec47a", boxShadow: "0 1px 6px rgba(63,89,50,0.08)" }}
+      style={{ background: "#f4f9ec", border: "1.5px solid #8ec47a", boxShadow: "0 1px 6px rgba(63,89,50,0.08)" }}
     >
       {avatar ? (
         <img src={avatar} alt="" className="h-9 w-9 rounded-full object-cover" />
@@ -762,9 +769,9 @@ function QuickCard({
 
 function CircleCard({ name, status, avatarSrc }: { name: string; status: string; avatarSrc: string }) {
   return (
-    <div className="flex-1 rounded-[8px] p-2" style={{ background: "#edf5e6", border: "1px solid #b2d49e" }}>
+    <div className="flex-1 rounded-[8px] p-2" style={{ background: "#f4f9ec", border: "1px solid #b2d49e" }}>
       <img src={avatarSrc} alt={`${name} profile`} className="h-[32px] w-[32px] rounded-full object-cover" />
-      <p className="mt-2 text-[14px] text-[#1f3318]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
+      <p className="mt-2 text-[14px] text-[#2d4422]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>
         {name}
       </p>
       <p className="mt-0.5 text-[14px] leading-[16px] text-[#5b5b5b]" style={{ fontFamily: "'Roboto:Regular', sans-serif" }}>

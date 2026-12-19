@@ -110,12 +110,12 @@ function ConnectedRing() {
         style={{
           width: 248,
           height: 248,
-          border: "2px solid rgba(142,196,122,0.55)",
+          border: "2px solid rgba(142,196,122,0.28)",
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
           boxShadow:
-            "0 0 28px 6px rgba(142,196,122,0.16), 0 0 10px 2px rgba(255,168,202,0.14)",
+            "0 0 28px 6px rgba(142,196,122,0.08), 0 0 10px 2px rgba(255,168,202,0.07)",
         }}
         initial={{ scale: 0.75, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}

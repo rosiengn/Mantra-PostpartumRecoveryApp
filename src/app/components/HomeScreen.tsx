@@ -535,8 +535,7 @@ export function HomeScreen({
             </p>
             <button
               className="mt-3 w-full rounded-[40px] py-2.5 text-[16px] text-[#2d4422] active:scale-[0.98]"
-              style={{ background: "#ff92bc", boxShadow: "0 3px 12px rgba(255,140,175,0.38)" }}
-              style={{ fontFamily: "'Quicksand:Bold', sans-serif" }}
+              style={{ background: "#ff92bc", boxShadow: "0 3px 12px rgba(255,140,175,0.38)", fontFamily: "'Quicksand:Bold', sans-serif" }}
             >
               Read similar stories
             </button>

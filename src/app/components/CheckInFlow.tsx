@@ -516,8 +516,14 @@ export function CheckInFlow({
                       <button
                         key={w.v}
                         onClick={() => setWeather(w.v)}
-                        className="flex w-full items-center gap-3 rounded-[16px] border px-4 py-3 text-left transition-colors duration-200"
-                        style={{ background: on ? "rgba(255,168,202,0.18)" : "#f5f5f5", borderColor: on ? GREEN : "transparent" }}
+                        className="flex w-full items-center gap-3 rounded-[16px] border px-4 py-3 text-left transition-colors duration-200 backdrop-blur-[12px]"
+                        style={{
+                          background: on ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.42)",
+                          borderColor: on ? "rgba(255,168,202,0.70)" : "rgba(255,255,255,0.62)",
+                          boxShadow: on
+                            ? "0 2px 12px rgba(255,168,202,0.18), inset 0 1px 0 rgba(255,255,255,0.75)"
+                            : "0 2px 8px rgba(63,89,50,0.06), inset 0 1px 0 rgba(255,255,255,0.70)",
+                        }}
                       >
                         <span className="size-[40px] flex-none">
                           <WeatherIcon kind={w.v} />

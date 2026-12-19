@@ -736,18 +736,32 @@ function TrendsTab({
         Patterns across your recent check-ins.
       </p>
 
-      {/* view stage guide */}
+      {/* suggested focus banner → stage guide */}
       {onGoToStage && (
-        <button
-          onClick={onGoToStage}
-          className="mt-3 flex w-full items-center justify-between rounded-[16px] px-4 py-3 text-left transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
-          style={{ background: "linear-gradient(110deg, #f4f6ee 0%, #eef2e2 100%)", border: "1px solid rgba(119,133,56,0.2)", boxShadow: CARD_SHADOW }}
+        <div
+          className="mt-3 rounded-[18px] px-4 py-3.5"
+          style={{ background: "linear-gradient(120deg, #f6f8ee 0%, #fbf0f3 100%)", border: "1px solid rgba(119,133,56,0.18)" }}
         >
-          <span className="text-[15px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif", color: "#2a3a0a" }}>
-            View stage guide
-          </span>
-          <ChevronRight size={18} color={SAGE} />
-        </button>
+          <p className="text-[12px] uppercase tracking-[0.6px]" style={{ fontFamily: "'Quicksand:Bold',sans-serif", color: SAGE_LIGHT }}>
+            Suggested focus for next week
+          </p>
+          <p className="mt-1 text-[15px] leading-[20px] text-[#2a3a0a]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
+            Rest, nourishment, and gentle movement
+          </p>
+          <p className="mt-0.5 text-[13px] text-[#6b7549]" style={{ fontFamily: "'Quicksand:Regular',sans-serif" }}>
+            This pattern is tracked for your next appointment
+          </p>
+          <button
+            onClick={onGoToStage}
+            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full py-2.5 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
+            style={{ background: "#ffe3ec", color: "#b25b7f" }}
+          >
+            <span className="text-[15px]" style={{ fontFamily: "'Quicksand:SemiBold',sans-serif" }}>
+              See our guide
+            </span>
+            <ChevronRight size={16} />
+          </button>
+        </div>
       )}
 
       {/* date-range selector */}

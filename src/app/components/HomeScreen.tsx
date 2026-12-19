@@ -347,35 +347,17 @@ export function HomeScreen({
           {/* ============================== SECTION 3 — daily nudge */}
           
 
-          {/* ============================== SECTION 4 — check-in CTA → bloom text */}
-          <AnimatePresence mode="wait">
-            {checkIn ? (
-              <motion.p
-                key="bloom-text"
-                className="mt-4 text-center text-[15px] leading-[22px] text-[#3f5932]"
-                style={{ fontFamily: "'Quicksand:Medium', sans-serif" }}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
-              >
-                Look at you bloom
-              </motion.p>
-            ) : (
-              <motion.button
-                key="checkin-cta"
-                onClick={() => (isMother ? setSheet("checkin") : setSheet("observe"))}
-                className="mt-4 h-[56px] w-full rounded-[14px] text-[16px] text-[#2d4422] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
-                style={{ background: "#ff92bc", fontFamily: "'Quicksand:Bold', sans-serif", boxShadow: "0px 4px 18px rgba(255,140,175,0.45)" }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-              >
-                {rc.cta}
-              </motion.button>
-            )}
-          </AnimatePresence>
+          {/* ============================== SECTION 4 — check-in CTA */}
+          <motion.button
+            onClick={() => (isMother ? setSheet("checkin") : setSheet("observe"))}
+            className="mt-4 h-[56px] w-full rounded-[14px] text-[16px] text-[#2d4422] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f5932] focus-visible:ring-offset-2"
+            style={{ background: "#ff92bc", fontFamily: "'Quicksand:Bold', sans-serif", boxShadow: "0px 4px 18px rgba(255,140,175,0.45)" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+          >
+            {checkIn ? "Update today's check-in" : rc.cta}
+          </motion.button>
 
           {/* ============================== SECTION 5 — quick access cards */}
           <div className="mt-4 grid grid-cols-2 gap-2">

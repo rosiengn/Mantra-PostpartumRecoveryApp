@@ -45,6 +45,20 @@ const BODY_ZONES = [
   { v: "Legs", top: "72%", left: "50%" },
 ];
 const CONCERNS = ["Fever", "Severe headache", "Dizziness", "Incision discomfort", "Breast pain", "Bleeding"];
+
+/**
+ * Concerns that open the "may need medical attention" screen. These can be
+ * postpartum warning signs. This list is a cautious placeholder and should be
+ * reviewed by a clinician before real users rely on it.
+ */
+const URGENT_CONCERNS = ["Severe headache", "Fever", "Bleeding", "Dizziness"];
+
+/** "a", "a and b", "a, b and c" in lower case */
+function listWords(items: string[]) {
+  const w = items.map((x) => x.toLowerCase());
+  if (w.length <= 1) return w.join("");
+  return `${w.slice(0, -1).join(", ")} and ${w[w.length - 1]}`;
+}
 const SLEEP = ["Less than 3", "3-5", "5-7", "More than 7"];
 const MEALS = ["0-1", "2", "3+"];
 const VITAMINS = ["Yes", "Not yet"];
@@ -215,9 +229,14 @@ export function CheckInFlow({
   // computed reading, frozen when the user reaches the reflection screen
   const [result, setResult] = useState<{ data: CheckInData; mood: Mood } | null>(null);
 
-  // urgent-care escalation — triggered when "Severe headache" is selected at step 2
+  // urgent-care escalation — triggered when any URGENT_CONCERNS item is selected at step 2
   const [showUrgent, setShowUrgent] = useState(false);
   const [urgentAction, setUrgentAction] = useState<null | "provider" | "urgent">(null);
+  // the urgent set the user has already seen the screen for, so "Return to
+  // check-in" then Next continues instead of reopening the same screen
+  const [urgentSeenFor, setUrgentSeenFor] = useState("");
+  const urgentSelected = URGENT_CONCERNS.filter((c) => concerns.has(c));
+  const urgentKey = urgentSelected.join("|");
 
   const toggle = (set: Set<string>, setSet: (s: Set<string>) => void, v: string) => {
     const next = new Set(set);
@@ -251,7 +270,7 @@ export function CheckInFlow({
 
   const next = () => {
     // Urgent-care escalation: intercept before advancing past the concerns step
-    if (step === 2 && concerns.has("Severe headache")) {
+    if (step === 2 && urgentSelected.length > 0 && urgentKey !== urgentSeenFor) {
       setShowUrgent(true);
       return;
     }
@@ -280,6 +299,7 @@ export function CheckInFlow({
   /* ============================================================ URGENT SAFETY SCREEN */
   if (showUrgent) {
     const returnToCheckin = () => {
+      setUrgentSeenFor(urgentKey);
       setShowUrgent(false);
       setUrgentAction(null);
     };
@@ -347,7 +367,7 @@ export function CheckInFlow({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut", delay: 0.2 }}
           >
-            A severe postpartum headache should be checked by a healthcare professional. Mantra cannot determine the cause.
+            You noted {listWords(urgentSelected)}. After giving birth, this can sometimes be a sign of a problem that needs care soon. Mantra can&rsquo;t tell the cause, so please check with a healthcare professional.
           </motion.p>
 
           {/* confirmation states — shown after an action is tapped */}
@@ -387,6 +407,17 @@ export function CheckInFlow({
                         </p>
                         <p className="mt-1.5 text-[13px] leading-[1.6]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b7a4a" }}>
                           Call your local emergency number or go to the nearest emergency department. Don't wait if symptoms feel severe or are worsening.
+                        </p>
+                        <a
+                          href="tel:911"
+                          className="mt-3 flex h-[44px] w-full items-center justify-center gap-2 rounded-[40px] text-[15px] text-white active:scale-[0.98]"
+                          style={{ background: "#BE004A", fontFamily: "'Quicksand:Bold', sans-serif" }}
+                        >
+                          <PhoneCall size={16} strokeWidth={1.9} />
+                          Call 911
+                        </a>
+                        <p className="mt-1.5 text-center text-[12px]" style={{ fontFamily: "'Quicksand:Regular', sans-serif", color: "#6b7a4a" }}>
+                          In the US. Outside the US, call your local emergency number.
                         </p>
                       </>
                     )}

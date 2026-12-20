@@ -31,6 +31,8 @@ export interface UserData {
   appointmentDate?: string;
   /** support circle members */
   circleMembers?: CircleMember[];
+  /** true once the user has entered a birth date (birthDate starts as a placeholder) */
+  birthDateSet?: boolean;
 }
 
 export interface ScreenProps {
@@ -452,10 +454,13 @@ function RoleTitle({ role, step }: { role: Role; step: StepKey }) {
 }
 
 export function NameDateScreen({ data, setData, next, prev }: ScreenProps) {
-  // local input draft (dd/mm/yyyy text) — independent of committed birthDate
-  const [draft, setDraft] = useState("");
+  // local input draft (dd/mm/yyyy text). Starts from the committed birth date
+  // when the user already entered one, so going Back and forth keeps it.
+  const [draft, setDraft] = useState(() =>
+    data.birthDateSet && data.birthDate ? isoToDisplay(data.birthDate) : "",
+  );
   // "revealed" flips on only after a complete + valid date settles (debounced)
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = useState(() => !!(data.birthDateSet && data.birthDate));
 
   const validIso = displayToIso(draft);
 
@@ -477,7 +482,7 @@ export function NameDateScreen({ data, setData, next, prev }: ScreenProps) {
       return;
     }
     const t = setTimeout(() => {
-      setData({ birthDate: validIso });
+      setData({ birthDate: validIso, birthDateSet: true });
       setRevealed(true);
     }, 400);
     return () => clearTimeout(t);
@@ -1406,17 +1411,17 @@ function AddSomeoneSheet({
   );
 }
 
-export function CornerScreen2({ data, next, prev }: ScreenProps) {
+export function CornerScreen2({ data, setData, next, prev }: ScreenProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [circle, setCircle] = useState<CircleMember[]>([]);
+  // the circle lives in the shared user data, so it survives Back/Next and
+  // reaches Home and SOS
+  const circle = data.circleMembers ?? [];
 
   const addMember = (m: CircleMember) => {
-    setCircle((c) => {
-      const dupe = c.find(
-        (x) => x.name.toLowerCase() === m.name.toLowerCase() && x.relationship === m.relationship
-      );
-      return dupe ? c : [...c, m];
-    });
+    const dupe = circle.find(
+      (x) => x.name.toLowerCase() === m.name.toLowerCase() && x.relationship === m.relationship
+    );
+    if (!dupe) setData({ circleMembers: [...circle, m] });
   };
 
   return (
